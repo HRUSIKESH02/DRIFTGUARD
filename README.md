@@ -122,3 +122,19 @@ npm run dev
 .\.venv\Scripts\python.exe -m pytest tests/test_cross_model_drift.py
 .\.venv\Scripts\python.exe -m pytest tests/ -v
 ```
+
+---
+
+## Deploy Live (Free Cloud Stack)
+
+DriftGuard includes ready-to-deploy configs (`packages.txt`, `render.yaml`, `frontend/vercel.json`, `frontend/netlify.toml`):
+
+1. **Streamlit Analytics Dashboard (`https://share.streamlit.io`):**
+   - Repo: `HRUSIKESH02/DRIFTGUARD` • Branch: `main` • Main file: `dashboard/app.py`
+2. **FastAPI Read-Only API (`https://render.com`):**
+   - Connect `HRUSIKESH02/DRIFTGUARD` as a Web Service / Blueprint (`render.yaml`) — starts `uvicorn api.app:app --host 0.0.0.0 --port $PORT` with CORS enabled.
+3. **React Landing UI (`https://vercel.com` or `https://netlify.com`):**
+   - Root Directory: `frontend` • Build: `npm run build` • Output: `dist`
+   - Environment variables:
+     - `VITE_API_BASE_URL` = your live Render API URL
+     - `VITE_DASHBOARD_URL` = your live Streamlit Cloud URL

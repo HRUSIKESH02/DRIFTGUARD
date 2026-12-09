@@ -27,6 +27,8 @@ logs/
 # Local secrets, environment & temp Office files
 .env
 .env.*
+!.env.example
+!**/.env.example
 .streamlit/secrets.toml
 ~$*.docx
 .DS_Store

@@ -6,10 +6,12 @@ Run separately from Streamlit on Windows:
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any, Optional
 
 from fastapi import FastAPI, Query
+from fastapi.middleware.cors import CORSMiddleware
 
 from dashboard.config import PROJECT_ROOT
 from dashboard.data_loader import DriftGuardDashboardDataLoader
@@ -25,6 +27,20 @@ def create_api_app(
         title="DriftGuard Read-Only Monitoring API",
         version=__version__,
         description="Read-only observability endpoints reusing Phase 2-7 DriftGuard artifacts.",
+    )
+
+    raw_origins = os.getenv("DRIFTGUARD_ALLOWED_ORIGINS", "*").strip()
+    allowed_origins = (
+        ["*"]
+        if not raw_origins or raw_origins == "*"
+        else [o.strip() for o in raw_origins.split(",") if o.strip()]
+    )
+    api.add_middleware(
+        CORSMiddleware,
+        allow_origins=allowed_origins,
+        allow_credentials=False,
+        allow_methods=["GET", "HEAD", "OPTIONS"],
+        allow_headers=["*"],
     )
 
     _loader_cache: dict[Optional[str], DriftGuardDashboardDataLoader] = {}

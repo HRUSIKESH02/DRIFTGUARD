@@ -1,4 +1,9 @@
-export const DASHBOARD_URL = "http://127.0.0.1:8501";
+export const DASHBOARD_URL =
+  import.meta.env.VITE_DASHBOARD_URL || "http://127.0.0.1:8501";
+
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || ""
+).replace(/\/+$/, "");
 
 export const FALLBACK_CROSS_MODEL_DATA = {
   run_id: "e85b546b",
@@ -144,7 +149,9 @@ export const FALLBACK_CROSS_MODEL_DATA = {
 
 export async function fetchLiveDriftGuardSnapshot() {
   try {
-    const res = await fetch("/api/cross-model-drift", { signal: AbortSignal.timeout(2500) });
+    const res = await fetch(`${API_BASE_URL}/api/cross-model-drift`, {
+      signal: AbortSignal.timeout(4000),
+    });
     if (!res.ok) return null;
     const json = await res.json();
     if (!json?.available || !Array.isArray(json.models) || json.models.length === 0) return null;
