@@ -6,8 +6,10 @@ Run separately from Streamlit on Windows:
 
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
 import os
 from pathlib import Path
+import threading
 from typing import Any, Optional
 
 from fastapi import FastAPI, Query
@@ -16,17 +18,72 @@ from fastapi.middleware.cors import CORSMiddleware
 from dashboard.config import PROJECT_ROOT
 from dashboard.data_loader import DriftGuardDashboardDataLoader
 from src import __version__
+from src.core.config import ConfigManager
+from src.streaming import LiveMonitoringRunner
 
 
 def create_api_app(
     project_root: Path = PROJECT_ROOT,
     config_path: Path = Path("configs/default_config.json"),
+    enable_auto_stream: Optional[bool] = None,
 ) -> FastAPI:
-    """Build a read-only FastAPI application backed directly by DriftGuardDashboardDataLoader."""
+    """Build a DriftGuard FastAPI service backed by DriftGuardDashboardDataLoader."""
+    if enable_auto_stream is None:
+        auto_stream = os.getenv("DRIFTGUARD_AUTO_STREAM", "false").strip().lower() in {
+            "1",
+            "true",
+            "yes",
+        }
+    else:
+        auto_stream = bool(enable_auto_stream)
+
+    stream_state: dict[str, Any] = {
+        "runner": None,
+        "thread": None,
+        "error": None,
+    }
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        if auto_stream:
+            def _run_cloud_stream() -> None:
+                try:
+                    resolved_cfg = (
+                        config_path
+                        if config_path.is_absolute()
+                        else (project_root / config_path)
+                    )
+                    cfg = ConfigManager(resolved_cfg).load()
+                    interval = float(os.getenv("DRIFTGUARD_STREAM_INTERVAL", "10.0"))
+                    runner = LiveMonitoringRunner(
+                        config=cfg,
+                        mode="continuous",
+                        batch_size=200,
+                        window_size=200,
+                        interval_seconds=max(2.0, interval),
+                    )
+                    stream_state["runner"] = runner
+                    runner.run()
+                except Exception as exc:  # pragma: no cover - runtime cloud guard
+                    stream_state["error"] = str(exc)
+
+            t = threading.Thread(
+                target=_run_cloud_stream,
+                name="driftguard-cloud-live-stream",
+                daemon=True,
+            )
+            stream_state["thread"] = t
+            t.start()
+        yield
+        runner = stream_state.get("runner")
+        if runner is not None:
+            runner.stop()
+
     api = FastAPI(
-        title="DriftGuard Read-Only Monitoring API",
+        title="DriftGuard Monitoring API",
         version=__version__,
-        description="Read-only observability endpoints reusing Phase 2-7 DriftGuard artifacts.",
+        description="Observability API serving Phase 2-7 and live DriftGuard telemetry.",
+        lifespan=lifespan,
     )
 
     raw_origins = os.getenv("DRIFTGUARD_ALLOWED_ORIGINS", "*").strip()
@@ -58,6 +115,7 @@ def create_api_app(
     @api.get("/health")
     def health() -> dict[str, Any]:
         loader = _loader()
+        thread = stream_state.get("thread")
         return {
             "status": "ok",
             "service": "driftguard-readonly-api",
@@ -65,7 +123,33 @@ def create_api_app(
             "dataset": loader.config.data.dataset_name,
             "model_name": loader.config.model.model_name,
             "registered_models": [m["model_name"] for m in loader.list_available_models()],
-            "read_only": True,
+            "read_only": not auto_stream,
+            "auto_stream_enabled": auto_stream,
+            "auto_stream_alive": bool(thread is not None and thread.is_alive()),
+            "auto_stream_error": stream_state.get("error"),
+        }
+
+    @api.get("/api/live-summary")
+    def get_live_summary(model_id: Optional[str] = Query(default=None)) -> dict[str, Any]:
+        ov = _loader(model_id).load_overview()
+        kpis = ov.get("kpis", {})
+        thread = stream_state.get("thread")
+        return {
+            "is_live": bool(ov.get("is_live")),
+            "auto_stream_enabled": auto_stream,
+            "auto_stream_alive": bool(thread is not None and thread.is_alive()),
+            "data_mode": ov.get("data_mode"),
+            "window_count": ov.get("window_count", 0),
+            "latest_window_id": ov.get("latest_window_id"),
+            "total_events_processed": kpis.get("total_events_processed", 0),
+            "labels_received": kpis.get("labels_received", 0),
+            "label_coverage_pct": kpis.get("label_coverage_pct"),
+            "latest_alert_status": kpis.get("latest_alert_status"),
+            "latest_alert_severity": kpis.get("latest_alert_severity"),
+            "latest_accuracy": kpis.get("latest_accuracy"),
+            "latest_f1_score": kpis.get("latest_f1_score"),
+            "data_drift_detected": kpis.get("data_drift_detected"),
+            "data_quality_status": kpis.get("data_quality_status"),
         }
 
     @api.get("/api/models")

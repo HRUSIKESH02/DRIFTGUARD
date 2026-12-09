@@ -57,7 +57,7 @@ function buildSvgLinePoints(values) {
   return { pts, linePath, areaPath };
 }
 
-export default function HeroShowcase({ data }) {
+export default function HeroShowcase({ data, liveSummary }) {
   const models = data.models || [];
   const [activeModelKey, setActiveModelKey] = useState("xgboost");
   const [promptInput, setPromptInput] = useState("");
@@ -100,7 +100,7 @@ export default function HeroShowcase({ data }) {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              LIVE
+              {liveSummary?.is_live ? `LIVE · WIN #${liveSummary.window_count}` : "LIVE"}
             </span>
           </div>
         </div>

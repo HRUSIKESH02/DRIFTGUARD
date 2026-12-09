@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
-import { FALLBACK_CROSS_MODEL_DATA, fetchLiveDriftGuardSnapshot } from "./data/driftguardData";
+import {
+  FALLBACK_CROSS_MODEL_DATA,
+  fetchLiveDriftGuardSnapshot,
+  fetchLiveOverviewSnapshot,
+} from "./data/driftguardData";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import DriftImpactSection from "./components/DriftImpactSection";
@@ -71,26 +75,66 @@ function mergeApiPayload(apiJson) {
 
 export default function App() {
   const [data, setData] = useState(FALLBACK_CROSS_MODEL_DATA);
+  const [liveSummary, setLiveSummary] = useState(null);
   const [isLiveApi, setIsLiveApi] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    fetchLiveDriftGuardSnapshot().then((payload) => {
-      if (!cancelled && payload) {
-        setData(mergeApiPayload(payload));
+
+    const refreshLiveTelemetry = async () => {
+      const [crossPayload, overviewPayload] = await Promise.all([
+        fetchLiveDriftGuardSnapshot(),
+        fetchLiveOverviewSnapshot(),
+      ]);
+      if (cancelled) return;
+      if (crossPayload) {
+        setData(mergeApiPayload(crossPayload));
         setIsLiveApi(true);
       }
-    });
+      if (overviewPayload) {
+        setLiveSummary(overviewPayload);
+        setIsLiveApi(true);
+        if (overviewPayload.is_live && overviewPayload.window_count > 0) {
+          const cov =
+            overviewPayload.label_coverage_pct != null
+              ? `${Number(overviewPayload.label_coverage_pct).toFixed(1)}%`
+              : "pending";
+          const liveFeed = [
+            {
+              color:
+                overviewPayload.latest_alert_status === "CRITICAL"
+                  ? "bg-red-400"
+                  : overviewPayload.latest_alert_status === "WARNING"
+                  ? "bg-amber-400"
+                  : "bg-emerald-400",
+              text: `Shared live stream @ ${overviewPayload.latest_window_id || `Win #${overviewPayload.window_count}`} (${overviewPayload.total_events_processed ?? 0} events)`,
+              time: overviewPayload.latest_alert_status || "LIVE",
+            },
+            {
+              color: "bg-blue-400",
+              text: `SQLite LabelStore synced ${overviewPayload.labels_received ?? 0} delayed labels`,
+              time: `${cov} cov`,
+            },
+            ...FALLBACK_CROSS_MODEL_DATA.activity.slice(0, 2),
+          ];
+          setData((prev) => ({ ...prev, activity: liveFeed }));
+        }
+      }
+    };
+
+    refreshLiveTelemetry();
+    const timer = setInterval(refreshLiveTelemetry, 10000);
     return () => {
       cancelled = true;
+      clearInterval(timer);
     };
   }, []);
 
   return (
     <div className="min-h-screen bg-[#050814] text-slate-100">
-      <Navbar isLiveApi={isLiveApi} />
+      <Navbar isLiveApi={isLiveApi} liveSummary={liveSummary} />
       <main>
-        <Hero data={data} />
+        <Hero data={data} liveSummary={liveSummary} />
         <DriftImpactSection data={data} />
         <SignalsSection />
       </main>

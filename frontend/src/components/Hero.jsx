@@ -12,7 +12,7 @@ const FEATURE_BADGES = [
   "Non-Causal Diagnostics",
 ];
 
-export default function Hero({ data }) {
+export default function Hero({ data, liveSummary }) {
   return (
     <section
       id="platform"
@@ -118,7 +118,7 @@ export default function Hero({ data }) {
 
         {/* RIGHT COLUMN: Floating Bento Dashboard Showcase */}
         <div className="lg:col-span-7">
-          <HeroShowcase data={data} />
+          <HeroShowcase data={data} liveSummary={liveSummary} />
         </div>
       </div>
     </section>

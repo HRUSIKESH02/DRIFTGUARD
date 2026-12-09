@@ -8,6 +8,10 @@ services:
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
-        value: "3.11.11"
+        value: "3.13.1"
       - key: DRIFTGUARD_ALLOWED_ORIGINS
         value: "*"
+      - key: DRIFTGUARD_AUTO_STREAM
+        value: "true"
+      - key: DRIFTGUARD_STREAM_INTERVAL
+        value: "10.0"

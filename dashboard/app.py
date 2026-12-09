@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from pathlib import Path
 import sys
+import threading
+import time
 
 import streamlit as st
 
@@ -25,6 +27,7 @@ from dashboard.pages import (
     monitoring_signals,
     overview,
 )
+from src.streaming import LiveMonitoringRunner
 
 st.set_page_config(
     page_title="DriftGuard | ML Monitoring & Diagnostics",
@@ -32,6 +35,28 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed",
 )
+
+
+@st.cache_resource
+def _get_cloud_stream_lock() -> threading.Lock:
+    """Shared process lock so concurrent cloud users safely append live batches one at a time."""
+    return threading.Lock()
+
+
+def _execute_single_live_batch(config) -> str:
+    """Run one 200-record live monitoring batch safely into isolated data/live/ storage."""
+    lock = _get_cloud_stream_lock()
+    with lock:
+        with LiveMonitoringRunner(
+            config=config,
+            mode="finite",
+            batch_size=200,
+            window_size=200,
+            interval_seconds=0.0,
+            max_records=200,
+        ) as runner:
+            summary = runner.run(flush_remaining_labels_on_end=True)
+    return summary.window_ids[-1] if summary.window_ids else "batch"
 
 
 @st.cache_resource(ttl=30)
@@ -89,8 +114,8 @@ def main() -> None:
     if st.session_state["dg_model_scope"] not in scope_options:
         st.session_state["dg_model_scope"] = "default"
 
-    # Top bar: Brand + Refresh + Reset Live Data
-    top_l, top_m, top_r = st.columns([4.2, 1.0, 1.0])
+    # Top bar: Brand + Stream Batch + Auto-Stream + Refresh + Reset Live Data
+    top_l, top_s, top_a, top_m, top_r = st.columns([3.2, 1.05, 1.0, 0.95, 0.95])
     with top_l:
         st.markdown(
             f"<div style='display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;'>"
@@ -101,6 +126,15 @@ def main() -> None:
             f"</div>",
             unsafe_allow_html=True,
         )
+    with top_s:
+        if st.button("▶️ Stream Batch", key="dg_top_stream", use_container_width=True):
+            win_id = _execute_single_live_batch(base_loader.config)
+            st.session_state["_dg_reset_notice"] = f"Streamed new live batch ({win_id})."
+            st.cache_data.clear()
+            st.session_state["dg_refresh_counter"] += 1
+            st.rerun()
+    with top_a:
+        auto_stream = st.toggle("Auto-Stream", value=False, key="dg_auto_stream")
     with top_m:
         if st.button("🔄 Refresh Data", key="dg_top_refresh", use_container_width=True):
             st.cache_resource.clear()
@@ -122,6 +156,24 @@ def main() -> None:
             st.cache_data.clear()
             st.session_state["dg_refresh_counter"] += 1
             st.rerun()
+
+    if auto_stream:
+        @st.fragment(run_every=10)
+        def _cloud_auto_stream_tick() -> None:
+            now = time.monotonic()
+            last_ts = float(st.session_state.get("_dg_last_stream_ts", 0.0))
+            if (now - last_ts) >= 9.0:
+                win_id = _execute_single_live_batch(base_loader.config)
+                st.session_state["_dg_last_stream_ts"] = time.monotonic()
+                st.session_state["_dg_last_stream_win"] = win_id
+                st.cache_data.clear()
+                st.session_state["dg_refresh_counter"] += 1
+                st.rerun(scope="app")
+            else:
+                last_win = st.session_state.get("_dg_last_stream_win", "live")
+                st.caption(f"🟢 Cloud Auto-Stream active — latest batch: `{last_win}` (ticks every 10s)")
+
+        _cloud_auto_stream_tick()
 
     if "_dg_reset_notice" in st.session_state:
         st.toast(st.session_state.pop("_dg_reset_notice"))

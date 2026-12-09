@@ -160,3 +160,17 @@ export async function fetchLiveDriftGuardSnapshot() {
     return null;
   }
 }
+
+export async function fetchLiveOverviewSnapshot() {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/live-summary`, {
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    if (typeof json?.window_count !== "number") return null;
+    return json;
+  } catch {
+    return null;
+  }
+}

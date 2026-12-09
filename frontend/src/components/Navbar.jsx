@@ -9,7 +9,12 @@ const NAV_LINKS = [
   { label: "Architecture", href: "#architecture" },
 ];
 
-export default function Navbar({ isLiveApi }) {
+export default function Navbar({ isLiveApi, liveSummary }) {
+  const liveLabel = liveSummary?.is_live
+    ? `Live stream · Win #${liveSummary.window_count}`
+    : isLiveApi
+    ? "Live API connected"
+    : "All monitors operational";
   return (
     <motion.header
       initial={{ opacity: 0, y: -14 }}
@@ -31,7 +36,7 @@ export default function Navbar({ isLiveApi }) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            <span>{isLiveApi ? "Live API connected" : "All monitors operational"}</span>
+            <span>{liveLabel}</span>
           </div>
         </div>
 
