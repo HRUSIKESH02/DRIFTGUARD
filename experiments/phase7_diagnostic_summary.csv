@@ -1,0 +1,7 @@
+case_id,expected_status,actual_status,status_match,severity,evidence_quality,primary_contributing_signal,secondary_contributing_signals,top_affected_features,affected_quality_columns,requires_retraining_review,recommendation_count
+case_01_real_phase3_normal,NORMAL,NORMAL,True,none,weak_or_borderline_evidence,,,,,False,1
+case_02_data_drift_no_labels,WARNING,WARNING,True,high,strong_statistical_evidence,prediction_drift,data_drift,MonthlyCharges;tenure;Contract,,False,4
+case_03_prediction_drift_only,WARNING,WARNING,True,low,strong_statistical_evidence,prediction_drift,,,,False,1
+case_04_data_quality_anomaly,WARNING,WARNING,True,high,strong_statistical_evidence,data_quality,,,Contract;TotalCharges;tenure,False,1
+case_05_critical_labeled_degradation,CRITICAL,CRITICAL,True,critical,strong_statistical_evidence,model_performance,prediction_drift;data_drift,MonthlyCharges;tenure;Contract,,True,5
+case_06_insufficient_label_coverage,INSUFFICIENT_EVIDENCE,INSUFFICIENT_EVIDENCE,True,info,insufficient_evidence,label_availability,,,,False,1

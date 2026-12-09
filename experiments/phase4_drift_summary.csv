@@ -1,0 +1,19 @@
+experiment_id,data_source,detector,sample_size,detected,status,severity,summary_score,explanation
+exp_1_reference_like,real_phase3_preserved_stream,data_drift_detector,200,True,detected,medium,0.052632,Data drift detected on 1/19 evaluated features (TotalCharges).
+exp_1_reference_like,real_phase3_preserved_stream,prediction_drift_detector,200,False,ok,none,0.043254,No practical prediction drift detected across 2 active check(s) (incoming=200).
+exp_1_reference_like,real_phase3_preserved_stream,data_quality_monitor,200,False,ok,none,0.0,"Data quality passed across 200 rows (missing_rate=0.00%, invalid_rate=0.00%)."
+exp_2_numerical_shift,controlled_synthetic_shift_from_phase3,data_drift_detector,200,True,detected,high,0.157895,"Data drift detected on 3/19 evaluated features (tenure, MonthlyCharges, TotalCharges)."
+exp_2_numerical_shift,controlled_synthetic_shift_from_phase3,prediction_drift_detector,200,True,detected,medium,0.263728,"Prediction drift detected on predicted_class_distribution, prediction_probability_distribution (summary effect size=0.2637)."
+exp_2_numerical_shift,controlled_synthetic_shift_from_phase3,data_quality_monitor,200,False,ok,none,0.0,"Data quality passed across 200 rows (missing_rate=0.00%, invalid_rate=0.00%)."
+exp_3_categorical_shift,controlled_synthetic_shift_from_phase3,data_drift_detector,200,True,detected,medium,0.157895,"Data drift detected on 3/19 evaluated features (TotalCharges, InternetService, Contract)."
+exp_3_categorical_shift,controlled_synthetic_shift_from_phase3,prediction_drift_detector,200,True,detected,medium,0.210148,Prediction drift detected on prediction_probability_distribution (summary effect size=0.2101).
+exp_3_categorical_shift,controlled_synthetic_shift_from_phase3,data_quality_monitor,200,False,ok,none,0.0,"Data quality passed across 200 rows (missing_rate=0.00%, invalid_rate=0.00%)."
+exp_4_prediction_shift,controlled_synthetic_shift_from_phase3,data_drift_detector,200,True,detected,high,0.421053,"Data drift detected on 8/19 evaluated features (tenure, MonthlyCharges, TotalCharges, InternetService, OnlineSecurity...)."
+exp_4_prediction_shift,controlled_synthetic_shift_from_phase3,prediction_drift_detector,200,True,detected,high,0.698136,"Prediction drift detected on predicted_class_distribution, prediction_probability_distribution (summary effect size=0.6981)."
+exp_4_prediction_shift,controlled_synthetic_shift_from_phase3,data_quality_monitor,200,False,ok,none,0.0,"Data quality passed across 200 rows (missing_rate=0.00%, invalid_rate=0.00%)."
+exp_5_missing_and_invalid,controlled_synthetic_quality_corruption,data_drift_detector,200,True,detected,medium,0.052632,Data drift detected on 1/19 evaluated features (Contract).
+exp_5_missing_and_invalid,controlled_synthetic_quality_corruption,prediction_drift_detector,200,False,ok,none,0.043254,No practical prediction drift detected across 2 active check(s) (incoming=200).
+exp_5_missing_and_invalid,controlled_synthetic_quality_corruption,data_quality_monitor,200,True,detected,high,0.05,"Data quality issues detected on schema_compliance, missing_values, unexpected_categories, numeric_range_violations, invalid_values (rows=200, max_missing_rate=5.00%, invalid_cell_rate=0.75%)."
+exp_6_insufficient_samples,real_phase3_preserved_stream_slice,data_drift_detector,10,False,insufficient_samples,none,0.0,"Insufficient samples across monitored features (incoming rows=10, required>=30)."
+exp_6_insufficient_samples,real_phase3_preserved_stream_slice,prediction_drift_detector,10,False,insufficient_samples,none,0.0,"Insufficient samples for prediction drift check (incoming=10, required>=30)."
+exp_6_insufficient_samples,real_phase3_preserved_stream_slice,data_quality_monitor,10,False,insufficient_samples,none,0.0,No hard schema violations in small batch (rows=10 < min_sample_size=30); rate-based quality inference deferred.

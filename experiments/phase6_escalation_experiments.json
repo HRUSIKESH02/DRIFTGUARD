@@ -1,0 +1,2213 @@
+{
+  "phase": "phase6_multi_seed_alert_escalation_benchmark",
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "windows_per_seed": 18,
+  "total_monte_carlo_windows": 90,
+  "preserved_snapshot_verification": {
+    "seed": 0,
+    "scenario_id": "preserved_phase3_baseline",
+    "window_id": "phase3_snapshot_200",
+    "data_source": "real_phase3_preserved_stream",
+    "expected_status": "NORMAL",
+    "baseline_a_status": "CRITICAL",
+    "baseline_b_status": "CRITICAL",
+    "baseline_c_status": "CRITICAL",
+    "driftguard_status": "NORMAL",
+    "driftguard_severity": "none",
+    "transition": null,
+    "is_duplicate_ongoing": false,
+    "requires_retraining_review": false,
+    "triggering_signals": []
+  },
+  "aggregate_across_seeds": {
+    "Baseline_A_Single_Signal": {
+      "escalation_correctness": {
+        "mean": 0.4666666666666666,
+        "std": 0.06334307917217434,
+        "min": 0.3888888888888889,
+        "max": 0.5555555555555556
+      },
+      "false_alert_rate": {
+        "mean": 0.225,
+        "std": 0.055901699437494755,
+        "min": 0.125,
+        "max": 0.25
+      },
+      "false_positive_rate": {
+        "mean": 0.225,
+        "std": 0.055901699437494755,
+        "min": 0.125,
+        "max": 0.25
+      },
+      "incident_precision": {
+        "mean": 0.8484848484848484,
+        "std": 0.03387981784090587,
+        "min": 0.8333333333333334,
+        "max": 0.9090909090909091
+      },
+      "incident_recall": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "incident_f1": {
+        "mean": 0.9177489177489176,
+        "std": 0.019359895909089077,
+        "min": 0.9090909090909091,
+        "max": 0.9523809523809523
+      },
+      "unnecessary_critical_alerts": {
+        "mean": 3.6,
+        "std": 1.140175425099138,
+        "min": 2.0,
+        "max": 5.0
+      },
+      "insufficient_evidence_frequency": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "Baseline_B_Independent_Multi_Signal": {
+      "escalation_correctness": {
+        "mean": 0.4444444444444445,
+        "std": 0.07856742013183862,
+        "min": 0.3888888888888889,
+        "max": 0.5555555555555556
+      },
+      "false_alert_rate": {
+        "mean": 0.225,
+        "std": 0.055901699437494755,
+        "min": 0.125,
+        "max": 0.25
+      },
+      "false_positive_rate": {
+        "mean": 0.225,
+        "std": 0.055901699437494755,
+        "min": 0.125,
+        "max": 0.25
+      },
+      "incident_precision": {
+        "mean": 0.8484848484848484,
+        "std": 0.03387981784090587,
+        "min": 0.8333333333333334,
+        "max": 0.9090909090909091
+      },
+      "incident_recall": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "incident_f1": {
+        "mean": 0.9177489177489176,
+        "std": 0.019359895909089077,
+        "min": 0.9090909090909091,
+        "max": 0.9523809523809523
+      },
+      "unnecessary_critical_alerts": {
+        "mean": 6.0,
+        "std": 1.4142135623730951,
+        "min": 4.0,
+        "max": 7.0
+      },
+      "insufficient_evidence_frequency": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "Baseline_C_Label_Aware_Ablation": {
+      "escalation_correctness": {
+        "mean": 0.6888888888888889,
+        "std": 0.06334307917217433,
+        "min": 0.6111111111111112,
+        "max": 0.7777777777777778
+      },
+      "false_alert_rate": {
+        "mean": 0.225,
+        "std": 0.055901699437494755,
+        "min": 0.125,
+        "max": 0.25
+      },
+      "false_positive_rate": {
+        "mean": 0.225,
+        "std": 0.055901699437494755,
+        "min": 0.125,
+        "max": 0.25
+      },
+      "incident_precision": {
+        "mean": 0.8484848484848484,
+        "std": 0.03387981784090587,
+        "min": 0.8333333333333334,
+        "max": 0.9090909090909091
+      },
+      "incident_recall": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "incident_f1": {
+        "mean": 0.9177489177489176,
+        "std": 0.019359895909089077,
+        "min": 0.9090909090909091,
+        "max": 0.9523809523809523
+      },
+      "unnecessary_critical_alerts": {
+        "mean": 3.6,
+        "std": 1.140175425099138,
+        "min": 2.0,
+        "max": 5.0
+      },
+      "insufficient_evidence_frequency": {
+        "mean": 0.22222222222222224,
+        "std": 3.1031676915590914e-17,
+        "min": 0.2222222222222222,
+        "max": 0.2222222222222222
+      }
+    },
+    "Proposed_DriftGuard": {
+      "escalation_correctness": {
+        "mean": 0.9555555555555555,
+        "std": 0.04648111258522644,
+        "min": 0.8888888888888888,
+        "max": 1.0
+      },
+      "false_alert_rate": {
+        "mean": 0.05,
+        "std": 0.06846531968814577,
+        "min": 0.0,
+        "max": 0.125
+      },
+      "false_positive_rate": {
+        "mean": 0.05,
+        "std": 0.06846531968814577,
+        "min": 0.0,
+        "max": 0.125
+      },
+      "incident_precision": {
+        "mean": 0.9636363636363636,
+        "std": 0.04979295977319694,
+        "min": 0.9090909090909091,
+        "max": 1.0
+      },
+      "incident_recall": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "incident_f1": {
+        "mean": 0.980952380952381,
+        "std": 0.02608202654786508,
+        "min": 0.9523809523809523,
+        "max": 1.0
+      },
+      "unnecessary_critical_alerts": {
+        "mean": 0.8,
+        "std": 0.8366600265340756,
+        "min": 0.0,
+        "max": 2.0
+      },
+      "insufficient_evidence_frequency": {
+        "mean": 0.22222222222222224,
+        "std": 3.1031676915590914e-17,
+        "min": 0.2222222222222222,
+        "max": 0.2222222222222222
+      }
+    }
+  },
+  "pooled_across_all_windows": {
+    "Baseline_A_Single_Signal": {
+      "total_windows": 90,
+      "escalation_correctness": 0.4666666666666667,
+      "correct_count": 42,
+      "false_alert_count": 9,
+      "false_alert_rate": 0.225,
+      "false_positive_rate": 0.225,
+      "incident_precision": 0.847457627118644,
+      "incident_recall": 1.0,
+      "incident_f1": 0.9174311926605504,
+      "unnecessary_critical_alerts": 18,
+      "insufficient_evidence_count": 0,
+      "insufficient_evidence_frequency": 0.0
+    },
+    "Baseline_B_Independent_Multi_Signal": {
+      "total_windows": 90,
+      "escalation_correctness": 0.4444444444444444,
+      "correct_count": 40,
+      "false_alert_count": 9,
+      "false_alert_rate": 0.225,
+      "false_positive_rate": 0.225,
+      "incident_precision": 0.847457627118644,
+      "incident_recall": 1.0,
+      "incident_f1": 0.9174311926605504,
+      "unnecessary_critical_alerts": 30,
+      "insufficient_evidence_count": 0,
+      "insufficient_evidence_frequency": 0.0
+    },
+    "Baseline_C_Label_Aware_Ablation": {
+      "total_windows": 90,
+      "escalation_correctness": 0.6888888888888889,
+      "correct_count": 62,
+      "false_alert_count": 9,
+      "false_alert_rate": 0.225,
+      "false_positive_rate": 0.225,
+      "incident_precision": 0.847457627118644,
+      "incident_recall": 1.0,
+      "incident_f1": 0.9174311926605504,
+      "unnecessary_critical_alerts": 18,
+      "insufficient_evidence_count": 20,
+      "insufficient_evidence_frequency": 0.2222222222222222
+    },
+    "Proposed_DriftGuard": {
+      "total_windows": 90,
+      "escalation_correctness": 0.9555555555555556,
+      "correct_count": 86,
+      "false_alert_count": 2,
+      "false_alert_rate": 0.05,
+      "false_positive_rate": 0.05,
+      "incident_precision": 0.9615384615384616,
+      "incident_recall": 1.0,
+      "incident_f1": 0.9803921568627451,
+      "unnecessary_critical_alerts": 4,
+      "insufficient_evidence_count": 20,
+      "insufficient_evidence_frequency": 0.2222222222222222
+    }
+  },
+  "per_seed_metrics": {
+    "101": {
+      "Baseline_A_Single_Signal": {
+        "total_windows": 18,
+        "escalation_correctness": 0.5555555555555556,
+        "correct_count": 10,
+        "false_alert_count": 1,
+        "false_alert_rate": 0.125,
+        "false_positive_rate": 0.125,
+        "incident_precision": 0.9090909090909091,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9523809523809523,
+        "unnecessary_critical_alerts": 2,
+        "insufficient_evidence_count": 0,
+        "insufficient_evidence_frequency": 0.0
+      },
+      "Baseline_B_Independent_Multi_Signal": {
+        "total_windows": 18,
+        "escalation_correctness": 0.5555555555555556,
+        "correct_count": 10,
+        "false_alert_count": 1,
+        "false_alert_rate": 0.125,
+        "false_positive_rate": 0.125,
+        "incident_precision": 0.9090909090909091,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9523809523809523,
+        "unnecessary_critical_alerts": 4,
+        "insufficient_evidence_count": 0,
+        "insufficient_evidence_frequency": 0.0
+      },
+      "Baseline_C_Label_Aware_Ablation": {
+        "total_windows": 18,
+        "escalation_correctness": 0.7777777777777778,
+        "correct_count": 14,
+        "false_alert_count": 1,
+        "false_alert_rate": 0.125,
+        "false_positive_rate": 0.125,
+        "incident_precision": 0.9090909090909091,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9523809523809523,
+        "unnecessary_critical_alerts": 2,
+        "insufficient_evidence_count": 4,
+        "insufficient_evidence_frequency": 0.2222222222222222
+      },
+      "Proposed_DriftGuard": {
+        "total_windows": 18,
+        "escalation_correctness": 1.0,
+        "correct_count": 18,
+        "false_alert_count": 0,
+        "false_alert_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "incident_precision": 1.0,
+        "incident_recall": 1.0,
+        "incident_f1": 1.0,
+        "unnecessary_critical_alerts": 0,
+        "insufficient_evidence_count": 4,
+        "insufficient_evidence_frequency": 0.2222222222222222
+      }
+    },
+    "202": {
+      "Baseline_A_Single_Signal": {
+        "total_windows": 18,
+        "escalation_correctness": 0.3888888888888889,
+        "correct_count": 7,
+        "false_alert_count": 2,
+        "false_alert_rate": 0.25,
+        "false_positive_rate": 0.25,
+        "incident_precision": 0.8333333333333334,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9090909090909091,
+        "unnecessary_critical_alerts": 5,
+        "insufficient_evidence_count": 0,
+        "insufficient_evidence_frequency": 0.0
+      },
+      "Baseline_B_Independent_Multi_Signal": {
+        "total_windows": 18,
+        "escalation_correctness": 0.3888888888888889,
+        "correct_count": 7,
+        "false_alert_count": 2,
+        "false_alert_rate": 0.25,
+        "false_positive_rate": 0.25,
+        "incident_precision": 0.8333333333333334,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9090909090909091,
+        "unnecessary_critical_alerts": 7,
+        "insufficient_evidence_count": 0,
+        "insufficient_evidence_frequency": 0.0
+      },
+      "Baseline_C_Label_Aware_Ablation": {
+        "total_windows": 18,
+        "escalation_correctness": 0.6111111111111112,
+        "correct_count": 11,
+        "false_alert_count": 2,
+        "false_alert_rate": 0.25,
+        "false_positive_rate": 0.25,
+        "incident_precision": 0.8333333333333334,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9090909090909091,
+        "unnecessary_critical_alerts": 5,
+        "insufficient_evidence_count": 4,
+        "insufficient_evidence_frequency": 0.2222222222222222
+      },
+      "Proposed_DriftGuard": {
+        "total_windows": 18,
+        "escalation_correctness": 1.0,
+        "correct_count": 18,
+        "false_alert_count": 0,
+        "false_alert_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "incident_precision": 1.0,
+        "incident_recall": 1.0,
+        "incident_f1": 1.0,
+        "unnecessary_critical_alerts": 0,
+        "insufficient_evidence_count": 4,
+        "insufficient_evidence_frequency": 0.2222222222222222
+      }
+    },
+    "303": {
+      "Baseline_A_Single_Signal": {
+        "total_windows": 18,
+        "escalation_correctness": 0.4444444444444444,
+        "correct_count": 8,
+        "false_alert_count": 2,
+        "false_alert_rate": 0.25,
+        "false_positive_rate": 0.25,
+        "incident_precision": 0.8333333333333334,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9090909090909091,
+        "unnecessary_critical_alerts": 4,
+        "insufficient_evidence_count": 0,
+        "insufficient_evidence_frequency": 0.0
+      },
+      "Baseline_B_Independent_Multi_Signal": {
+        "total_windows": 18,
+        "escalation_correctness": 0.3888888888888889,
+        "correct_count": 7,
+        "false_alert_count": 2,
+        "false_alert_rate": 0.25,
+        "false_positive_rate": 0.25,
+        "incident_precision": 0.8333333333333334,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9090909090909091,
+        "unnecessary_critical_alerts": 7,
+        "insufficient_evidence_count": 0,
+        "insufficient_evidence_frequency": 0.0
+      },
+      "Baseline_C_Label_Aware_Ablation": {
+        "total_windows": 18,
+        "escalation_correctness": 0.6666666666666666,
+        "correct_count": 12,
+        "false_alert_count": 2,
+        "false_alert_rate": 0.25,
+        "false_positive_rate": 0.25,
+        "incident_precision": 0.8333333333333334,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9090909090909091,
+        "unnecessary_critical_alerts": 4,
+        "insufficient_evidence_count": 4,
+        "insufficient_evidence_frequency": 0.2222222222222222
+      },
+      "Proposed_DriftGuard": {
+        "total_windows": 18,
+        "escalation_correctness": 0.9444444444444444,
+        "correct_count": 17,
+        "false_alert_count": 1,
+        "false_alert_rate": 0.125,
+        "false_positive_rate": 0.125,
+        "incident_precision": 0.9090909090909091,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9523809523809523,
+        "unnecessary_critical_alerts": 1,
+        "insufficient_evidence_count": 4,
+        "insufficient_evidence_frequency": 0.2222222222222222
+      }
+    },
+    "404": {
+      "Baseline_A_Single_Signal": {
+        "total_windows": 18,
+        "escalation_correctness": 0.4444444444444444,
+        "correct_count": 8,
+        "false_alert_count": 2,
+        "false_alert_rate": 0.25,
+        "false_positive_rate": 0.25,
+        "incident_precision": 0.8333333333333334,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9090909090909091,
+        "unnecessary_critical_alerts": 4,
+        "insufficient_evidence_count": 0,
+        "insufficient_evidence_frequency": 0.0
+      },
+      "Baseline_B_Independent_Multi_Signal": {
+        "total_windows": 18,
+        "escalation_correctness": 0.3888888888888889,
+        "correct_count": 7,
+        "false_alert_count": 2,
+        "false_alert_rate": 0.25,
+        "false_positive_rate": 0.25,
+        "incident_precision": 0.8333333333333334,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9090909090909091,
+        "unnecessary_critical_alerts": 7,
+        "insufficient_evidence_count": 0,
+        "insufficient_evidence_frequency": 0.0
+      },
+      "Baseline_C_Label_Aware_Ablation": {
+        "total_windows": 18,
+        "escalation_correctness": 0.6666666666666666,
+        "correct_count": 12,
+        "false_alert_count": 2,
+        "false_alert_rate": 0.25,
+        "false_positive_rate": 0.25,
+        "incident_precision": 0.8333333333333334,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9090909090909091,
+        "unnecessary_critical_alerts": 4,
+        "insufficient_evidence_count": 4,
+        "insufficient_evidence_frequency": 0.2222222222222222
+      },
+      "Proposed_DriftGuard": {
+        "total_windows": 18,
+        "escalation_correctness": 0.8888888888888888,
+        "correct_count": 16,
+        "false_alert_count": 0,
+        "false_alert_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "incident_precision": 1.0,
+        "incident_recall": 1.0,
+        "incident_f1": 1.0,
+        "unnecessary_critical_alerts": 2,
+        "insufficient_evidence_count": 4,
+        "insufficient_evidence_frequency": 0.2222222222222222
+      }
+    },
+    "505": {
+      "Baseline_A_Single_Signal": {
+        "total_windows": 18,
+        "escalation_correctness": 0.5,
+        "correct_count": 9,
+        "false_alert_count": 2,
+        "false_alert_rate": 0.25,
+        "false_positive_rate": 0.25,
+        "incident_precision": 0.8333333333333334,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9090909090909091,
+        "unnecessary_critical_alerts": 3,
+        "insufficient_evidence_count": 0,
+        "insufficient_evidence_frequency": 0.0
+      },
+      "Baseline_B_Independent_Multi_Signal": {
+        "total_windows": 18,
+        "escalation_correctness": 0.5,
+        "correct_count": 9,
+        "false_alert_count": 2,
+        "false_alert_rate": 0.25,
+        "false_positive_rate": 0.25,
+        "incident_precision": 0.8333333333333334,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9090909090909091,
+        "unnecessary_critical_alerts": 5,
+        "insufficient_evidence_count": 0,
+        "insufficient_evidence_frequency": 0.0
+      },
+      "Baseline_C_Label_Aware_Ablation": {
+        "total_windows": 18,
+        "escalation_correctness": 0.7222222222222222,
+        "correct_count": 13,
+        "false_alert_count": 2,
+        "false_alert_rate": 0.25,
+        "false_positive_rate": 0.25,
+        "incident_precision": 0.8333333333333334,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9090909090909091,
+        "unnecessary_critical_alerts": 3,
+        "insufficient_evidence_count": 4,
+        "insufficient_evidence_frequency": 0.2222222222222222
+      },
+      "Proposed_DriftGuard": {
+        "total_windows": 18,
+        "escalation_correctness": 0.9444444444444444,
+        "correct_count": 17,
+        "false_alert_count": 1,
+        "false_alert_rate": 0.125,
+        "false_positive_rate": 0.125,
+        "incident_precision": 0.9090909090909091,
+        "incident_recall": 1.0,
+        "incident_f1": 0.9523809523809523,
+        "unnecessary_critical_alerts": 1,
+        "insufficient_evidence_count": 4,
+        "insufficient_evidence_frequency": 0.2222222222222222
+      }
+    }
+  },
+  "windows": [
+    {
+      "seed": 101,
+      "scenario_id": "scn_01_normal_reference_like",
+      "window_id": "s101_scn01",
+      "data_source": "real_held_out_subsample",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "NORMAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_02_data_drift_no_perf_drop",
+      "window_id": "s101_scn02",
+      "data_source": "controlled_synthetic_covariate_shift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "WARNING",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "low",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift"
+      ]
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_03_pred_drift_unlabeled",
+      "window_id": "s101_scn03",
+      "data_source": "controlled_synthetic_prediction_shift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "WARNING",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "medium",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_04_data_and_pred_drift_unlabeled",
+      "window_id": "s101_scn04",
+      "data_source": "controlled_synthetic_multi_drift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "high",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_05_genuine_perf_degradation_labeled",
+      "window_id": "s101_scn05",
+      "data_source": "controlled_synthetic_concept_shift",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "critical",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift",
+        "model_performance"
+      ]
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_06_perf_degradation_partial_labels",
+      "window_id": "s101_scn06",
+      "data_source": "controlled_partial_10pct_labels",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_07_data_quality_corruption",
+      "window_id": "s101_scn07",
+      "data_source": "controlled_synthetic_quality_corruption",
+      "expected_status": "WARNING",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "high",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift",
+        "data_quality"
+      ]
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_08_isolated_minor_noise",
+      "window_id": "s101_scn08",
+      "data_source": "controlled_negligible_noise_on_real",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "NORMAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s101_scn09_w1",
+      "data_source": "real_held_out_subsample",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s101_scn09_w2",
+      "data_source": "controlled_multi_window_persistence",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "high",
+      "transition": "NORMAL -> WARNING",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s101_scn09_w3",
+      "data_source": "controlled_multi_window_persistence",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "high",
+      "transition": "WARNING -> CRITICAL",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s101_scn09_w4",
+      "data_source": "controlled_multi_window_persistence",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "high",
+      "transition": null,
+      "is_duplicate_ongoing": true,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_10_recovery_after_drift",
+      "window_id": "s101_scn10_w1",
+      "data_source": "controlled_synthetic_covariate_shift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "WARNING",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "low",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift"
+      ]
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_10_recovery_after_drift",
+      "window_id": "s101_scn10_w2",
+      "data_source": "real_held_out_subsample",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "NORMAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": "WARNING -> NORMAL",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_11_delayed_labels_progression",
+      "window_id": "s101_scn11_w1",
+      "data_source": "controlled_delayed_labels_0pct",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_11_delayed_labels_progression",
+      "window_id": "s101_scn11_w2",
+      "data_source": "controlled_delayed_labels_15pct",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": true,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_11_delayed_labels_progression",
+      "window_id": "s101_scn11_w3",
+      "data_source": "controlled_delayed_labels_80pct",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "critical",
+      "transition": "INSUFFICIENT_EVIDENCE -> CRITICAL",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift",
+        "model_performance"
+      ]
+    },
+    {
+      "seed": 101,
+      "scenario_id": "scn_12_insufficient_evidence",
+      "window_id": "s101_scn12",
+      "data_source": "real_held_out_small_slice",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_01_normal_reference_like",
+      "window_id": "s202_scn01",
+      "data_source": "real_held_out_subsample",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "NORMAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_02_data_drift_no_perf_drop",
+      "window_id": "s202_scn02",
+      "data_source": "controlled_synthetic_covariate_shift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "low",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift"
+      ]
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_03_pred_drift_unlabeled",
+      "window_id": "s202_scn03",
+      "data_source": "controlled_synthetic_prediction_shift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "WARNING",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "medium",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_04_data_and_pred_drift_unlabeled",
+      "window_id": "s202_scn04",
+      "data_source": "controlled_synthetic_multi_drift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "high",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_05_genuine_perf_degradation_labeled",
+      "window_id": "s202_scn05",
+      "data_source": "controlled_synthetic_concept_shift",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "critical",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift",
+        "model_performance"
+      ]
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_06_perf_degradation_partial_labels",
+      "window_id": "s202_scn06",
+      "data_source": "controlled_partial_10pct_labels",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_07_data_quality_corruption",
+      "window_id": "s202_scn07",
+      "data_source": "controlled_synthetic_quality_corruption",
+      "expected_status": "WARNING",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "high",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift",
+        "data_quality"
+      ]
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_08_isolated_minor_noise",
+      "window_id": "s202_scn08",
+      "data_source": "controlled_negligible_noise_on_real",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s202_scn09_w1",
+      "data_source": "real_held_out_subsample",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s202_scn09_w2",
+      "data_source": "controlled_multi_window_persistence",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "high",
+      "transition": "NORMAL -> WARNING",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s202_scn09_w3",
+      "data_source": "controlled_multi_window_persistence",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "high",
+      "transition": "WARNING -> CRITICAL",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s202_scn09_w4",
+      "data_source": "controlled_multi_window_persistence",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "high",
+      "transition": null,
+      "is_duplicate_ongoing": true,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_10_recovery_after_drift",
+      "window_id": "s202_scn10_w1",
+      "data_source": "controlled_synthetic_covariate_shift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "low",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift"
+      ]
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_10_recovery_after_drift",
+      "window_id": "s202_scn10_w2",
+      "data_source": "real_held_out_subsample",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "NORMAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": "WARNING -> NORMAL",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_11_delayed_labels_progression",
+      "window_id": "s202_scn11_w1",
+      "data_source": "controlled_delayed_labels_0pct",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_11_delayed_labels_progression",
+      "window_id": "s202_scn11_w2",
+      "data_source": "controlled_delayed_labels_15pct",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": true,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_11_delayed_labels_progression",
+      "window_id": "s202_scn11_w3",
+      "data_source": "controlled_delayed_labels_80pct",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "critical",
+      "transition": "INSUFFICIENT_EVIDENCE -> CRITICAL",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift",
+        "model_performance"
+      ]
+    },
+    {
+      "seed": 202,
+      "scenario_id": "scn_12_insufficient_evidence",
+      "window_id": "s202_scn12",
+      "data_source": "real_held_out_small_slice",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_01_normal_reference_like",
+      "window_id": "s303_scn01",
+      "data_source": "real_held_out_subsample",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "NORMAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_02_data_drift_no_perf_drop",
+      "window_id": "s303_scn02",
+      "data_source": "controlled_synthetic_covariate_shift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "low",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift"
+      ]
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_03_pred_drift_unlabeled",
+      "window_id": "s303_scn03",
+      "data_source": "controlled_synthetic_prediction_shift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "WARNING",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "medium",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_04_data_and_pred_drift_unlabeled",
+      "window_id": "s303_scn04",
+      "data_source": "controlled_synthetic_multi_drift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "high",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_05_genuine_perf_degradation_labeled",
+      "window_id": "s303_scn05",
+      "data_source": "controlled_synthetic_concept_shift",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "critical",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift",
+        "model_performance"
+      ]
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_06_perf_degradation_partial_labels",
+      "window_id": "s303_scn06",
+      "data_source": "controlled_partial_10pct_labels",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_07_data_quality_corruption",
+      "window_id": "s303_scn07",
+      "data_source": "controlled_synthetic_quality_corruption",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "high",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift",
+        "data_quality"
+      ]
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_08_isolated_minor_noise",
+      "window_id": "s303_scn08",
+      "data_source": "controlled_negligible_noise_on_real",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "critical",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "model_performance"
+      ]
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s303_scn09_w1",
+      "data_source": "real_held_out_subsample",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s303_scn09_w2",
+      "data_source": "controlled_multi_window_persistence",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "high",
+      "transition": "NORMAL -> WARNING",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s303_scn09_w3",
+      "data_source": "controlled_multi_window_persistence",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "high",
+      "transition": "WARNING -> CRITICAL",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s303_scn09_w4",
+      "data_source": "controlled_multi_window_persistence",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "high",
+      "transition": null,
+      "is_duplicate_ongoing": true,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_10_recovery_after_drift",
+      "window_id": "s303_scn10_w1",
+      "data_source": "controlled_synthetic_covariate_shift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "low",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift"
+      ]
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_10_recovery_after_drift",
+      "window_id": "s303_scn10_w2",
+      "data_source": "real_held_out_subsample",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "NORMAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": "WARNING -> NORMAL",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_11_delayed_labels_progression",
+      "window_id": "s303_scn11_w1",
+      "data_source": "controlled_delayed_labels_0pct",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_11_delayed_labels_progression",
+      "window_id": "s303_scn11_w2",
+      "data_source": "controlled_delayed_labels_15pct",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": true,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_11_delayed_labels_progression",
+      "window_id": "s303_scn11_w3",
+      "data_source": "controlled_delayed_labels_80pct",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "critical",
+      "transition": "INSUFFICIENT_EVIDENCE -> CRITICAL",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift",
+        "model_performance"
+      ]
+    },
+    {
+      "seed": 303,
+      "scenario_id": "scn_12_insufficient_evidence",
+      "window_id": "s303_scn12",
+      "data_source": "real_held_out_small_slice",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_01_normal_reference_like",
+      "window_id": "s404_scn01",
+      "data_source": "real_held_out_subsample",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_02_data_drift_no_perf_drop",
+      "window_id": "s404_scn02",
+      "data_source": "controlled_synthetic_covariate_shift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "critical",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "model_performance"
+      ]
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_03_pred_drift_unlabeled",
+      "window_id": "s404_scn03",
+      "data_source": "controlled_synthetic_prediction_shift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "WARNING",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "medium",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_04_data_and_pred_drift_unlabeled",
+      "window_id": "s404_scn04",
+      "data_source": "controlled_synthetic_multi_drift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "high",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_05_genuine_perf_degradation_labeled",
+      "window_id": "s404_scn05",
+      "data_source": "controlled_synthetic_concept_shift",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "critical",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift",
+        "model_performance"
+      ]
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_06_perf_degradation_partial_labels",
+      "window_id": "s404_scn06",
+      "data_source": "controlled_partial_10pct_labels",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_07_data_quality_corruption",
+      "window_id": "s404_scn07",
+      "data_source": "controlled_synthetic_quality_corruption",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "high",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift",
+        "data_quality"
+      ]
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_08_isolated_minor_noise",
+      "window_id": "s404_scn08",
+      "data_source": "controlled_negligible_noise_on_real",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "NORMAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s404_scn09_w1",
+      "data_source": "real_held_out_subsample",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s404_scn09_w2",
+      "data_source": "controlled_multi_window_persistence",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "high",
+      "transition": "NORMAL -> WARNING",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s404_scn09_w3",
+      "data_source": "controlled_multi_window_persistence",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "high",
+      "transition": "WARNING -> CRITICAL",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s404_scn09_w4",
+      "data_source": "controlled_multi_window_persistence",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "high",
+      "transition": null,
+      "is_duplicate_ongoing": true,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_10_recovery_after_drift",
+      "window_id": "s404_scn10_w1",
+      "data_source": "controlled_synthetic_covariate_shift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "critical",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "model_performance"
+      ]
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_10_recovery_after_drift",
+      "window_id": "s404_scn10_w2",
+      "data_source": "real_held_out_subsample",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "NORMAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": "CRITICAL -> NORMAL",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_11_delayed_labels_progression",
+      "window_id": "s404_scn11_w1",
+      "data_source": "controlled_delayed_labels_0pct",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_11_delayed_labels_progression",
+      "window_id": "s404_scn11_w2",
+      "data_source": "controlled_delayed_labels_15pct",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": true,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_11_delayed_labels_progression",
+      "window_id": "s404_scn11_w3",
+      "data_source": "controlled_delayed_labels_80pct",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "critical",
+      "transition": "INSUFFICIENT_EVIDENCE -> CRITICAL",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift",
+        "model_performance"
+      ]
+    },
+    {
+      "seed": 404,
+      "scenario_id": "scn_12_insufficient_evidence",
+      "window_id": "s404_scn12",
+      "data_source": "real_held_out_small_slice",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_01_normal_reference_like",
+      "window_id": "s505_scn01",
+      "data_source": "real_held_out_subsample",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_02_data_drift_no_perf_drop",
+      "window_id": "s505_scn02",
+      "data_source": "controlled_synthetic_covariate_shift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "WARNING",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "low",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift"
+      ]
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_03_pred_drift_unlabeled",
+      "window_id": "s505_scn03",
+      "data_source": "controlled_synthetic_prediction_shift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "WARNING",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "medium",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_04_data_and_pred_drift_unlabeled",
+      "window_id": "s505_scn04",
+      "data_source": "controlled_synthetic_multi_drift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "high",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_05_genuine_perf_degradation_labeled",
+      "window_id": "s505_scn05",
+      "data_source": "controlled_synthetic_concept_shift",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "critical",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift",
+        "model_performance"
+      ]
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_06_perf_degradation_partial_labels",
+      "window_id": "s505_scn06",
+      "data_source": "controlled_partial_10pct_labels",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_07_data_quality_corruption",
+      "window_id": "s505_scn07",
+      "data_source": "controlled_synthetic_quality_corruption",
+      "expected_status": "WARNING",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "high",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift",
+        "data_quality"
+      ]
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_08_isolated_minor_noise",
+      "window_id": "s505_scn08",
+      "data_source": "controlled_negligible_noise_on_real",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "NORMAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s505_scn09_w1",
+      "data_source": "real_held_out_subsample",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "critical",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "model_performance"
+      ]
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s505_scn09_w2",
+      "data_source": "controlled_multi_window_persistence",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "high",
+      "transition": "CRITICAL -> WARNING",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s505_scn09_w3",
+      "data_source": "controlled_multi_window_persistence",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "high",
+      "transition": "WARNING -> CRITICAL",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_09_persistent_drift_multi_window",
+      "window_id": "s505_scn09_w4",
+      "data_source": "controlled_multi_window_persistence",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "high",
+      "transition": null,
+      "is_duplicate_ongoing": true,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift"
+      ]
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_10_recovery_after_drift",
+      "window_id": "s505_scn10_w1",
+      "data_source": "controlled_synthetic_covariate_shift",
+      "expected_status": "WARNING",
+      "baseline_a_status": "WARNING",
+      "baseline_b_status": "WARNING",
+      "baseline_c_status": "WARNING",
+      "driftguard_status": "WARNING",
+      "driftguard_severity": "low",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "data_drift"
+      ]
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_10_recovery_after_drift",
+      "window_id": "s505_scn10_w2",
+      "data_source": "real_held_out_subsample",
+      "expected_status": "NORMAL",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "NORMAL",
+      "driftguard_status": "NORMAL",
+      "driftguard_severity": "none",
+      "transition": "WARNING -> NORMAL",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": []
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_11_delayed_labels_progression",
+      "window_id": "s505_scn11_w1",
+      "data_source": "controlled_delayed_labels_0pct",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_11_delayed_labels_progression",
+      "window_id": "s505_scn11_w2",
+      "data_source": "controlled_delayed_labels_15pct",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": true,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_11_delayed_labels_progression",
+      "window_id": "s505_scn11_w3",
+      "data_source": "controlled_delayed_labels_80pct",
+      "expected_status": "CRITICAL",
+      "baseline_a_status": "CRITICAL",
+      "baseline_b_status": "CRITICAL",
+      "baseline_c_status": "CRITICAL",
+      "driftguard_status": "CRITICAL",
+      "driftguard_severity": "critical",
+      "transition": "INSUFFICIENT_EVIDENCE -> CRITICAL",
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": true,
+      "triggering_signals": [
+        "data_drift",
+        "prediction_drift",
+        "model_performance"
+      ]
+    },
+    {
+      "seed": 505,
+      "scenario_id": "scn_12_insufficient_evidence",
+      "window_id": "s505_scn12",
+      "data_source": "real_held_out_small_slice",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "baseline_a_status": "NORMAL",
+      "baseline_b_status": "NORMAL",
+      "baseline_c_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_status": "INSUFFICIENT_EVIDENCE",
+      "driftguard_severity": "info",
+      "transition": null,
+      "is_duplicate_ongoing": false,
+      "requires_retraining_review": false,
+      "triggering_signals": [
+        "label_availability"
+      ]
+    }
+  ]
+}

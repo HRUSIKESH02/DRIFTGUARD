@@ -1,0 +1,67 @@
+{
+  "model_name": "decision_tree",
+  "display_name": "Decision Tree",
+  "version": "v1",
+  "adapter_type": "sklearn",
+  "estimator_class": "DecisionTreeClassifier",
+  "preprocessing_strategy": "median unscaled (numeric), most_frequent+OneHotEncoder (nominal)",
+  "tuning_method": "RandomizedSearchCV(n_iter=12, 5-fold StratifiedKFold on train split)",
+  "best_cv_score": 0.8240638812826049,
+  "best_hyperparameters": {
+    "min_samples_split": 40,
+    "min_samples_leaf": 20,
+    "max_depth": 5,
+    "criterion": "entropy"
+  },
+  "validation_metrics": {
+    "accuracy": 0.7849538679914834,
+    "precision": 0.642570281124498,
+    "recall": 0.42780748663101603,
+    "f1_score": 0.5136436597110754,
+    "roc_auc": 0.8197473455785477,
+    "confusion_matrix": [
+      [
+        946,
+        89
+      ],
+      [
+        214,
+        160
+      ]
+    ],
+    "sample_count": 1409,
+    "positive_rate": 0.2654364797728886
+  },
+  "test_metrics": {
+    "accuracy": 0.7835344215755855,
+    "precision": 0.6311787072243346,
+    "recall": 0.44385026737967914,
+    "f1_score": 0.521193092621664,
+    "roc_auc": 0.8329277429021675,
+    "confusion_matrix": [
+      [
+        938,
+        97
+      ],
+      [
+        208,
+        166
+      ]
+    ],
+    "sample_count": 1409,
+    "positive_rate": 0.2654364797728886
+  },
+  "efficiency": {
+    "tuning_time_seconds": 6.2739,
+    "training_time_seconds": 0.24,
+    "inference_latency_ms_total": 128.6184,
+    "inference_latency_ms_per_record": 0.091283,
+    "model_size_bytes": 12468,
+    "model_size_mb": 0.0119,
+    "peak_training_memory_mb": 4.1455,
+    "peak_inference_memory_mb": 1.6503
+  },
+  "artifact_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\decision_tree\\v1\\decision_tree_v1.joblib",
+  "metadata_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\decision_tree\\v1\\metadata.json",
+  "is_best_validation_model": false
+}

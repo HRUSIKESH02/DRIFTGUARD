@@ -1,0 +1,33 @@
+# Virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend dependencies & build artifacts
+frontend/node_modules/
+frontend/dist/
+
+# Runtime telemetry, SQLite locks & logs
+data/live/
+data/multi_model/
+data/cross_model_drift/
+data/incoming/
+logs/
+*.log
+*.db-wal
+*.db-shm
+*.reset_requested
+
+# Local secrets, environment & temp Office files
+.env
+.env.*
+.streamlit/secrets.toml
+~$*.docx
+.DS_Store
+Thumbs.db

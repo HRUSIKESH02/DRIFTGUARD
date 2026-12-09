@@ -1,0 +1,10 @@
+experiment_id,data_source,total_predictions,labels_received,pending_labels,coverage_pct,duplicates,invalids,unknowns,avg_delay_s,median_delay_s,accuracy,f1_score,roc_auc,monitor_detected,monitor_status,monitor_severity
+exp_1_immediate_labels,real_phase3_labels_with_simulated_arrival_times,200,200,0,100.0,0,0,0,0.0,0.0,0.78,0.5417,0.8638,True,detected,medium
+exp_2_fixed_delay,real_phase3_labels_with_simulated_arrival_times,200,200,0,100.0,0,0,0,300.0,300.0,0.78,0.5417,0.8638,True,detected,medium
+exp_3_partial_30pct,real_phase3_labels_with_simulated_arrival_times,200,60,140,30.0,0,0,0,224.67,226.5,0.7667,0.4167,0.8769,True,detected,high
+exp_4_out_of_order,real_phase3_labels_with_simulated_arrival_times,200,200,0,100.0,0,0,0,306.66,310.68,0.78,0.5417,0.8638,True,detected,medium
+exp_5_duplicate_labels,real_phase3_labels_with_simulated_arrival_times,200,200,0,100.0,50,0,0,0.0,0.0,0.78,0.5417,0.8638,True,detected,medium
+exp_6_invalid_labels,controlled_synthetic_label_corruption,200,160,40,80.0,0,40,0,60.0,60.0,0.7625,0.5476,0.8627,False,ok,none
+exp_7_unknown_event_ids,controlled_unknown_event_injection,200,200,0,100.0,0,0,25,0.0,0.0,0.78,0.5417,0.8638,True,detected,medium
+exp_8_performance_degradation,controlled_synthetic_degradation,200,200,0,100.0,0,0,0,180.0,180.0,0.45,0.2466,0.4397,True,detected,high
+exp_9_insufficient_labeled_samples,real_phase3_labels_with_simulated_arrival_times,200,15,185,7.5,0,0,0,90.0,90.0,0.7333,0.3333,0.8077,False,insufficient_label_coverage,info

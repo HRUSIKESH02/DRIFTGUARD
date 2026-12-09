@@ -1,0 +1,68 @@
+{
+  "model_name": "random_forest",
+  "display_name": "Random Forest",
+  "version": "v1",
+  "adapter_type": "sklearn",
+  "estimator_class": "RandomForestClassifier",
+  "preprocessing_strategy": "median unscaled (numeric), most_frequent+OneHotEncoder (nominal)",
+  "tuning_method": "RandomizedSearchCV(n_iter=12, 5-fold StratifiedKFold on train split)",
+  "best_cv_score": 0.8485419827912464,
+  "best_hyperparameters": {
+    "n_estimators": 350,
+    "min_samples_split": 5,
+    "min_samples_leaf": 8,
+    "max_features": "sqrt",
+    "max_depth": 14
+  },
+  "validation_metrics": {
+    "accuracy": 0.7920511000709723,
+    "precision": 0.6551724137931034,
+    "recall": 0.4572192513368984,
+    "f1_score": 0.5385826771653544,
+    "roc_auc": 0.8365767650933891,
+    "confusion_matrix": [
+      [
+        945,
+        90
+      ],
+      [
+        203,
+        171
+      ]
+    ],
+    "sample_count": 1409,
+    "positive_rate": 0.2654364797728886
+  },
+  "test_metrics": {
+    "accuracy": 0.7934705464868701,
+    "precision": 0.654275092936803,
+    "recall": 0.47058823529411764,
+    "f1_score": 0.5474339035769828,
+    "roc_auc": 0.8416130615619107,
+    "confusion_matrix": [
+      [
+        942,
+        93
+      ],
+      [
+        198,
+        176
+      ]
+    ],
+    "sample_count": 1409,
+    "positive_rate": 0.2654364797728886
+  },
+  "efficiency": {
+    "tuning_time_seconds": 96.4423,
+    "training_time_seconds": 7.5242,
+    "inference_latency_ms_total": 749.7436,
+    "inference_latency_ms_per_record": 0.53211,
+    "model_size_bytes": 9820363,
+    "model_size_mb": 9.3654,
+    "peak_training_memory_mb": 4.1456,
+    "peak_inference_memory_mb": 1.6567
+  },
+  "artifact_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\random_forest\\v1\\random_forest_v1.joblib",
+  "metadata_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\random_forest\\v1\\metadata.json",
+  "is_best_validation_model": false
+}

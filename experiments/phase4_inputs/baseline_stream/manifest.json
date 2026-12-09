@@ -1,0 +1,48 @@
+{
+  "description": "Immutable snapshot of Phase 3 streaming outputs for Phase 4 reproducible monitoring experiments.",
+  "source_files": {
+    "predictions": "data\\incoming\\stream_predictions.jsonl",
+    "labels": "data\\incoming\\stream_labels.jsonl"
+  },
+  "preserved_files": {
+    "predictions": {
+      "path": "experiments\\phase4_inputs\\baseline_stream\\stream_predictions.jsonl",
+      "bytes": 177942,
+      "record_count": 200,
+      "sha256": "5e71d5011a10011c7c33858d3d6fd44d84ac10fac49df85131da139dfa90a29c"
+    },
+    "labels": {
+      "path": "experiments\\phase4_inputs\\baseline_stream\\stream_labels.jsonl",
+      "bytes": 38458,
+      "record_count": 200,
+      "sha256": "2adb5bdb8e5163131c33146a9bd72239b8d57128308239986e258432c699f037"
+    }
+  },
+  "source_dataset": "data/reference/WA_Fn-UseC_-Telco-Customer-Churn.csv",
+  "model": {
+    "adapter_type": "sklearn",
+    "model_name": "baseline_churn_model",
+    "model_path": "models/baseline_model.joblib",
+    "task_type": "classification"
+  },
+  "split": {
+    "type": "stratified_train_val_test_held_out_test_replay",
+    "random_state": 42,
+    "train_ratio": 0.6,
+    "val_ratio": 0.2,
+    "test_ratio": 0.2,
+    "replay_held_out_only": true
+  },
+  "stream_config": {
+    "delivery_mode": "batch",
+    "batch_size": 25,
+    "arrival_interval_seconds": 0.01,
+    "max_records": 200,
+    "loop": false,
+    "output_format": "jsonl",
+    "predictions_output_file": "data/incoming/stream_predictions.jsonl",
+    "labels_output_file": "data/incoming/stream_labels.jsonl",
+    "failed_events_file": "data/incoming/stream_failed_events.jsonl",
+    "replay_held_out_only": true
+  }
+}

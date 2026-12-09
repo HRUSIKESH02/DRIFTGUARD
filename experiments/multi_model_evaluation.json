@@ -1,0 +1,394 @@
+{
+  "created_at": "2026-12-04T09:27:41.970979+00:00",
+  "random_state": 42,
+  "cv_folds": 5,
+  "selection_metric": "roc_auc",
+  "numeric_features": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "categorical_features": [
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "split_metadata": {
+    "random_state": 42,
+    "requested_ratios": {
+      "train": 0.6,
+      "val": 0.2,
+      "test": 0.2
+    },
+    "counts": {
+      "total": 7043,
+      "train": 4225,
+      "val": 1409,
+      "test": 1409
+    },
+    "positive_rate": {
+      "overall": 0.2653698707936959,
+      "train": 0.26532544378698225,
+      "val": 0.2654364797728886,
+      "test": 0.2654364797728886
+    }
+  },
+  "best_validation_model_name": "xgboost",
+  "registry_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\registry.json",
+  "json_report_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\experiments\\multi_model_evaluation.json",
+  "csv_report_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\experiments\\multi_model_evaluation.csv",
+  "models": [
+    {
+      "model_name": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "version": "v1",
+      "adapter_type": "sklearn",
+      "estimator_class": "LogisticRegression",
+      "preprocessing_strategy": "median+StandardScaler (numeric), most_frequent+OneHotEncoder (nominal)",
+      "tuning_method": "GridSearchCV(5-fold StratifiedKFold on train split)",
+      "best_cv_score": 0.8481664514644878,
+      "best_hyperparameters": {
+        "C": 10.0,
+        "class_weight": null
+      },
+      "validation_metrics": {
+        "accuracy": 0.8041163946061036,
+        "precision": 0.6611842105263158,
+        "recall": 0.5374331550802139,
+        "f1_score": 0.5929203539823009,
+        "roc_auc": 0.8365922653646439,
+        "confusion_matrix": [
+          [
+            932,
+            103
+          ],
+          [
+            173,
+            201
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "test_metrics": {
+        "accuracy": 0.7991483321504613,
+        "precision": 0.6417445482866043,
+        "recall": 0.5508021390374331,
+        "f1_score": 0.5928057553956835,
+        "roc_auc": 0.8423338241752564,
+        "confusion_matrix": [
+          [
+            920,
+            115
+          ],
+          [
+            168,
+            206
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "efficiency": {
+        "tuning_time_seconds": 8.2294,
+        "training_time_seconds": 0.2825,
+        "inference_latency_ms_total": 127.4126,
+        "inference_latency_ms_per_record": 0.090428,
+        "model_size_bytes": 8458,
+        "model_size_mb": 0.0081,
+        "peak_training_memory_mb": 4.1475,
+        "peak_inference_memory_mb": 1.6529
+      },
+      "artifact_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\logistic_regression\\v1\\logistic_regression_v1.joblib",
+      "metadata_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\logistic_regression\\v1\\metadata.json",
+      "is_best_validation_model": false
+    },
+    {
+      "model_name": "decision_tree",
+      "display_name": "Decision Tree",
+      "version": "v1",
+      "adapter_type": "sklearn",
+      "estimator_class": "DecisionTreeClassifier",
+      "preprocessing_strategy": "median unscaled (numeric), most_frequent+OneHotEncoder (nominal)",
+      "tuning_method": "RandomizedSearchCV(n_iter=12, 5-fold StratifiedKFold on train split)",
+      "best_cv_score": 0.8240638812826049,
+      "best_hyperparameters": {
+        "min_samples_split": 40,
+        "min_samples_leaf": 20,
+        "max_depth": 5,
+        "criterion": "entropy"
+      },
+      "validation_metrics": {
+        "accuracy": 0.7849538679914834,
+        "precision": 0.642570281124498,
+        "recall": 0.42780748663101603,
+        "f1_score": 0.5136436597110754,
+        "roc_auc": 0.8197473455785477,
+        "confusion_matrix": [
+          [
+            946,
+            89
+          ],
+          [
+            214,
+            160
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "test_metrics": {
+        "accuracy": 0.7835344215755855,
+        "precision": 0.6311787072243346,
+        "recall": 0.44385026737967914,
+        "f1_score": 0.521193092621664,
+        "roc_auc": 0.8329277429021675,
+        "confusion_matrix": [
+          [
+            938,
+            97
+          ],
+          [
+            208,
+            166
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "efficiency": {
+        "tuning_time_seconds": 6.2739,
+        "training_time_seconds": 0.24,
+        "inference_latency_ms_total": 128.6184,
+        "inference_latency_ms_per_record": 0.091283,
+        "model_size_bytes": 12468,
+        "model_size_mb": 0.0119,
+        "peak_training_memory_mb": 4.1455,
+        "peak_inference_memory_mb": 1.6503
+      },
+      "artifact_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\decision_tree\\v1\\decision_tree_v1.joblib",
+      "metadata_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\decision_tree\\v1\\metadata.json",
+      "is_best_validation_model": false
+    },
+    {
+      "model_name": "random_forest",
+      "display_name": "Random Forest",
+      "version": "v1",
+      "adapter_type": "sklearn",
+      "estimator_class": "RandomForestClassifier",
+      "preprocessing_strategy": "median unscaled (numeric), most_frequent+OneHotEncoder (nominal)",
+      "tuning_method": "RandomizedSearchCV(n_iter=12, 5-fold StratifiedKFold on train split)",
+      "best_cv_score": 0.8485419827912464,
+      "best_hyperparameters": {
+        "n_estimators": 350,
+        "min_samples_split": 5,
+        "min_samples_leaf": 8,
+        "max_features": "sqrt",
+        "max_depth": 14
+      },
+      "validation_metrics": {
+        "accuracy": 0.7920511000709723,
+        "precision": 0.6551724137931034,
+        "recall": 0.4572192513368984,
+        "f1_score": 0.5385826771653544,
+        "roc_auc": 0.8365767650933891,
+        "confusion_matrix": [
+          [
+            945,
+            90
+          ],
+          [
+            203,
+            171
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "test_metrics": {
+        "accuracy": 0.7934705464868701,
+        "precision": 0.654275092936803,
+        "recall": 0.47058823529411764,
+        "f1_score": 0.5474339035769828,
+        "roc_auc": 0.8416130615619107,
+        "confusion_matrix": [
+          [
+            942,
+            93
+          ],
+          [
+            198,
+            176
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "efficiency": {
+        "tuning_time_seconds": 96.4423,
+        "training_time_seconds": 7.5242,
+        "inference_latency_ms_total": 749.7436,
+        "inference_latency_ms_per_record": 0.53211,
+        "model_size_bytes": 9820363,
+        "model_size_mb": 9.3654,
+        "peak_training_memory_mb": 4.1456,
+        "peak_inference_memory_mb": 1.6567
+      },
+      "artifact_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\random_forest\\v1\\random_forest_v1.joblib",
+      "metadata_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\random_forest\\v1\\metadata.json",
+      "is_best_validation_model": false
+    },
+    {
+      "model_name": "xgboost",
+      "display_name": "XGBoost",
+      "version": "v1",
+      "adapter_type": "xgboost",
+      "estimator_class": "XGBClassifier",
+      "preprocessing_strategy": "median unscaled (numeric), most_frequent+OneHotEncoder (nominal)",
+      "tuning_method": "RandomizedSearchCV(n_iter=12, 5-fold StratifiedKFold on train split)",
+      "best_cv_score": 0.8473283890632768,
+      "best_hyperparameters": {
+        "subsample": 0.9,
+        "n_estimators": 180,
+        "min_child_weight": 3,
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "colsample_bytree": 0.8
+      },
+      "validation_metrics": {
+        "accuracy": 0.8019872249822569,
+        "precision": 0.6714801444043321,
+        "recall": 0.49732620320855614,
+        "f1_score": 0.5714285714285714,
+        "roc_auc": 0.8388398046965821,
+        "confusion_matrix": [
+          [
+            944,
+            91
+          ],
+          [
+            188,
+            186
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "test_metrics": {
+        "accuracy": 0.801277501774308,
+        "precision": 0.6654929577464789,
+        "recall": 0.5053475935828877,
+        "f1_score": 0.574468085106383,
+        "roc_auc": 0.846038389005141,
+        "confusion_matrix": [
+          [
+            940,
+            95
+          ],
+          [
+            185,
+            189
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "efficiency": {
+        "tuning_time_seconds": 114.3384,
+        "training_time_seconds": 2.0053,
+        "inference_latency_ms_total": 151.5605,
+        "inference_latency_ms_per_record": 0.107566,
+        "model_size_bytes": 220934,
+        "model_size_mb": 0.2107,
+        "peak_training_memory_mb": 4.1457,
+        "peak_inference_memory_mb": 1.6549
+      },
+      "artifact_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\xgboost\\v1\\xgboost_v1.joblib",
+      "metadata_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\xgboost\\v1\\metadata.json",
+      "is_best_validation_model": true
+    },
+    {
+      "model_name": "lightgbm",
+      "display_name": "LightGBM",
+      "version": "v1",
+      "adapter_type": "lightgbm",
+      "estimator_class": "LGBMClassifier",
+      "preprocessing_strategy": "median unscaled (numeric), most_frequent+OneHotEncoder (nominal)",
+      "tuning_method": "RandomizedSearchCV(n_iter=12, 5-fold StratifiedKFold on train split)",
+      "best_cv_score": 0.8471166245538265,
+      "best_hyperparameters": {
+        "subsample": 0.8,
+        "num_leaves": 15,
+        "n_estimators": 100,
+        "min_child_samples": 20,
+        "max_depth": -1,
+        "learning_rate": 0.03,
+        "colsample_bytree": 1.0
+      },
+      "validation_metrics": {
+        "accuracy": 0.7963094393186657,
+        "precision": 0.669260700389105,
+        "recall": 0.45989304812834225,
+        "f1_score": 0.5451664025356577,
+        "roc_auc": 0.8372342349324446,
+        "confusion_matrix": [
+          [
+            950,
+            85
+          ],
+          [
+            202,
+            172
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "test_metrics": {
+        "accuracy": 0.7906316536550745,
+        "precision": 0.6457564575645757,
+        "recall": 0.4679144385026738,
+        "f1_score": 0.5426356589147286,
+        "roc_auc": 0.8438192668371697,
+        "confusion_matrix": [
+          [
+            939,
+            96
+          ],
+          [
+            199,
+            175
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "efficiency": {
+        "tuning_time_seconds": 24.2977,
+        "training_time_seconds": 0.4888,
+        "inference_latency_ms_total": 168.66,
+        "inference_latency_ms_per_record": 0.119702,
+        "model_size_bytes": 188127,
+        "model_size_mb": 0.1794,
+        "peak_training_memory_mb": 4.146,
+        "peak_inference_memory_mb": 1.6516
+      },
+      "artifact_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\lightgbm\\v1\\lightgbm_v1.joblib",
+      "metadata_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\lightgbm\\v1\\metadata.json",
+      "is_best_validation_model": false
+    }
+  ]
+}

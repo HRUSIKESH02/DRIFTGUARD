@@ -1,0 +1,65 @@
+{
+  "model_name": "logistic_regression",
+  "display_name": "Logistic Regression",
+  "version": "v1",
+  "adapter_type": "sklearn",
+  "estimator_class": "LogisticRegression",
+  "preprocessing_strategy": "median+StandardScaler (numeric), most_frequent+OneHotEncoder (nominal)",
+  "tuning_method": "GridSearchCV(5-fold StratifiedKFold on train split)",
+  "best_cv_score": 0.8481664514644878,
+  "best_hyperparameters": {
+    "C": 10.0,
+    "class_weight": null
+  },
+  "validation_metrics": {
+    "accuracy": 0.8041163946061036,
+    "precision": 0.6611842105263158,
+    "recall": 0.5374331550802139,
+    "f1_score": 0.5929203539823009,
+    "roc_auc": 0.8365922653646439,
+    "confusion_matrix": [
+      [
+        932,
+        103
+      ],
+      [
+        173,
+        201
+      ]
+    ],
+    "sample_count": 1409,
+    "positive_rate": 0.2654364797728886
+  },
+  "test_metrics": {
+    "accuracy": 0.7991483321504613,
+    "precision": 0.6417445482866043,
+    "recall": 0.5508021390374331,
+    "f1_score": 0.5928057553956835,
+    "roc_auc": 0.8423338241752564,
+    "confusion_matrix": [
+      [
+        920,
+        115
+      ],
+      [
+        168,
+        206
+      ]
+    ],
+    "sample_count": 1409,
+    "positive_rate": 0.2654364797728886
+  },
+  "efficiency": {
+    "tuning_time_seconds": 8.2294,
+    "training_time_seconds": 0.2825,
+    "inference_latency_ms_total": 127.4126,
+    "inference_latency_ms_per_record": 0.090428,
+    "model_size_bytes": 8458,
+    "model_size_mb": 0.0081,
+    "peak_training_memory_mb": 4.1475,
+    "peak_inference_memory_mb": 1.6529
+  },
+  "artifact_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\logistic_regression\\v1\\logistic_regression_v1.joblib",
+  "metadata_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\logistic_regression\\v1\\metadata.json",
+  "is_best_validation_model": false
+}

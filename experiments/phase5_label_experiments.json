@@ -1,0 +1,2455 @@
+{
+  "phase": "phase5_delayed_and_partial_labels",
+  "preserved_predictions_file": "C:\\Users\\patro\\Desktop\\DriftGuard\\experiments\\phase4_inputs\\baseline_stream\\stream_predictions.jsonl",
+  "preserved_labels_file": "C:\\Users\\patro\\Desktop\\DriftGuard\\experiments\\phase4_inputs\\baseline_stream\\stream_labels.jsonl",
+  "baseline_metrics": {
+    "accuracy": 0.7998580553584103,
+    "precision": 0.6619718309859155,
+    "recall": 0.5026737967914439,
+    "f1_score": 0.5714285714285714,
+    "roc_auc": 0.839459815546772,
+    "confusion_matrix": [
+      [
+        939,
+        96
+      ],
+      [
+        186,
+        188
+      ]
+    ],
+    "sample_count": 1409,
+    "positive_rate": 0.2654364797728886
+  },
+  "config": {
+    "min_labeled_samples": 30,
+    "min_label_coverage": 0.2,
+    "performance_drop_threshold": 0.05,
+    "random_state": 42
+  },
+  "experiments": [
+    {
+      "experiment_id": "exp_1_immediate_labels",
+      "title": "All Labels Immediately Available",
+      "data_source": "real_phase3_labels_with_simulated_arrival_times",
+      "notes": "All 200 historical Phase 3 labels arrive immediately (0.0s delay).",
+      "db_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\experiments\\phase5_stores\\exp_1_immediate_labels.db",
+      "ingestion_summary": {
+        "total_submitted": 200,
+        "matched": 200,
+        "duplicate": 0,
+        "unknown_event_id": 0,
+        "invalid_label": 0
+      },
+      "availability_report": {
+        "total_predictions": 200,
+        "labels_received": 200,
+        "pending_labels": 0,
+        "label_coverage_ratio": 1.0,
+        "label_coverage_pct": 100.0,
+        "duplicate_labels": 0,
+        "invalid_labels": 0,
+        "unknown_event_ids": 0,
+        "total_label_attempts": 200,
+        "average_delay_seconds": 0.0,
+        "median_delay_seconds": 0.0,
+        "min_delay_seconds": 0.0,
+        "max_delay_seconds": 0.0,
+        "coverage_threshold": 0.2,
+        "coverage_sufficient": true,
+        "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=0.00s, median_delay=0.00s."
+      },
+      "evaluation_metrics": {
+        "sample_count": 200,
+        "pending_excluded_count": 0,
+        "accuracy": 0.78,
+        "precision": 0.6842105263157895,
+        "recall": 0.4482758620689655,
+        "f1_score": 0.5416666666666666,
+        "roc_auc": 0.8637688198154444,
+        "confusion_matrix": [
+          [
+            130,
+            12
+          ],
+          [
+            32,
+            26
+          ]
+        ],
+        "class_labels": [
+          0,
+          1
+        ],
+        "is_binary": true,
+        "single_class_window": false,
+        "sufficient_samples": true,
+        "min_sample_size": 30,
+        "roc_auc_reason": null,
+        "positive_rate": 0.29,
+        "metadata": {
+          "averaging": "binary",
+          "evaluation_status": "ok"
+        }
+      },
+      "performance_monitor": {
+        "detector_name": "delayed_label_performance_monitor",
+        "signal_type": "model_performance",
+        "batch_id": "exp_1_immediate_labels",
+        "detected": true,
+        "status": "detected",
+        "sample_size": 200,
+        "reference_sample_size": 1409,
+        "configured_threshold": 0.05,
+        "practical_threshold": 0.2,
+        "summary_score": 0.054397934722478336,
+        "severity": "medium",
+        "explanation": "Performance degradation detected on recall across 200 matched labeled record(s) (max drop=0.0544). Treated as a potential concept-drift signal rather than definitive proof of cause.",
+        "checks": [
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "label_availability",
+            "statistical_method": "label_coverage_tracking",
+            "test_statistic": 1.0,
+            "p_value": null,
+            "effect_size": 1.0,
+            "configured_threshold": 0.2,
+            "practical_threshold": null,
+            "sample_size": 200,
+            "reference_sample_size": 200,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=0.00s, median_delay=0.00s.",
+            "metadata": {
+              "total_predictions": 200,
+              "labels_received": 200,
+              "pending_labels": 0,
+              "label_coverage_ratio": 1.0,
+              "label_coverage_pct": 100.0,
+              "duplicate_labels": 0,
+              "invalid_labels": 0,
+              "unknown_event_ids": 0,
+              "total_label_attempts": 200,
+              "average_delay_seconds": 0.0,
+              "median_delay_seconds": 0.0,
+              "min_delay_seconds": 0.0,
+              "max_delay_seconds": 0.0,
+              "coverage_threshold": 0.2,
+              "coverage_sufficient": true,
+              "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=0.00s, median_delay=0.00s."
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "accuracy_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.01985805535841023,
+            "p_value": null,
+            "effect_size": 0.01985805535841023,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "accuracy stable within tolerance (baseline=0.7999, current=0.7800, drop=0.0199).",
+            "metadata": {
+              "baseline_value": 0.7998580553584103,
+              "current_value": 0.78,
+              "delta": -0.01985805535841023
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "precision_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": -0.022238695329873992,
+            "p_value": null,
+            "effect_size": 0.0,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "precision stable within tolerance (baseline=0.6620, current=0.6842, drop=-0.0222).",
+            "metadata": {
+              "baseline_value": 0.6619718309859155,
+              "current_value": 0.6842105263157895,
+              "delta": 0.022238695329873992
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "recall_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.054397934722478336,
+            "p_value": null,
+            "effect_size": 0.054397934722478336,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": true,
+            "status": "detected",
+            "severity": "medium",
+            "explanation": "recall degraded from 0.5027 to 0.4483 (drop=0.0544 >= 0.05).",
+            "metadata": {
+              "baseline_value": 0.5026737967914439,
+              "current_value": 0.4482758620689655,
+              "delta": -0.054397934722478336
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "f1_score_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.029761904761904767,
+            "p_value": null,
+            "effect_size": 0.029761904761904767,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "f1_score stable within tolerance (baseline=0.5714, current=0.5417, drop=0.0298).",
+            "metadata": {
+              "baseline_value": 0.5714285714285714,
+              "current_value": 0.5416666666666666,
+              "delta": -0.029761904761904767
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "roc_auc_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": -0.02430900426867244,
+            "p_value": null,
+            "effect_size": 0.0,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "roc_auc stable (baseline=0.8395, current=0.8638).",
+            "metadata": {
+              "baseline_value": 0.839459815546772,
+              "current_value": 0.8637688198154444,
+              "delta": 0.02430900426867244
+            }
+          }
+        ],
+        "metadata": {
+          "label_coverage": 1.0,
+          "pending_labels": 0,
+          "degraded_metrics": [
+            "recall"
+          ],
+          "potential_concept_drift_signal": true,
+          "current_metrics": {
+            "sample_count": 200,
+            "pending_excluded_count": 0,
+            "accuracy": 0.78,
+            "precision": 0.6842105263157895,
+            "recall": 0.4482758620689655,
+            "f1_score": 0.5416666666666666,
+            "roc_auc": 0.8637688198154444,
+            "confusion_matrix": [
+              [
+                130,
+                12
+              ],
+              [
+                32,
+                26
+              ]
+            ],
+            "class_labels": [
+              0,
+              1
+            ],
+            "is_binary": true,
+            "single_class_window": false,
+            "sufficient_samples": true,
+            "min_sample_size": 30,
+            "roc_auc_reason": null,
+            "positive_rate": 0.29,
+            "metadata": {
+              "averaging": "binary",
+              "evaluation_status": "ok"
+            }
+          },
+          "baseline_metrics": {
+            "accuracy": 0.7998580553584103,
+            "precision": 0.6619718309859155,
+            "recall": 0.5026737967914439,
+            "f1_score": 0.5714285714285714,
+            "roc_auc": 0.839459815546772,
+            "sample_count": 1409.0
+          }
+        },
+        "timestamp": "2026-11-25T19:45:02.466504+00:00"
+      }
+    },
+    {
+      "experiment_id": "exp_2_fixed_delay",
+      "title": "Labels Arriving with Fixed 300s Delay",
+      "data_source": "real_phase3_labels_with_simulated_arrival_times",
+      "notes": "All 200 labels arrive exactly 5 minutes (300.0s) after prediction.",
+      "db_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\experiments\\phase5_stores\\exp_2_fixed_delay.db",
+      "ingestion_summary": {
+        "total_submitted": 200,
+        "matched": 200,
+        "duplicate": 0,
+        "unknown_event_id": 0,
+        "invalid_label": 0
+      },
+      "availability_report": {
+        "total_predictions": 200,
+        "labels_received": 200,
+        "pending_labels": 0,
+        "label_coverage_ratio": 1.0,
+        "label_coverage_pct": 100.0,
+        "duplicate_labels": 0,
+        "invalid_labels": 0,
+        "unknown_event_ids": 0,
+        "total_label_attempts": 200,
+        "average_delay_seconds": 300.0,
+        "median_delay_seconds": 300.0,
+        "min_delay_seconds": 300.0,
+        "max_delay_seconds": 300.0,
+        "coverage_threshold": 0.2,
+        "coverage_sufficient": true,
+        "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=300.00s, median_delay=300.00s."
+      },
+      "evaluation_metrics": {
+        "sample_count": 200,
+        "pending_excluded_count": 0,
+        "accuracy": 0.78,
+        "precision": 0.6842105263157895,
+        "recall": 0.4482758620689655,
+        "f1_score": 0.5416666666666666,
+        "roc_auc": 0.8637688198154444,
+        "confusion_matrix": [
+          [
+            130,
+            12
+          ],
+          [
+            32,
+            26
+          ]
+        ],
+        "class_labels": [
+          0,
+          1
+        ],
+        "is_binary": true,
+        "single_class_window": false,
+        "sufficient_samples": true,
+        "min_sample_size": 30,
+        "roc_auc_reason": null,
+        "positive_rate": 0.29,
+        "metadata": {
+          "averaging": "binary",
+          "evaluation_status": "ok"
+        }
+      },
+      "performance_monitor": {
+        "detector_name": "delayed_label_performance_monitor",
+        "signal_type": "model_performance",
+        "batch_id": "exp_2_fixed_delay",
+        "detected": true,
+        "status": "detected",
+        "sample_size": 200,
+        "reference_sample_size": 1409,
+        "configured_threshold": 0.05,
+        "practical_threshold": 0.2,
+        "summary_score": 0.054397934722478336,
+        "severity": "medium",
+        "explanation": "Performance degradation detected on recall across 200 matched labeled record(s) (max drop=0.0544). Treated as a potential concept-drift signal rather than definitive proof of cause.",
+        "checks": [
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "label_availability",
+            "statistical_method": "label_coverage_tracking",
+            "test_statistic": 1.0,
+            "p_value": null,
+            "effect_size": 1.0,
+            "configured_threshold": 0.2,
+            "practical_threshold": null,
+            "sample_size": 200,
+            "reference_sample_size": 200,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=300.00s, median_delay=300.00s.",
+            "metadata": {
+              "total_predictions": 200,
+              "labels_received": 200,
+              "pending_labels": 0,
+              "label_coverage_ratio": 1.0,
+              "label_coverage_pct": 100.0,
+              "duplicate_labels": 0,
+              "invalid_labels": 0,
+              "unknown_event_ids": 0,
+              "total_label_attempts": 200,
+              "average_delay_seconds": 300.0,
+              "median_delay_seconds": 300.0,
+              "min_delay_seconds": 300.0,
+              "max_delay_seconds": 300.0,
+              "coverage_threshold": 0.2,
+              "coverage_sufficient": true,
+              "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=300.00s, median_delay=300.00s."
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "accuracy_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.01985805535841023,
+            "p_value": null,
+            "effect_size": 0.01985805535841023,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "accuracy stable within tolerance (baseline=0.7999, current=0.7800, drop=0.0199).",
+            "metadata": {
+              "baseline_value": 0.7998580553584103,
+              "current_value": 0.78,
+              "delta": -0.01985805535841023
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "precision_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": -0.022238695329873992,
+            "p_value": null,
+            "effect_size": 0.0,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "precision stable within tolerance (baseline=0.6620, current=0.6842, drop=-0.0222).",
+            "metadata": {
+              "baseline_value": 0.6619718309859155,
+              "current_value": 0.6842105263157895,
+              "delta": 0.022238695329873992
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "recall_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.054397934722478336,
+            "p_value": null,
+            "effect_size": 0.054397934722478336,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": true,
+            "status": "detected",
+            "severity": "medium",
+            "explanation": "recall degraded from 0.5027 to 0.4483 (drop=0.0544 >= 0.05).",
+            "metadata": {
+              "baseline_value": 0.5026737967914439,
+              "current_value": 0.4482758620689655,
+              "delta": -0.054397934722478336
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "f1_score_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.029761904761904767,
+            "p_value": null,
+            "effect_size": 0.029761904761904767,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "f1_score stable within tolerance (baseline=0.5714, current=0.5417, drop=0.0298).",
+            "metadata": {
+              "baseline_value": 0.5714285714285714,
+              "current_value": 0.5416666666666666,
+              "delta": -0.029761904761904767
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "roc_auc_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": -0.02430900426867244,
+            "p_value": null,
+            "effect_size": 0.0,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "roc_auc stable (baseline=0.8395, current=0.8638).",
+            "metadata": {
+              "baseline_value": 0.839459815546772,
+              "current_value": 0.8637688198154444,
+              "delta": 0.02430900426867244
+            }
+          }
+        ],
+        "metadata": {
+          "label_coverage": 1.0,
+          "pending_labels": 0,
+          "degraded_metrics": [
+            "recall"
+          ],
+          "potential_concept_drift_signal": true,
+          "current_metrics": {
+            "sample_count": 200,
+            "pending_excluded_count": 0,
+            "accuracy": 0.78,
+            "precision": 0.6842105263157895,
+            "recall": 0.4482758620689655,
+            "f1_score": 0.5416666666666666,
+            "roc_auc": 0.8637688198154444,
+            "confusion_matrix": [
+              [
+                130,
+                12
+              ],
+              [
+                32,
+                26
+              ]
+            ],
+            "class_labels": [
+              0,
+              1
+            ],
+            "is_binary": true,
+            "single_class_window": false,
+            "sufficient_samples": true,
+            "min_sample_size": 30,
+            "roc_auc_reason": null,
+            "positive_rate": 0.29,
+            "metadata": {
+              "averaging": "binary",
+              "evaluation_status": "ok"
+            }
+          },
+          "baseline_metrics": {
+            "accuracy": 0.7998580553584103,
+            "precision": 0.6619718309859155,
+            "recall": 0.5026737967914439,
+            "f1_score": 0.5714285714285714,
+            "roc_auc": 0.839459815546772,
+            "sample_count": 1409.0
+          }
+        },
+        "timestamp": "2026-11-25T19:45:04.084431+00:00"
+      }
+    },
+    {
+      "experiment_id": "exp_3_partial_30pct",
+      "title": "Partial Label Availability (30% Coverage)",
+      "data_source": "real_phase3_labels_with_simulated_arrival_times",
+      "notes": "Only 60/200 labels arrive (seed=42); 140 pending records excluded from metrics.",
+      "db_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\experiments\\phase5_stores\\exp_3_partial_30pct.db",
+      "ingestion_summary": {
+        "total_submitted": 60,
+        "matched": 60,
+        "duplicate": 0,
+        "unknown_event_id": 0,
+        "invalid_label": 0
+      },
+      "availability_report": {
+        "total_predictions": 200,
+        "labels_received": 60,
+        "pending_labels": 140,
+        "label_coverage_ratio": 0.3,
+        "label_coverage_pct": 30.0,
+        "duplicate_labels": 0,
+        "invalid_labels": 0,
+        "unknown_event_ids": 0,
+        "total_label_attempts": 60,
+        "average_delay_seconds": 224.66666666666666,
+        "median_delay_seconds": 226.5,
+        "min_delay_seconds": 128.0,
+        "max_delay_seconds": 318.0,
+        "coverage_threshold": 0.2,
+        "coverage_sufficient": true,
+        "explanation": "Label coverage 30.0% (60/200) meets threshold 20.0%; pending=140, mean_delay=224.67s, median_delay=226.50s."
+      },
+      "evaluation_metrics": {
+        "sample_count": 60,
+        "pending_excluded_count": 140,
+        "accuracy": 0.7666666666666667,
+        "precision": 0.7142857142857143,
+        "recall": 0.29411764705882354,
+        "f1_score": 0.4166666666666667,
+        "roc_auc": 0.8768809849521204,
+        "confusion_matrix": [
+          [
+            41,
+            2
+          ],
+          [
+            12,
+            5
+          ]
+        ],
+        "class_labels": [
+          0,
+          1
+        ],
+        "is_binary": true,
+        "single_class_window": false,
+        "sufficient_samples": true,
+        "min_sample_size": 30,
+        "roc_auc_reason": null,
+        "positive_rate": 0.2833333333333333,
+        "metadata": {
+          "averaging": "binary",
+          "evaluation_status": "ok"
+        }
+      },
+      "performance_monitor": {
+        "detector_name": "delayed_label_performance_monitor",
+        "signal_type": "model_performance",
+        "batch_id": "exp_3_partial_30pct",
+        "detected": true,
+        "status": "detected",
+        "sample_size": 60,
+        "reference_sample_size": 1409,
+        "configured_threshold": 0.05,
+        "practical_threshold": 0.2,
+        "summary_score": 0.20855614973262032,
+        "severity": "high",
+        "explanation": "Performance degradation detected on recall, f1_score across 60 matched labeled record(s) (max drop=0.2086). Treated as a potential concept-drift signal rather than definitive proof of cause.",
+        "checks": [
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "label_availability",
+            "statistical_method": "label_coverage_tracking",
+            "test_statistic": 0.3,
+            "p_value": null,
+            "effect_size": 0.3,
+            "configured_threshold": 0.2,
+            "practical_threshold": null,
+            "sample_size": 60,
+            "reference_sample_size": 200,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "Label coverage 30.0% (60/200) meets threshold 20.0%; pending=140, mean_delay=224.67s, median_delay=226.50s.",
+            "metadata": {
+              "total_predictions": 200,
+              "labels_received": 60,
+              "pending_labels": 140,
+              "label_coverage_ratio": 0.3,
+              "label_coverage_pct": 30.0,
+              "duplicate_labels": 0,
+              "invalid_labels": 0,
+              "unknown_event_ids": 0,
+              "total_label_attempts": 60,
+              "average_delay_seconds": 224.66666666666666,
+              "median_delay_seconds": 226.5,
+              "min_delay_seconds": 128.0,
+              "max_delay_seconds": 318.0,
+              "coverage_threshold": 0.2,
+              "coverage_sufficient": true,
+              "explanation": "Label coverage 30.0% (60/200) meets threshold 20.0%; pending=140, mean_delay=224.67s, median_delay=226.50s."
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "accuracy_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.03319138869174354,
+            "p_value": null,
+            "effect_size": 0.03319138869174354,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 60,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "accuracy stable within tolerance (baseline=0.7999, current=0.7667, drop=0.0332).",
+            "metadata": {
+              "baseline_value": 0.7998580553584103,
+              "current_value": 0.7666666666666667,
+              "delta": -0.03319138869174354
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "precision_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": -0.0523138832997988,
+            "p_value": null,
+            "effect_size": 0.0,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 60,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "precision stable within tolerance (baseline=0.6620, current=0.7143, drop=-0.0523).",
+            "metadata": {
+              "baseline_value": 0.6619718309859155,
+              "current_value": 0.7142857142857143,
+              "delta": 0.0523138832997988
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "recall_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.20855614973262032,
+            "p_value": null,
+            "effect_size": 0.20855614973262032,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 60,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": true,
+            "status": "detected",
+            "severity": "high",
+            "explanation": "recall degraded from 0.5027 to 0.2941 (drop=0.2086 >= 0.05).",
+            "metadata": {
+              "baseline_value": 0.5026737967914439,
+              "current_value": 0.29411764705882354,
+              "delta": -0.20855614973262032
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "f1_score_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.1547619047619047,
+            "p_value": null,
+            "effect_size": 0.1547619047619047,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 60,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": true,
+            "status": "detected",
+            "severity": "high",
+            "explanation": "f1_score degraded from 0.5714 to 0.4167 (drop=0.1548 >= 0.05).",
+            "metadata": {
+              "baseline_value": 0.5714285714285714,
+              "current_value": 0.4166666666666667,
+              "delta": -0.1547619047619047
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "roc_auc_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": -0.03742116940534845,
+            "p_value": null,
+            "effect_size": 0.0,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 60,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "roc_auc stable (baseline=0.8395, current=0.8769).",
+            "metadata": {
+              "baseline_value": 0.839459815546772,
+              "current_value": 0.8768809849521204,
+              "delta": 0.03742116940534845
+            }
+          }
+        ],
+        "metadata": {
+          "label_coverage": 0.3,
+          "pending_labels": 140,
+          "degraded_metrics": [
+            "recall",
+            "f1_score"
+          ],
+          "potential_concept_drift_signal": true,
+          "current_metrics": {
+            "sample_count": 60,
+            "pending_excluded_count": 140,
+            "accuracy": 0.7666666666666667,
+            "precision": 0.7142857142857143,
+            "recall": 0.29411764705882354,
+            "f1_score": 0.4166666666666667,
+            "roc_auc": 0.8768809849521204,
+            "confusion_matrix": [
+              [
+                41,
+                2
+              ],
+              [
+                12,
+                5
+              ]
+            ],
+            "class_labels": [
+              0,
+              1
+            ],
+            "is_binary": true,
+            "single_class_window": false,
+            "sufficient_samples": true,
+            "min_sample_size": 30,
+            "roc_auc_reason": null,
+            "positive_rate": 0.2833333333333333,
+            "metadata": {
+              "averaging": "binary",
+              "evaluation_status": "ok"
+            }
+          },
+          "baseline_metrics": {
+            "accuracy": 0.7998580553584103,
+            "precision": 0.6619718309859155,
+            "recall": 0.5026737967914439,
+            "f1_score": 0.5714285714285714,
+            "roc_auc": 0.839459815546772,
+            "sample_count": 1409.0
+          }
+        },
+        "timestamp": "2026-11-25T19:45:05.212397+00:00"
+      }
+    },
+    {
+      "experiment_id": "exp_4_out_of_order",
+      "title": "Out-of-Order Label Arrivals",
+      "data_source": "real_phase3_labels_with_simulated_arrival_times",
+      "notes": "200 labels shuffled (seed=42) with simulated delays in [15s, 600s].",
+      "db_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\experiments\\phase5_stores\\exp_4_out_of_order.db",
+      "ingestion_summary": {
+        "total_submitted": 200,
+        "matched": 200,
+        "duplicate": 0,
+        "unknown_event_id": 0,
+        "invalid_label": 0
+      },
+      "availability_report": {
+        "total_predictions": 200,
+        "labels_received": 200,
+        "pending_labels": 0,
+        "label_coverage_ratio": 1.0,
+        "label_coverage_pct": 100.0,
+        "duplicate_labels": 0,
+        "invalid_labels": 0,
+        "unknown_event_ids": 0,
+        "total_label_attempts": 200,
+        "average_delay_seconds": 306.65948641,
+        "median_delay_seconds": 310.6754295,
+        "min_delay_seconds": 22.197071,
+        "max_delay_seconds": 592.179454,
+        "coverage_threshold": 0.2,
+        "coverage_sufficient": true,
+        "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=306.66s, median_delay=310.68s."
+      },
+      "evaluation_metrics": {
+        "sample_count": 200,
+        "pending_excluded_count": 0,
+        "accuracy": 0.78,
+        "precision": 0.6842105263157895,
+        "recall": 0.4482758620689655,
+        "f1_score": 0.5416666666666666,
+        "roc_auc": 0.8637688198154444,
+        "confusion_matrix": [
+          [
+            130,
+            12
+          ],
+          [
+            32,
+            26
+          ]
+        ],
+        "class_labels": [
+          0,
+          1
+        ],
+        "is_binary": true,
+        "single_class_window": false,
+        "sufficient_samples": true,
+        "min_sample_size": 30,
+        "roc_auc_reason": null,
+        "positive_rate": 0.29,
+        "metadata": {
+          "averaging": "binary",
+          "evaluation_status": "ok"
+        }
+      },
+      "performance_monitor": {
+        "detector_name": "delayed_label_performance_monitor",
+        "signal_type": "model_performance",
+        "batch_id": "exp_4_out_of_order",
+        "detected": true,
+        "status": "detected",
+        "sample_size": 200,
+        "reference_sample_size": 1409,
+        "configured_threshold": 0.05,
+        "practical_threshold": 0.2,
+        "summary_score": 0.054397934722478336,
+        "severity": "medium",
+        "explanation": "Performance degradation detected on recall across 200 matched labeled record(s) (max drop=0.0544). Treated as a potential concept-drift signal rather than definitive proof of cause.",
+        "checks": [
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "label_availability",
+            "statistical_method": "label_coverage_tracking",
+            "test_statistic": 1.0,
+            "p_value": null,
+            "effect_size": 1.0,
+            "configured_threshold": 0.2,
+            "practical_threshold": null,
+            "sample_size": 200,
+            "reference_sample_size": 200,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=306.66s, median_delay=310.68s.",
+            "metadata": {
+              "total_predictions": 200,
+              "labels_received": 200,
+              "pending_labels": 0,
+              "label_coverage_ratio": 1.0,
+              "label_coverage_pct": 100.0,
+              "duplicate_labels": 0,
+              "invalid_labels": 0,
+              "unknown_event_ids": 0,
+              "total_label_attempts": 200,
+              "average_delay_seconds": 306.65948641,
+              "median_delay_seconds": 310.6754295,
+              "min_delay_seconds": 22.197071,
+              "max_delay_seconds": 592.179454,
+              "coverage_threshold": 0.2,
+              "coverage_sufficient": true,
+              "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=306.66s, median_delay=310.68s."
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "accuracy_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.01985805535841023,
+            "p_value": null,
+            "effect_size": 0.01985805535841023,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "accuracy stable within tolerance (baseline=0.7999, current=0.7800, drop=0.0199).",
+            "metadata": {
+              "baseline_value": 0.7998580553584103,
+              "current_value": 0.78,
+              "delta": -0.01985805535841023
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "precision_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": -0.022238695329873992,
+            "p_value": null,
+            "effect_size": 0.0,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "precision stable within tolerance (baseline=0.6620, current=0.6842, drop=-0.0222).",
+            "metadata": {
+              "baseline_value": 0.6619718309859155,
+              "current_value": 0.6842105263157895,
+              "delta": 0.022238695329873992
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "recall_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.054397934722478336,
+            "p_value": null,
+            "effect_size": 0.054397934722478336,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": true,
+            "status": "detected",
+            "severity": "medium",
+            "explanation": "recall degraded from 0.5027 to 0.4483 (drop=0.0544 >= 0.05).",
+            "metadata": {
+              "baseline_value": 0.5026737967914439,
+              "current_value": 0.4482758620689655,
+              "delta": -0.054397934722478336
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "f1_score_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.029761904761904767,
+            "p_value": null,
+            "effect_size": 0.029761904761904767,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "f1_score stable within tolerance (baseline=0.5714, current=0.5417, drop=0.0298).",
+            "metadata": {
+              "baseline_value": 0.5714285714285714,
+              "current_value": 0.5416666666666666,
+              "delta": -0.029761904761904767
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "roc_auc_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": -0.02430900426867244,
+            "p_value": null,
+            "effect_size": 0.0,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "roc_auc stable (baseline=0.8395, current=0.8638).",
+            "metadata": {
+              "baseline_value": 0.839459815546772,
+              "current_value": 0.8637688198154444,
+              "delta": 0.02430900426867244
+            }
+          }
+        ],
+        "metadata": {
+          "label_coverage": 1.0,
+          "pending_labels": 0,
+          "degraded_metrics": [
+            "recall"
+          ],
+          "potential_concept_drift_signal": true,
+          "current_metrics": {
+            "sample_count": 200,
+            "pending_excluded_count": 0,
+            "accuracy": 0.78,
+            "precision": 0.6842105263157895,
+            "recall": 0.4482758620689655,
+            "f1_score": 0.5416666666666666,
+            "roc_auc": 0.8637688198154444,
+            "confusion_matrix": [
+              [
+                130,
+                12
+              ],
+              [
+                32,
+                26
+              ]
+            ],
+            "class_labels": [
+              0,
+              1
+            ],
+            "is_binary": true,
+            "single_class_window": false,
+            "sufficient_samples": true,
+            "min_sample_size": 30,
+            "roc_auc_reason": null,
+            "positive_rate": 0.29,
+            "metadata": {
+              "averaging": "binary",
+              "evaluation_status": "ok"
+            }
+          },
+          "baseline_metrics": {
+            "accuracy": 0.7998580553584103,
+            "precision": 0.6619718309859155,
+            "recall": 0.5026737967914439,
+            "f1_score": 0.5714285714285714,
+            "roc_auc": 0.839459815546772,
+            "sample_count": 1409.0
+          }
+        },
+        "timestamp": "2026-11-25T19:45:06.940863+00:00"
+      }
+    },
+    {
+      "experiment_id": "exp_5_duplicate_labels",
+      "title": "Duplicate Label Arrivals",
+      "data_source": "real_phase3_labels_with_simulated_arrival_times",
+      "notes": "200 valid labels followed by 50 duplicate deliveries; duplicates suppressed cleanly.",
+      "db_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\experiments\\phase5_stores\\exp_5_duplicate_labels.db",
+      "ingestion_summary": {
+        "total_submitted": 250,
+        "matched": 200,
+        "duplicate": 50,
+        "unknown_event_id": 0,
+        "invalid_label": 0
+      },
+      "availability_report": {
+        "total_predictions": 200,
+        "labels_received": 200,
+        "pending_labels": 0,
+        "label_coverage_ratio": 1.0,
+        "label_coverage_pct": 100.0,
+        "duplicate_labels": 50,
+        "invalid_labels": 0,
+        "unknown_event_ids": 0,
+        "total_label_attempts": 250,
+        "average_delay_seconds": 0.0,
+        "median_delay_seconds": 0.0,
+        "min_delay_seconds": 0.0,
+        "max_delay_seconds": 0.0,
+        "coverage_threshold": 0.2,
+        "coverage_sufficient": true,
+        "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=0.00s, median_delay=0.00s."
+      },
+      "evaluation_metrics": {
+        "sample_count": 200,
+        "pending_excluded_count": 0,
+        "accuracy": 0.78,
+        "precision": 0.6842105263157895,
+        "recall": 0.4482758620689655,
+        "f1_score": 0.5416666666666666,
+        "roc_auc": 0.8637688198154444,
+        "confusion_matrix": [
+          [
+            130,
+            12
+          ],
+          [
+            32,
+            26
+          ]
+        ],
+        "class_labels": [
+          0,
+          1
+        ],
+        "is_binary": true,
+        "single_class_window": false,
+        "sufficient_samples": true,
+        "min_sample_size": 30,
+        "roc_auc_reason": null,
+        "positive_rate": 0.29,
+        "metadata": {
+          "averaging": "binary",
+          "evaluation_status": "ok"
+        }
+      },
+      "performance_monitor": {
+        "detector_name": "delayed_label_performance_monitor",
+        "signal_type": "model_performance",
+        "batch_id": "exp_5_duplicate_labels",
+        "detected": true,
+        "status": "detected",
+        "sample_size": 200,
+        "reference_sample_size": 1409,
+        "configured_threshold": 0.05,
+        "practical_threshold": 0.2,
+        "summary_score": 0.054397934722478336,
+        "severity": "medium",
+        "explanation": "Performance degradation detected on recall across 200 matched labeled record(s) (max drop=0.0544). Treated as a potential concept-drift signal rather than definitive proof of cause.",
+        "checks": [
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "label_availability",
+            "statistical_method": "label_coverage_tracking",
+            "test_statistic": 1.0,
+            "p_value": null,
+            "effect_size": 1.0,
+            "configured_threshold": 0.2,
+            "practical_threshold": null,
+            "sample_size": 200,
+            "reference_sample_size": 200,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=0.00s, median_delay=0.00s.",
+            "metadata": {
+              "total_predictions": 200,
+              "labels_received": 200,
+              "pending_labels": 0,
+              "label_coverage_ratio": 1.0,
+              "label_coverage_pct": 100.0,
+              "duplicate_labels": 50,
+              "invalid_labels": 0,
+              "unknown_event_ids": 0,
+              "total_label_attempts": 250,
+              "average_delay_seconds": 0.0,
+              "median_delay_seconds": 0.0,
+              "min_delay_seconds": 0.0,
+              "max_delay_seconds": 0.0,
+              "coverage_threshold": 0.2,
+              "coverage_sufficient": true,
+              "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=0.00s, median_delay=0.00s."
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "accuracy_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.01985805535841023,
+            "p_value": null,
+            "effect_size": 0.01985805535841023,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "accuracy stable within tolerance (baseline=0.7999, current=0.7800, drop=0.0199).",
+            "metadata": {
+              "baseline_value": 0.7998580553584103,
+              "current_value": 0.78,
+              "delta": -0.01985805535841023
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "precision_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": -0.022238695329873992,
+            "p_value": null,
+            "effect_size": 0.0,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "precision stable within tolerance (baseline=0.6620, current=0.6842, drop=-0.0222).",
+            "metadata": {
+              "baseline_value": 0.6619718309859155,
+              "current_value": 0.6842105263157895,
+              "delta": 0.022238695329873992
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "recall_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.054397934722478336,
+            "p_value": null,
+            "effect_size": 0.054397934722478336,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": true,
+            "status": "detected",
+            "severity": "medium",
+            "explanation": "recall degraded from 0.5027 to 0.4483 (drop=0.0544 >= 0.05).",
+            "metadata": {
+              "baseline_value": 0.5026737967914439,
+              "current_value": 0.4482758620689655,
+              "delta": -0.054397934722478336
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "f1_score_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.029761904761904767,
+            "p_value": null,
+            "effect_size": 0.029761904761904767,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "f1_score stable within tolerance (baseline=0.5714, current=0.5417, drop=0.0298).",
+            "metadata": {
+              "baseline_value": 0.5714285714285714,
+              "current_value": 0.5416666666666666,
+              "delta": -0.029761904761904767
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "roc_auc_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": -0.02430900426867244,
+            "p_value": null,
+            "effect_size": 0.0,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "roc_auc stable (baseline=0.8395, current=0.8638).",
+            "metadata": {
+              "baseline_value": 0.839459815546772,
+              "current_value": 0.8637688198154444,
+              "delta": 0.02430900426867244
+            }
+          }
+        ],
+        "metadata": {
+          "label_coverage": 1.0,
+          "pending_labels": 0,
+          "degraded_metrics": [
+            "recall"
+          ],
+          "potential_concept_drift_signal": true,
+          "current_metrics": {
+            "sample_count": 200,
+            "pending_excluded_count": 0,
+            "accuracy": 0.78,
+            "precision": 0.6842105263157895,
+            "recall": 0.4482758620689655,
+            "f1_score": 0.5416666666666666,
+            "roc_auc": 0.8637688198154444,
+            "confusion_matrix": [
+              [
+                130,
+                12
+              ],
+              [
+                32,
+                26
+              ]
+            ],
+            "class_labels": [
+              0,
+              1
+            ],
+            "is_binary": true,
+            "single_class_window": false,
+            "sufficient_samples": true,
+            "min_sample_size": 30,
+            "roc_auc_reason": null,
+            "positive_rate": 0.29,
+            "metadata": {
+              "averaging": "binary",
+              "evaluation_status": "ok"
+            }
+          },
+          "baseline_metrics": {
+            "accuracy": 0.7998580553584103,
+            "precision": 0.6619718309859155,
+            "recall": 0.5026737967914439,
+            "f1_score": 0.5714285714285714,
+            "roc_auc": 0.839459815546772,
+            "sample_count": 1409.0
+          }
+        },
+        "timestamp": "2026-11-25T19:45:08.756325+00:00"
+      }
+    },
+    {
+      "experiment_id": "exp_6_invalid_labels",
+      "title": "Invalid Ground-Truth Label Arrivals",
+      "data_source": "controlled_synthetic_label_corruption",
+      "notes": "160 real labels + 40 corrupted labels (None, 'Maybe', '', -99); invalid records remain pending.",
+      "db_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\experiments\\phase5_stores\\exp_6_invalid_labels.db",
+      "ingestion_summary": {
+        "total_submitted": 200,
+        "matched": 160,
+        "duplicate": 0,
+        "unknown_event_id": 0,
+        "invalid_label": 40
+      },
+      "availability_report": {
+        "total_predictions": 200,
+        "labels_received": 160,
+        "pending_labels": 40,
+        "label_coverage_ratio": 0.8,
+        "label_coverage_pct": 80.0,
+        "duplicate_labels": 0,
+        "invalid_labels": 40,
+        "unknown_event_ids": 0,
+        "total_label_attempts": 200,
+        "average_delay_seconds": 60.0,
+        "median_delay_seconds": 60.0,
+        "min_delay_seconds": 60.0,
+        "max_delay_seconds": 60.0,
+        "coverage_threshold": 0.2,
+        "coverage_sufficient": true,
+        "explanation": "Label coverage 80.0% (160/200) meets threshold 20.0%; pending=40, mean_delay=60.00s, median_delay=60.00s."
+      },
+      "evaluation_metrics": {
+        "sample_count": 160,
+        "pending_excluded_count": 40,
+        "accuracy": 0.7625,
+        "precision": 0.6571428571428571,
+        "recall": 0.46938775510204084,
+        "f1_score": 0.5476190476190477,
+        "roc_auc": 0.8626585769442913,
+        "confusion_matrix": [
+          [
+            99,
+            12
+          ],
+          [
+            26,
+            23
+          ]
+        ],
+        "class_labels": [
+          0,
+          1
+        ],
+        "is_binary": true,
+        "single_class_window": false,
+        "sufficient_samples": true,
+        "min_sample_size": 30,
+        "roc_auc_reason": null,
+        "positive_rate": 0.30625,
+        "metadata": {
+          "averaging": "binary",
+          "evaluation_status": "ok"
+        }
+      },
+      "performance_monitor": {
+        "detector_name": "delayed_label_performance_monitor",
+        "signal_type": "model_performance",
+        "batch_id": "exp_6_invalid_labels",
+        "detected": false,
+        "status": "ok",
+        "sample_size": 160,
+        "reference_sample_size": 1409,
+        "configured_threshold": 0.05,
+        "practical_threshold": 0.2,
+        "summary_score": 0.0373580553584103,
+        "severity": "none",
+        "explanation": "Model performance within threshold across 160 matched labeled record(s) (pending excluded=40, max drop=0.0374).",
+        "checks": [
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "label_availability",
+            "statistical_method": "label_coverage_tracking",
+            "test_statistic": 0.8,
+            "p_value": null,
+            "effect_size": 0.8,
+            "configured_threshold": 0.2,
+            "practical_threshold": null,
+            "sample_size": 160,
+            "reference_sample_size": 200,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "Label coverage 80.0% (160/200) meets threshold 20.0%; pending=40, mean_delay=60.00s, median_delay=60.00s.",
+            "metadata": {
+              "total_predictions": 200,
+              "labels_received": 160,
+              "pending_labels": 40,
+              "label_coverage_ratio": 0.8,
+              "label_coverage_pct": 80.0,
+              "duplicate_labels": 0,
+              "invalid_labels": 40,
+              "unknown_event_ids": 0,
+              "total_label_attempts": 200,
+              "average_delay_seconds": 60.0,
+              "median_delay_seconds": 60.0,
+              "min_delay_seconds": 60.0,
+              "max_delay_seconds": 60.0,
+              "coverage_threshold": 0.2,
+              "coverage_sufficient": true,
+              "explanation": "Label coverage 80.0% (160/200) meets threshold 20.0%; pending=40, mean_delay=60.00s, median_delay=60.00s."
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "accuracy_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.0373580553584103,
+            "p_value": null,
+            "effect_size": 0.0373580553584103,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 160,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "accuracy stable within tolerance (baseline=0.7999, current=0.7625, drop=0.0374).",
+            "metadata": {
+              "baseline_value": 0.7998580553584103,
+              "current_value": 0.7625,
+              "delta": -0.0373580553584103
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "precision_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.0048289738430583595,
+            "p_value": null,
+            "effect_size": 0.0048289738430583595,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 160,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "precision stable within tolerance (baseline=0.6620, current=0.6571, drop=0.0048).",
+            "metadata": {
+              "baseline_value": 0.6619718309859155,
+              "current_value": 0.6571428571428571,
+              "delta": -0.0048289738430583595
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "recall_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.03328604168940302,
+            "p_value": null,
+            "effect_size": 0.03328604168940302,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 160,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "recall stable within tolerance (baseline=0.5027, current=0.4694, drop=0.0333).",
+            "metadata": {
+              "baseline_value": 0.5026737967914439,
+              "current_value": 0.46938775510204084,
+              "delta": -0.03328604168940302
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "f1_score_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.023809523809523725,
+            "p_value": null,
+            "effect_size": 0.023809523809523725,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 160,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "f1_score stable within tolerance (baseline=0.5714, current=0.5476, drop=0.0238).",
+            "metadata": {
+              "baseline_value": 0.5714285714285714,
+              "current_value": 0.5476190476190477,
+              "delta": -0.023809523809523725
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "roc_auc_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": -0.023198761397519307,
+            "p_value": null,
+            "effect_size": 0.0,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 160,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "roc_auc stable (baseline=0.8395, current=0.8627).",
+            "metadata": {
+              "baseline_value": 0.839459815546772,
+              "current_value": 0.8626585769442913,
+              "delta": 0.023198761397519307
+            }
+          }
+        ],
+        "metadata": {
+          "label_coverage": 0.8,
+          "pending_labels": 40,
+          "degraded_metrics": [],
+          "potential_concept_drift_signal": false,
+          "current_metrics": {
+            "sample_count": 160,
+            "pending_excluded_count": 40,
+            "accuracy": 0.7625,
+            "precision": 0.6571428571428571,
+            "recall": 0.46938775510204084,
+            "f1_score": 0.5476190476190477,
+            "roc_auc": 0.8626585769442913,
+            "confusion_matrix": [
+              [
+                99,
+                12
+              ],
+              [
+                26,
+                23
+              ]
+            ],
+            "class_labels": [
+              0,
+              1
+            ],
+            "is_binary": true,
+            "single_class_window": false,
+            "sufficient_samples": true,
+            "min_sample_size": 30,
+            "roc_auc_reason": null,
+            "positive_rate": 0.30625,
+            "metadata": {
+              "averaging": "binary",
+              "evaluation_status": "ok"
+            }
+          },
+          "baseline_metrics": {
+            "accuracy": 0.7998580553584103,
+            "precision": 0.6619718309859155,
+            "recall": 0.5026737967914439,
+            "f1_score": 0.5714285714285714,
+            "roc_auc": 0.839459815546772,
+            "sample_count": 1409.0
+          }
+        },
+        "timestamp": "2026-11-25T19:45:10.364185+00:00"
+      }
+    },
+    {
+      "experiment_id": "exp_7_unknown_event_ids",
+      "title": "Unknown Event ID Arrivals",
+      "data_source": "controlled_unknown_event_injection",
+      "notes": "200 valid labels + 25 labels targeting unregistered event_ids.",
+      "db_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\experiments\\phase5_stores\\exp_7_unknown_event_ids.db",
+      "ingestion_summary": {
+        "total_submitted": 225,
+        "matched": 200,
+        "duplicate": 0,
+        "unknown_event_id": 25,
+        "invalid_label": 0
+      },
+      "availability_report": {
+        "total_predictions": 200,
+        "labels_received": 200,
+        "pending_labels": 0,
+        "label_coverage_ratio": 1.0,
+        "label_coverage_pct": 100.0,
+        "duplicate_labels": 0,
+        "invalid_labels": 0,
+        "unknown_event_ids": 25,
+        "total_label_attempts": 225,
+        "average_delay_seconds": 0.0,
+        "median_delay_seconds": 0.0,
+        "min_delay_seconds": 0.0,
+        "max_delay_seconds": 0.0,
+        "coverage_threshold": 0.2,
+        "coverage_sufficient": true,
+        "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=0.00s, median_delay=0.00s."
+      },
+      "evaluation_metrics": {
+        "sample_count": 200,
+        "pending_excluded_count": 0,
+        "accuracy": 0.78,
+        "precision": 0.6842105263157895,
+        "recall": 0.4482758620689655,
+        "f1_score": 0.5416666666666666,
+        "roc_auc": 0.8637688198154444,
+        "confusion_matrix": [
+          [
+            130,
+            12
+          ],
+          [
+            32,
+            26
+          ]
+        ],
+        "class_labels": [
+          0,
+          1
+        ],
+        "is_binary": true,
+        "single_class_window": false,
+        "sufficient_samples": true,
+        "min_sample_size": 30,
+        "roc_auc_reason": null,
+        "positive_rate": 0.29,
+        "metadata": {
+          "averaging": "binary",
+          "evaluation_status": "ok"
+        }
+      },
+      "performance_monitor": {
+        "detector_name": "delayed_label_performance_monitor",
+        "signal_type": "model_performance",
+        "batch_id": "exp_7_unknown_event_ids",
+        "detected": true,
+        "status": "detected",
+        "sample_size": 200,
+        "reference_sample_size": 1409,
+        "configured_threshold": 0.05,
+        "practical_threshold": 0.2,
+        "summary_score": 0.054397934722478336,
+        "severity": "medium",
+        "explanation": "Performance degradation detected on recall across 200 matched labeled record(s) (max drop=0.0544). Treated as a potential concept-drift signal rather than definitive proof of cause.",
+        "checks": [
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "label_availability",
+            "statistical_method": "label_coverage_tracking",
+            "test_statistic": 1.0,
+            "p_value": null,
+            "effect_size": 1.0,
+            "configured_threshold": 0.2,
+            "practical_threshold": null,
+            "sample_size": 200,
+            "reference_sample_size": 200,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=0.00s, median_delay=0.00s.",
+            "metadata": {
+              "total_predictions": 200,
+              "labels_received": 200,
+              "pending_labels": 0,
+              "label_coverage_ratio": 1.0,
+              "label_coverage_pct": 100.0,
+              "duplicate_labels": 0,
+              "invalid_labels": 0,
+              "unknown_event_ids": 25,
+              "total_label_attempts": 225,
+              "average_delay_seconds": 0.0,
+              "median_delay_seconds": 0.0,
+              "min_delay_seconds": 0.0,
+              "max_delay_seconds": 0.0,
+              "coverage_threshold": 0.2,
+              "coverage_sufficient": true,
+              "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=0.00s, median_delay=0.00s."
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "accuracy_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.01985805535841023,
+            "p_value": null,
+            "effect_size": 0.01985805535841023,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "accuracy stable within tolerance (baseline=0.7999, current=0.7800, drop=0.0199).",
+            "metadata": {
+              "baseline_value": 0.7998580553584103,
+              "current_value": 0.78,
+              "delta": -0.01985805535841023
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "precision_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": -0.022238695329873992,
+            "p_value": null,
+            "effect_size": 0.0,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "precision stable within tolerance (baseline=0.6620, current=0.6842, drop=-0.0222).",
+            "metadata": {
+              "baseline_value": 0.6619718309859155,
+              "current_value": 0.6842105263157895,
+              "delta": 0.022238695329873992
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "recall_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.054397934722478336,
+            "p_value": null,
+            "effect_size": 0.054397934722478336,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": true,
+            "status": "detected",
+            "severity": "medium",
+            "explanation": "recall degraded from 0.5027 to 0.4483 (drop=0.0544 >= 0.05).",
+            "metadata": {
+              "baseline_value": 0.5026737967914439,
+              "current_value": 0.4482758620689655,
+              "delta": -0.054397934722478336
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "f1_score_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.029761904761904767,
+            "p_value": null,
+            "effect_size": 0.029761904761904767,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "f1_score stable within tolerance (baseline=0.5714, current=0.5417, drop=0.0298).",
+            "metadata": {
+              "baseline_value": 0.5714285714285714,
+              "current_value": 0.5416666666666666,
+              "delta": -0.029761904761904767
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "roc_auc_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": -0.02430900426867244,
+            "p_value": null,
+            "effect_size": 0.0,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "roc_auc stable (baseline=0.8395, current=0.8638).",
+            "metadata": {
+              "baseline_value": 0.839459815546772,
+              "current_value": 0.8637688198154444,
+              "delta": 0.02430900426867244
+            }
+          }
+        ],
+        "metadata": {
+          "label_coverage": 1.0,
+          "pending_labels": 0,
+          "degraded_metrics": [
+            "recall"
+          ],
+          "potential_concept_drift_signal": true,
+          "current_metrics": {
+            "sample_count": 200,
+            "pending_excluded_count": 0,
+            "accuracy": 0.78,
+            "precision": 0.6842105263157895,
+            "recall": 0.4482758620689655,
+            "f1_score": 0.5416666666666666,
+            "roc_auc": 0.8637688198154444,
+            "confusion_matrix": [
+              [
+                130,
+                12
+              ],
+              [
+                32,
+                26
+              ]
+            ],
+            "class_labels": [
+              0,
+              1
+            ],
+            "is_binary": true,
+            "single_class_window": false,
+            "sufficient_samples": true,
+            "min_sample_size": 30,
+            "roc_auc_reason": null,
+            "positive_rate": 0.29,
+            "metadata": {
+              "averaging": "binary",
+              "evaluation_status": "ok"
+            }
+          },
+          "baseline_metrics": {
+            "accuracy": 0.7998580553584103,
+            "precision": 0.6619718309859155,
+            "recall": 0.5026737967914439,
+            "f1_score": 0.5714285714285714,
+            "roc_auc": 0.839459815546772,
+            "sample_count": 1409.0
+          }
+        },
+        "timestamp": "2026-11-25T19:45:12.080022+00:00"
+      }
+    },
+    {
+      "experiment_id": "exp_8_performance_degradation",
+      "title": "Controlled Performance Degradation (Concept Drift Signal)",
+      "data_source": "controlled_synthetic_degradation",
+      "notes": "Controlled synthetic outcome shift causing sharp drop relative to validation baseline.",
+      "db_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\experiments\\phase5_stores\\exp_8_performance_degradation.db",
+      "ingestion_summary": {
+        "total_submitted": 200,
+        "matched": 200,
+        "duplicate": 0,
+        "unknown_event_id": 0,
+        "invalid_label": 0
+      },
+      "availability_report": {
+        "total_predictions": 200,
+        "labels_received": 200,
+        "pending_labels": 0,
+        "label_coverage_ratio": 1.0,
+        "label_coverage_pct": 100.0,
+        "duplicate_labels": 0,
+        "invalid_labels": 0,
+        "unknown_event_ids": 0,
+        "total_label_attempts": 200,
+        "average_delay_seconds": 180.0,
+        "median_delay_seconds": 180.0,
+        "min_delay_seconds": 180.0,
+        "max_delay_seconds": 180.0,
+        "coverage_threshold": 0.2,
+        "coverage_sufficient": true,
+        "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=180.00s, median_delay=180.00s."
+      },
+      "evaluation_metrics": {
+        "sample_count": 200,
+        "pending_excluded_count": 0,
+        "accuracy": 0.45,
+        "precision": 0.47368421052631576,
+        "recall": 0.16666666666666666,
+        "f1_score": 0.2465753424657534,
+        "roc_auc": 0.43971417069243157,
+        "confusion_matrix": [
+          [
+            72,
+            20
+          ],
+          [
+            90,
+            18
+          ]
+        ],
+        "class_labels": [
+          0,
+          1
+        ],
+        "is_binary": true,
+        "single_class_window": false,
+        "sufficient_samples": true,
+        "min_sample_size": 30,
+        "roc_auc_reason": null,
+        "positive_rate": 0.54,
+        "metadata": {
+          "averaging": "binary",
+          "evaluation_status": "ok"
+        }
+      },
+      "performance_monitor": {
+        "detector_name": "delayed_label_performance_monitor",
+        "signal_type": "model_performance",
+        "batch_id": "exp_8_performance_degradation",
+        "detected": true,
+        "status": "detected",
+        "sample_size": 200,
+        "reference_sample_size": 1409,
+        "configured_threshold": 0.05,
+        "practical_threshold": 0.2,
+        "summary_score": 0.3997456448543404,
+        "severity": "high",
+        "explanation": "Performance degradation detected on accuracy, precision, recall, f1_score, roc_auc across 200 matched labeled record(s) (max drop=0.3997). Treated as a potential concept-drift signal rather than definitive proof of cause.",
+        "checks": [
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "label_availability",
+            "statistical_method": "label_coverage_tracking",
+            "test_statistic": 1.0,
+            "p_value": null,
+            "effect_size": 1.0,
+            "configured_threshold": 0.2,
+            "practical_threshold": null,
+            "sample_size": 200,
+            "reference_sample_size": 200,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": false,
+            "status": "ok",
+            "severity": "none",
+            "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=180.00s, median_delay=180.00s.",
+            "metadata": {
+              "total_predictions": 200,
+              "labels_received": 200,
+              "pending_labels": 0,
+              "label_coverage_ratio": 1.0,
+              "label_coverage_pct": 100.0,
+              "duplicate_labels": 0,
+              "invalid_labels": 0,
+              "unknown_event_ids": 0,
+              "total_label_attempts": 200,
+              "average_delay_seconds": 180.0,
+              "median_delay_seconds": 180.0,
+              "min_delay_seconds": 180.0,
+              "max_delay_seconds": 180.0,
+              "coverage_threshold": 0.2,
+              "coverage_sufficient": true,
+              "explanation": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=180.00s, median_delay=180.00s."
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "accuracy_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.34985805535841025,
+            "p_value": null,
+            "effect_size": 0.34985805535841025,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": true,
+            "status": "detected",
+            "severity": "high",
+            "explanation": "accuracy degraded from 0.7999 to 0.4500 (drop=0.3499 >= 0.05).",
+            "metadata": {
+              "baseline_value": 0.7998580553584103,
+              "current_value": 0.45,
+              "delta": -0.34985805535841025
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "precision_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.18828762045959974,
+            "p_value": null,
+            "effect_size": 0.18828762045959974,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": true,
+            "status": "detected",
+            "severity": "high",
+            "explanation": "precision degraded from 0.6620 to 0.4737 (drop=0.1883 >= 0.05).",
+            "metadata": {
+              "baseline_value": 0.6619718309859155,
+              "current_value": 0.47368421052631576,
+              "delta": -0.18828762045959974
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "recall_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.33600713012477723,
+            "p_value": null,
+            "effect_size": 0.33600713012477723,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": true,
+            "status": "detected",
+            "severity": "high",
+            "explanation": "recall degraded from 0.5027 to 0.1667 (drop=0.3360 >= 0.05).",
+            "metadata": {
+              "baseline_value": 0.5026737967914439,
+              "current_value": 0.16666666666666666,
+              "delta": -0.33600713012477723
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "f1_score_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.324853228962818,
+            "p_value": null,
+            "effect_size": 0.324853228962818,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": true,
+            "status": "detected",
+            "severity": "high",
+            "explanation": "f1_score degraded from 0.5714 to 0.2466 (drop=0.3249 >= 0.05).",
+            "metadata": {
+              "baseline_value": 0.5714285714285714,
+              "current_value": 0.2465753424657534,
+              "delta": -0.324853228962818
+            }
+          },
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "roc_auc_change",
+            "statistical_method": "window_performance_delta",
+            "test_statistic": 0.3997456448543404,
+            "p_value": null,
+            "effect_size": 0.3997456448543404,
+            "configured_threshold": 0.05,
+            "practical_threshold": 0.05,
+            "sample_size": 200,
+            "reference_sample_size": 1409,
+            "statistically_significant": null,
+            "practically_significant": true,
+            "detected": true,
+            "status": "detected",
+            "severity": "high",
+            "explanation": "roc_auc degraded from 0.8395 to 0.4397 (drop=0.3997).",
+            "metadata": {
+              "baseline_value": 0.839459815546772,
+              "current_value": 0.43971417069243157,
+              "delta": -0.3997456448543404
+            }
+          }
+        ],
+        "metadata": {
+          "label_coverage": 1.0,
+          "pending_labels": 0,
+          "degraded_metrics": [
+            "accuracy",
+            "precision",
+            "recall",
+            "f1_score",
+            "roc_auc"
+          ],
+          "potential_concept_drift_signal": true,
+          "current_metrics": {
+            "sample_count": 200,
+            "pending_excluded_count": 0,
+            "accuracy": 0.45,
+            "precision": 0.47368421052631576,
+            "recall": 0.16666666666666666,
+            "f1_score": 0.2465753424657534,
+            "roc_auc": 0.43971417069243157,
+            "confusion_matrix": [
+              [
+                72,
+                20
+              ],
+              [
+                90,
+                18
+              ]
+            ],
+            "class_labels": [
+              0,
+              1
+            ],
+            "is_binary": true,
+            "single_class_window": false,
+            "sufficient_samples": true,
+            "min_sample_size": 30,
+            "roc_auc_reason": null,
+            "positive_rate": 0.54,
+            "metadata": {
+              "averaging": "binary",
+              "evaluation_status": "ok"
+            }
+          },
+          "baseline_metrics": {
+            "accuracy": 0.7998580553584103,
+            "precision": 0.6619718309859155,
+            "recall": 0.5026737967914439,
+            "f1_score": 0.5714285714285714,
+            "roc_auc": 0.839459815546772,
+            "sample_count": 1409.0
+          }
+        },
+        "timestamp": "2026-11-25T19:45:13.644232+00:00"
+      }
+    },
+    {
+      "experiment_id": "exp_9_insufficient_labeled_samples",
+      "title": "Insufficient Labeled Samples (15/200 = 7.5%)",
+      "data_source": "real_phase3_labels_with_simulated_arrival_times",
+      "notes": "Only 15 real labels arrived (<30 samples and <20% coverage); evaluation deferred.",
+      "db_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\experiments\\phase5_stores\\exp_9_insufficient_labeled_samples.db",
+      "ingestion_summary": {
+        "total_submitted": 15,
+        "matched": 15,
+        "duplicate": 0,
+        "unknown_event_id": 0,
+        "invalid_label": 0
+      },
+      "availability_report": {
+        "total_predictions": 200,
+        "labels_received": 15,
+        "pending_labels": 185,
+        "label_coverage_ratio": 0.075,
+        "label_coverage_pct": 7.5,
+        "duplicate_labels": 0,
+        "invalid_labels": 0,
+        "unknown_event_ids": 0,
+        "total_label_attempts": 15,
+        "average_delay_seconds": 90.0,
+        "median_delay_seconds": 90.0,
+        "min_delay_seconds": 90.0,
+        "max_delay_seconds": 90.0,
+        "coverage_threshold": 0.2,
+        "coverage_sufficient": false,
+        "explanation": "Partial label coverage 7.5% (15/200) is below threshold 20.0%; 185 record(s) still pending."
+      },
+      "evaluation_metrics": {
+        "sample_count": 15,
+        "pending_excluded_count": 185,
+        "accuracy": 0.7333333333333333,
+        "precision": 0.25,
+        "recall": 0.5,
+        "f1_score": 0.3333333333333333,
+        "roc_auc": 0.8076923076923077,
+        "confusion_matrix": [
+          [
+            10,
+            3
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "class_labels": [
+          0,
+          1
+        ],
+        "is_binary": true,
+        "single_class_window": false,
+        "sufficient_samples": false,
+        "min_sample_size": 30,
+        "roc_auc_reason": null,
+        "positive_rate": 0.13333333333333333,
+        "metadata": {
+          "averaging": "binary",
+          "evaluation_status": "insufficient_samples"
+        }
+      },
+      "performance_monitor": {
+        "detector_name": "delayed_label_performance_monitor",
+        "signal_type": "model_performance",
+        "batch_id": "exp_9_insufficient_labeled_samples",
+        "detected": false,
+        "status": "insufficient_label_coverage",
+        "sample_size": 15,
+        "reference_sample_size": 1409,
+        "configured_threshold": 0.05,
+        "practical_threshold": 0.2,
+        "summary_score": 0.0,
+        "severity": "info",
+        "explanation": "Label coverage is 7.5% (15/200), below required minimum 20.0%. 185 pending record(s) excluded; performance cannot be reliably confirmed.",
+        "checks": [
+          {
+            "detector_name": "delayed_label_performance_monitor",
+            "signal_name": "label_availability",
+            "statistical_method": "label_coverage_tracking",
+            "test_statistic": 0.075,
+            "p_value": null,
+            "effect_size": 0.075,
+            "configured_threshold": 0.2,
+            "practical_threshold": null,
+            "sample_size": 15,
+            "reference_sample_size": 200,
+            "statistically_significant": null,
+            "practically_significant": false,
+            "detected": false,
+            "status": "insufficient_label_coverage",
+            "severity": "info",
+            "explanation": "Partial label coverage 7.5% (15/200) is below threshold 20.0%; 185 record(s) still pending.",
+            "metadata": {
+              "total_predictions": 200,
+              "labels_received": 15,
+              "pending_labels": 185,
+              "label_coverage_ratio": 0.075,
+              "label_coverage_pct": 7.5,
+              "duplicate_labels": 0,
+              "invalid_labels": 0,
+              "unknown_event_ids": 0,
+              "total_label_attempts": 15,
+              "average_delay_seconds": 90.0,
+              "median_delay_seconds": 90.0,
+              "min_delay_seconds": 90.0,
+              "max_delay_seconds": 90.0,
+              "coverage_threshold": 0.2,
+              "coverage_sufficient": false,
+              "explanation": "Partial label coverage 7.5% (15/200) is below threshold 20.0%; 185 record(s) still pending."
+            }
+          }
+        ],
+        "metadata": {
+          "label_coverage": 0.075,
+          "pending_labels": 185,
+          "current_metrics": {
+            "sample_count": 15,
+            "pending_excluded_count": 185,
+            "accuracy": 0.7333333333333333,
+            "precision": 0.25,
+            "recall": 0.5,
+            "f1_score": 0.3333333333333333,
+            "roc_auc": 0.8076923076923077,
+            "confusion_matrix": [
+              [
+                10,
+                3
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "class_labels": [
+              0,
+              1
+            ],
+            "is_binary": true,
+            "single_class_window": false,
+            "sufficient_samples": false,
+            "min_sample_size": 30,
+            "roc_auc_reason": null,
+            "positive_rate": 0.13333333333333333,
+            "metadata": {
+              "averaging": "binary",
+              "evaluation_status": "insufficient_samples"
+            }
+          },
+          "baseline_metrics": {
+            "accuracy": 0.7998580553584103,
+            "precision": 0.6619718309859155,
+            "recall": 0.5026737967914439,
+            "f1_score": 0.5714285714285714,
+            "roc_auc": 0.839459815546772,
+            "sample_count": 1409.0
+          },
+          "potential_concept_drift_signal": false
+        },
+        "timestamp": "2026-11-25T19:45:14.512476+00:00"
+      }
+    }
+  ]
+}

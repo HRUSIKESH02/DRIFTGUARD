@@ -1,0 +1,1261 @@
+{
+  "experiment_type": "controlled_cross_model_drift_comparison",
+  "run_id": "e85b546b",
+  "created_at": "2026-12-04T18:08:42.008628+00:00",
+  "dataset_name": "ibm_telco_churn",
+  "random_state": 42,
+  "total_windows": 7,
+  "total_stream_records": 1400,
+  "pre_drift_windows": 2,
+  "post_drift_windows": 5,
+  "experiment_config": {
+    "chunk_size": 200,
+    "drift_type": "sudden",
+    "drift_start_window": 3,
+    "drifted_feature": "MonthlyCharges",
+    "drift_magnitude": 2.0,
+    "label_availability_rate": 0.85,
+    "label_delay_windows": 1,
+    "out_of_order_labels": false,
+    "max_records": null
+  },
+  "thresholds": {
+    "psi_threshold": 0.25,
+    "ks_p_value_threshold": 0.05,
+    "performance_drop_threshold": 0.05,
+    "min_labeled_samples": 30,
+    "min_label_coverage": 0.2
+  },
+  "summary": {
+    "impact_status": "EVALUATED",
+    "degradation_threshold": 0.05,
+    "most_affected_model": {
+      "model_name": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "f1_degradation": 0.59292,
+      "performance_degradation_pct": 100.0,
+      "baseline_f1": 0.59292,
+      "post_drift_f1": 0.0
+    },
+    "least_affected_model": {
+      "model_name": "xgboost",
+      "display_name": "XGBoost",
+      "f1_degradation": -0.040274,
+      "performance_degradation_pct": -7.0479,
+      "baseline_f1": 0.571429,
+      "post_drift_f1": 0.611702
+    },
+    "shared_data_drift_models": [
+      "logistic_regression",
+      "decision_tree",
+      "random_forest",
+      "xgboost",
+      "lightgbm"
+    ],
+    "model_specific_degradation_models": [
+      "logistic_regression"
+    ],
+    "drift_resilient_models": [
+      "decision_tree",
+      "random_forest",
+      "xgboost",
+      "lightgbm"
+    ],
+    "ranking_by_f1_degradation": [
+      {
+        "rank": 1,
+        "model_name": "logistic_regression",
+        "display_name": "Logistic Regression",
+        "f1_degradation": 0.59292,
+        "performance_degradation_pct": 100.0
+      },
+      {
+        "rank": 2,
+        "model_name": "random_forest",
+        "display_name": "Random Forest",
+        "f1_degradation": -0.019281,
+        "performance_degradation_pct": -3.5799
+      },
+      {
+        "rank": 3,
+        "model_name": "lightgbm",
+        "display_name": "LightGBM",
+        "f1_degradation": -0.030102,
+        "performance_degradation_pct": -5.5217
+      },
+      {
+        "rank": 4,
+        "model_name": "decision_tree",
+        "display_name": "Decision Tree",
+        "f1_degradation": -0.032369,
+        "performance_degradation_pct": -6.3018
+      },
+      {
+        "rank": 5,
+        "model_name": "xgboost",
+        "display_name": "XGBoost",
+        "f1_degradation": -0.040274,
+        "performance_degradation_pct": -7.0479
+      }
+    ]
+  },
+  "models": [
+    {
+      "model_name": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "version": "v1",
+      "adapter_type": "sklearn",
+      "storage_dir": "C:\\Users\\patro\\Desktop\\DriftGuard\\data\\cross_model_drift\\logistic_regression",
+      "baseline_metrics": {
+        "accuracy": 0.8041163946061036,
+        "precision": 0.6611842105263158,
+        "recall": 0.5374331550802139,
+        "f1_score": 0.5929203539823009,
+        "roc_auc": 0.8365922653646439,
+        "confusion_matrix": [
+          [
+            932,
+            103
+          ],
+          [
+            173,
+            201
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "pre_drift": {
+        "evaluation_status": "EVALUATED",
+        "evidence_sufficient": true,
+        "total_predictions": 400,
+        "matched_labels": 340,
+        "pending_labels": 60,
+        "label_coverage_pct": 85.0,
+        "metrics": {
+          "accuracy": 0.8117647058823529,
+          "precision": 0.6493506493506493,
+          "recall": 0.5747126436781609,
+          "f1_score": 0.6097560975609756,
+          "roc_auc": 0.8574803507337241,
+          "confusion_matrix": [
+            [
+              226,
+              27
+            ],
+            [
+              37,
+              50
+            ]
+          ],
+          "sample_count": 340,
+          "positive_rate": 0.25588235294117645
+        },
+        "max_psi": 0.1121,
+        "min_ks_p_value": 0.028071,
+        "prediction_positive_rate": 0.2225,
+        "max_prediction_drift_score": 0.0672,
+        "data_quality_issues_detected": false,
+        "alert_status": "NORMAL"
+      },
+      "post_drift": {
+        "evaluation_status": "EVALUATED",
+        "evidence_sufficient": true,
+        "total_predictions": 1000,
+        "matched_labels": 680,
+        "pending_labels": 320,
+        "label_coverage_pct": 68.0,
+        "metrics": {
+          "accuracy": 0.7264705882352941,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "roc_auc": 0.7525738975229637,
+          "confusion_matrix": [
+            [
+              494,
+              0
+            ],
+            [
+              186,
+              0
+            ]
+          ],
+          "sample_count": 680,
+          "positive_rate": 0.2735294117647059
+        },
+        "data_drift_detected": true,
+        "max_psi": 5.1791,
+        "min_ks_p_value": 0.0,
+        "drifted_features": [
+          "MonthlyCharges"
+        ],
+        "prediction_drift_detected": true,
+        "prediction_positive_rate": 0.0,
+        "reference_positive_rate": 0.224379,
+        "positive_rate_shift_vs_ref": -0.224379,
+        "positive_rate_shift_pre_to_post": -0.2225,
+        "max_prediction_drift_score": 0.6088,
+        "mean_confidence_diagnostic": 0.9751,
+        "reference_confidence_diagnostic": 0.8025,
+        "data_quality_issues_detected": false,
+        "alert_status": "CRITICAL",
+        "peak_alert_status": "CRITICAL"
+      },
+      "degradation": {
+        "status": "EVALUATED",
+        "formula": "Baseline F1 - Post-drift F1",
+        "baseline_f1": 0.59292,
+        "post_drift_f1": 0.0,
+        "f1_degradation": 0.59292,
+        "performance_degradation_pct": 100.0,
+        "pre_to_post_f1_drop": 0.609756,
+        "model_specific_degradation_detected": true
+      },
+      "efficiency": {
+        "total_records_evaluated": 1400,
+        "total_inference_latency_ms": 16614.8637,
+        "mean_window_latency_ms": 2373.552,
+        "mean_latency_ms_per_record": 11.86776
+      }
+    },
+    {
+      "model_name": "decision_tree",
+      "display_name": "Decision Tree",
+      "version": "v1",
+      "adapter_type": "sklearn",
+      "storage_dir": "C:\\Users\\patro\\Desktop\\DriftGuard\\data\\cross_model_drift\\decision_tree",
+      "baseline_metrics": {
+        "accuracy": 0.7849538679914834,
+        "precision": 0.642570281124498,
+        "recall": 0.42780748663101603,
+        "f1_score": 0.5136436597110754,
+        "roc_auc": 0.8197473455785477,
+        "confusion_matrix": [
+          [
+            946,
+            89
+          ],
+          [
+            214,
+            160
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "pre_drift": {
+        "evaluation_status": "EVALUATED",
+        "evidence_sufficient": true,
+        "total_predictions": 400,
+        "matched_labels": 340,
+        "pending_labels": 60,
+        "label_coverage_pct": 85.0,
+        "metrics": {
+          "accuracy": 0.7764705882352941,
+          "precision": 0.5797101449275363,
+          "recall": 0.45977011494252873,
+          "f1_score": 0.5128205128205128,
+          "roc_auc": 0.8434646313207033,
+          "confusion_matrix": [
+            [
+              224,
+              29
+            ],
+            [
+              47,
+              40
+            ]
+          ],
+          "sample_count": 340,
+          "positive_rate": 0.25588235294117645
+        },
+        "max_psi": 0.1121,
+        "min_ks_p_value": 0.028071,
+        "prediction_positive_rate": 0.1975,
+        "max_prediction_drift_score": 0.0541,
+        "data_quality_issues_detected": false,
+        "alert_status": "NORMAL"
+      },
+      "post_drift": {
+        "evaluation_status": "EVALUATED",
+        "evidence_sufficient": true,
+        "total_predictions": 1000,
+        "matched_labels": 680,
+        "pending_labels": 320,
+        "label_coverage_pct": 68.0,
+        "metrics": {
+          "accuracy": 0.7823529411764706,
+          "precision": 0.6357142857142857,
+          "recall": 0.478494623655914,
+          "f1_score": 0.5460122699386503,
+          "roc_auc": 0.8171117931304689,
+          "confusion_matrix": [
+            [
+              443,
+              51
+            ],
+            [
+              97,
+              89
+            ]
+          ],
+          "sample_count": 680,
+          "positive_rate": 0.2735294117647059
+        },
+        "data_drift_detected": true,
+        "max_psi": 5.1791,
+        "min_ks_p_value": 0.0,
+        "drifted_features": [
+          "MonthlyCharges"
+        ],
+        "prediction_drift_detected": true,
+        "prediction_positive_rate": 0.201,
+        "reference_positive_rate": 0.186509,
+        "positive_rate_shift_vs_ref": 0.014491,
+        "positive_rate_shift_pre_to_post": 0.0035,
+        "max_prediction_drift_score": 0.1717,
+        "mean_confidence_diagnostic": 0.7951,
+        "reference_confidence_diagnostic": 0.8099,
+        "data_quality_issues_detected": false,
+        "alert_status": "WARNING",
+        "peak_alert_status": "WARNING"
+      },
+      "degradation": {
+        "status": "EVALUATED",
+        "formula": "Baseline F1 - Post-drift F1",
+        "baseline_f1": 0.513644,
+        "post_drift_f1": 0.546012,
+        "f1_degradation": -0.032369,
+        "performance_degradation_pct": -6.3018,
+        "pre_to_post_f1_drop": -0.033192,
+        "model_specific_degradation_detected": false
+      },
+      "efficiency": {
+        "total_records_evaluated": 1400,
+        "total_inference_latency_ms": 16345.451,
+        "mean_window_latency_ms": 2335.0644,
+        "mean_latency_ms_per_record": 11.675322
+      }
+    },
+    {
+      "model_name": "random_forest",
+      "display_name": "Random Forest",
+      "version": "v1",
+      "adapter_type": "sklearn",
+      "storage_dir": "C:\\Users\\patro\\Desktop\\DriftGuard\\data\\cross_model_drift\\random_forest",
+      "baseline_metrics": {
+        "accuracy": 0.7920511000709723,
+        "precision": 0.6551724137931034,
+        "recall": 0.4572192513368984,
+        "f1_score": 0.5385826771653544,
+        "roc_auc": 0.8365767650933891,
+        "confusion_matrix": [
+          [
+            945,
+            90
+          ],
+          [
+            203,
+            171
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "pre_drift": {
+        "evaluation_status": "EVALUATED",
+        "evidence_sufficient": true,
+        "total_predictions": 400,
+        "matched_labels": 340,
+        "pending_labels": 60,
+        "label_coverage_pct": 85.0,
+        "metrics": {
+          "accuracy": 0.8058823529411765,
+          "precision": 0.6521739130434783,
+          "recall": 0.5172413793103449,
+          "f1_score": 0.5769230769230769,
+          "roc_auc": 0.8598882376993321,
+          "confusion_matrix": [
+            [
+              229,
+              24
+            ],
+            [
+              42,
+              45
+            ]
+          ],
+          "sample_count": 340,
+          "positive_rate": 0.25588235294117645
+        },
+        "max_psi": 0.1121,
+        "min_ks_p_value": 0.028071,
+        "prediction_positive_rate": 0.195,
+        "max_prediction_drift_score": 0.0607,
+        "data_quality_issues_detected": false,
+        "alert_status": "NORMAL"
+      },
+      "post_drift": {
+        "evaluation_status": "EVALUATED",
+        "evidence_sufficient": true,
+        "total_predictions": 1000,
+        "matched_labels": 680,
+        "pending_labels": 320,
+        "label_coverage_pct": 68.0,
+        "metrics": {
+          "accuracy": 0.7808823529411765,
+          "precision": 0.6225165562913907,
+          "recall": 0.5053763440860215,
+          "f1_score": 0.5578635014836796,
+          "roc_auc": 0.8297527317051935,
+          "confusion_matrix": [
+            [
+              437,
+              57
+            ],
+            [
+              92,
+              94
+            ]
+          ],
+          "sample_count": 680,
+          "positive_rate": 0.2735294117647059
+        },
+        "data_drift_detected": true,
+        "max_psi": 5.1791,
+        "min_ks_p_value": 0.0,
+        "drifted_features": [
+          "MonthlyCharges"
+        ],
+        "prediction_drift_detected": true,
+        "prediction_positive_rate": 0.217,
+        "reference_positive_rate": 0.200237,
+        "positive_rate_shift_vs_ref": 0.016763,
+        "positive_rate_shift_pre_to_post": 0.022,
+        "max_prediction_drift_score": 0.121,
+        "mean_confidence_diagnostic": 0.779,
+        "reference_confidence_diagnostic": 0.7983,
+        "data_quality_issues_detected": false,
+        "alert_status": "WARNING",
+        "peak_alert_status": "WARNING"
+      },
+      "degradation": {
+        "status": "EVALUATED",
+        "formula": "Baseline F1 - Post-drift F1",
+        "baseline_f1": 0.538583,
+        "post_drift_f1": 0.557864,
+        "f1_degradation": -0.019281,
+        "performance_degradation_pct": -3.5799,
+        "pre_to_post_f1_drop": 0.01906,
+        "model_specific_degradation_detected": false
+      },
+      "efficiency": {
+        "total_records_evaluated": 1400,
+        "total_inference_latency_ms": 17362.7413,
+        "mean_window_latency_ms": 2480.3916,
+        "mean_latency_ms_per_record": 12.401958
+      }
+    },
+    {
+      "model_name": "xgboost",
+      "display_name": "XGBoost",
+      "version": "v1",
+      "adapter_type": "xgboost",
+      "storage_dir": "C:\\Users\\patro\\Desktop\\DriftGuard\\data\\cross_model_drift\\xgboost",
+      "baseline_metrics": {
+        "accuracy": 0.8019872249822569,
+        "precision": 0.6714801444043321,
+        "recall": 0.49732620320855614,
+        "f1_score": 0.5714285714285714,
+        "roc_auc": 0.8388398046965821,
+        "confusion_matrix": [
+          [
+            944,
+            91
+          ],
+          [
+            188,
+            186
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "pre_drift": {
+        "evaluation_status": "EVALUATED",
+        "evidence_sufficient": true,
+        "total_predictions": 400,
+        "matched_labels": 340,
+        "pending_labels": 60,
+        "label_coverage_pct": 85.0,
+        "metrics": {
+          "accuracy": 0.8088235294117647,
+          "precision": 0.6617647058823529,
+          "recall": 0.5172413793103449,
+          "f1_score": 0.5806451612903226,
+          "roc_auc": 0.8632956249148153,
+          "confusion_matrix": [
+            [
+              230,
+              23
+            ],
+            [
+              42,
+              45
+            ]
+          ],
+          "sample_count": 340,
+          "positive_rate": 0.25588235294117645
+        },
+        "max_psi": 0.1121,
+        "min_ks_p_value": 0.028071,
+        "prediction_positive_rate": 0.195,
+        "max_prediction_drift_score": 0.0575,
+        "data_quality_issues_detected": false,
+        "alert_status": "NORMAL"
+      },
+      "post_drift": {
+        "evaluation_status": "EVALUATED",
+        "evidence_sufficient": true,
+        "total_predictions": 1000,
+        "matched_labels": 680,
+        "pending_labels": 320,
+        "label_coverage_pct": 68.0,
+        "metrics": {
+          "accuracy": 0.7852941176470588,
+          "precision": 0.6052631578947368,
+          "recall": 0.6182795698924731,
+          "f1_score": 0.6117021276595744,
+          "roc_auc": 0.8350474511340384,
+          "confusion_matrix": [
+            [
+              419,
+              75
+            ],
+            [
+              71,
+              115
+            ]
+          ],
+          "sample_count": 680,
+          "positive_rate": 0.2735294117647059
+        },
+        "data_drift_detected": true,
+        "max_psi": 5.1791,
+        "min_ks_p_value": 0.0,
+        "drifted_features": [
+          "MonthlyCharges"
+        ],
+        "prediction_drift_detected": true,
+        "prediction_positive_rate": 0.27,
+        "reference_positive_rate": 0.210414,
+        "positive_rate_shift_vs_ref": 0.059586,
+        "positive_rate_shift_pre_to_post": 0.075,
+        "max_prediction_drift_score": 0.1389,
+        "mean_confidence_diagnostic": 0.7889,
+        "reference_confidence_diagnostic": 0.8087,
+        "data_quality_issues_detected": false,
+        "alert_status": "WARNING",
+        "peak_alert_status": "WARNING"
+      },
+      "degradation": {
+        "status": "EVALUATED",
+        "formula": "Baseline F1 - Post-drift F1",
+        "baseline_f1": 0.571429,
+        "post_drift_f1": 0.611702,
+        "f1_degradation": -0.040274,
+        "performance_degradation_pct": -7.0479,
+        "pre_to_post_f1_drop": -0.031057,
+        "model_specific_degradation_detected": false
+      },
+      "efficiency": {
+        "total_records_evaluated": 1400,
+        "total_inference_latency_ms": 16303.2828,
+        "mean_window_latency_ms": 2329.0404,
+        "mean_latency_ms_per_record": 11.645202
+      }
+    },
+    {
+      "model_name": "lightgbm",
+      "display_name": "LightGBM",
+      "version": "v1",
+      "adapter_type": "lightgbm",
+      "storage_dir": "C:\\Users\\patro\\Desktop\\DriftGuard\\data\\cross_model_drift\\lightgbm",
+      "baseline_metrics": {
+        "accuracy": 0.7963094393186657,
+        "precision": 0.669260700389105,
+        "recall": 0.45989304812834225,
+        "f1_score": 0.5451664025356577,
+        "roc_auc": 0.8372342349324446,
+        "confusion_matrix": [
+          [
+            950,
+            85
+          ],
+          [
+            202,
+            172
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "pre_drift": {
+        "evaluation_status": "EVALUATED",
+        "evidence_sufficient": true,
+        "total_predictions": 400,
+        "matched_labels": 340,
+        "pending_labels": 60,
+        "label_coverage_pct": 85.0,
+        "metrics": {
+          "accuracy": 0.8117647058823529,
+          "precision": 0.6716417910447762,
+          "recall": 0.5172413793103449,
+          "f1_score": 0.5844155844155844,
+          "roc_auc": 0.8674753532324747,
+          "confusion_matrix": [
+            [
+              231,
+              22
+            ],
+            [
+              42,
+              45
+            ]
+          ],
+          "sample_count": 340,
+          "positive_rate": 0.25588235294117645
+        },
+        "max_psi": 0.1121,
+        "min_ks_p_value": 0.028071,
+        "prediction_positive_rate": 0.1925,
+        "max_prediction_drift_score": 0.0653,
+        "data_quality_issues_detected": false,
+        "alert_status": "NORMAL"
+      },
+      "post_drift": {
+        "evaluation_status": "EVALUATED",
+        "evidence_sufficient": true,
+        "total_predictions": 1000,
+        "matched_labels": 680,
+        "pending_labels": 320,
+        "label_coverage_pct": 68.0,
+        "metrics": {
+          "accuracy": 0.7676470588235295,
+          "precision": 0.5752688172043011,
+          "recall": 0.5752688172043011,
+          "f1_score": 0.5752688172043011,
+          "roc_auc": 0.8254592747377127,
+          "confusion_matrix": [
+            [
+              415,
+              79
+            ],
+            [
+              79,
+              107
+            ]
+          ],
+          "sample_count": 680,
+          "positive_rate": 0.2735294117647059
+        },
+        "data_drift_detected": true,
+        "max_psi": 5.1791,
+        "min_ks_p_value": 0.0,
+        "drifted_features": [
+          "MonthlyCharges"
+        ],
+        "prediction_drift_detected": true,
+        "prediction_positive_rate": 0.27,
+        "reference_positive_rate": 0.197633,
+        "positive_rate_shift_vs_ref": 0.072367,
+        "positive_rate_shift_pre_to_post": 0.0775,
+        "max_prediction_drift_score": 0.1908,
+        "mean_confidence_diagnostic": 0.774,
+        "reference_confidence_diagnostic": 0.7959,
+        "data_quality_issues_detected": false,
+        "alert_status": "WARNING",
+        "peak_alert_status": "WARNING"
+      },
+      "degradation": {
+        "status": "EVALUATED",
+        "formula": "Baseline F1 - Post-drift F1",
+        "baseline_f1": 0.545166,
+        "post_drift_f1": 0.575269,
+        "f1_degradation": -0.030102,
+        "performance_degradation_pct": -5.5217,
+        "pre_to_post_f1_drop": 0.009147,
+        "model_specific_degradation_detected": false
+      },
+      "efficiency": {
+        "total_records_evaluated": 1400,
+        "total_inference_latency_ms": 16163.5972,
+        "mean_window_latency_ms": 2309.0853,
+        "mean_latency_ms_per_record": 11.545427
+      }
+    }
+  ],
+  "window_trends": [
+    {
+      "model_name": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "window_index": 1,
+      "phase": "pre_drift",
+      "is_drift_injected": false,
+      "max_psi": 0.1121402609392547,
+      "min_ks_p_value": 0.04047672549573335,
+      "prediction_drift_score": 0.0390828402366864,
+      "prediction_positive_rate": 0.215,
+      "f1_score": null,
+      "accuracy": null,
+      "roc_auc": null,
+      "alert_status": "INSUFFICIENT_EVIDENCE",
+      "inference_latency_ms_per_record": 11.8132
+    },
+    {
+      "model_name": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "window_index": 2,
+      "phase": "pre_drift",
+      "is_drift_injected": false,
+      "max_psi": 0.07895216895590222,
+      "min_ks_p_value": 0.02807130365340526,
+      "prediction_drift_score": 0.06724852071005917,
+      "prediction_positive_rate": 0.23,
+      "f1_score": 0.6172839506172839,
+      "accuracy": 0.8176470588235294,
+      "roc_auc": 0.8746666666666667,
+      "alert_status": "NORMAL",
+      "inference_latency_ms_per_record": 12.2369
+    },
+    {
+      "model_name": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "window_index": 3,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 3.909579404394984,
+      "min_ks_p_value": 5.986480578579667e-64,
+      "prediction_drift_score": 0.5756508875739645,
+      "prediction_positive_rate": 0.0,
+      "f1_score": null,
+      "accuracy": null,
+      "roc_auc": null,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 11.6152
+    },
+    {
+      "model_name": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "window_index": 4,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 5.179106700441551,
+      "min_ks_p_value": 1.6521381490764647e-63,
+      "prediction_drift_score": 0.5974260355029586,
+      "prediction_positive_rate": 0.0,
+      "f1_score": 0.0,
+      "accuracy": 0.7058823529411765,
+      "roc_auc": 0.7783333333333333,
+      "alert_status": "CRITICAL",
+      "inference_latency_ms_per_record": 12.0939
+    },
+    {
+      "model_name": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "window_index": 5,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 4.216091008182068,
+      "min_ks_p_value": 4.19606887059721e-71,
+      "prediction_drift_score": 0.5736094674556214,
+      "prediction_positive_rate": 0.0,
+      "f1_score": 0.0,
+      "accuracy": 0.7058823529411765,
+      "roc_auc": 0.74625,
+      "alert_status": "CRITICAL",
+      "inference_latency_ms_per_record": 11.7176
+    },
+    {
+      "model_name": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "window_index": 6,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 4.345712675758189,
+      "min_ks_p_value": 7.583638023318036e-79,
+      "prediction_drift_score": 0.6087573964497042,
+      "prediction_positive_rate": 0.0,
+      "f1_score": 0.0,
+      "accuracy": 0.7215686274509804,
+      "roc_auc": 0.7533776025719534,
+      "alert_status": "CRITICAL",
+      "inference_latency_ms_per_record": 11.6417
+    },
+    {
+      "model_name": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "window_index": 7,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 4.257168405961787,
+      "min_ks_p_value": 3.214596613626371e-76,
+      "prediction_drift_score": 0.5929585798816568,
+      "prediction_positive_rate": 0.0,
+      "f1_score": 0.0,
+      "accuracy": 0.7264705882352941,
+      "roc_auc": 0.7525738975229637,
+      "alert_status": "CRITICAL",
+      "inference_latency_ms_per_record": 11.9558
+    },
+    {
+      "model_name": "decision_tree",
+      "display_name": "Decision Tree",
+      "window_index": 1,
+      "phase": "pre_drift",
+      "is_drift_injected": false,
+      "max_psi": 0.1121402609392547,
+      "min_ks_p_value": 0.04047672549573335,
+      "prediction_drift_score": 0.054082840236686414,
+      "prediction_positive_rate": 0.215,
+      "f1_score": null,
+      "accuracy": null,
+      "roc_auc": null,
+      "alert_status": "INSUFFICIENT_EVIDENCE",
+      "inference_latency_ms_per_record": 11.8225
+    },
+    {
+      "model_name": "decision_tree",
+      "display_name": "Decision Tree",
+      "window_index": 2,
+      "phase": "pre_drift",
+      "is_drift_injected": false,
+      "max_psi": 0.07895216895590222,
+      "min_ks_p_value": 0.02807130365340526,
+      "prediction_drift_score": 0.04331360946745566,
+      "prediction_positive_rate": 0.18,
+      "f1_score": 0.475,
+      "accuracy": 0.7529411764705882,
+      "roc_auc": 0.8357333333333333,
+      "alert_status": "NORMAL",
+      "inference_latency_ms_per_record": 12.121
+    },
+    {
+      "model_name": "decision_tree",
+      "display_name": "Decision Tree",
+      "window_index": 3,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 3.909579404394984,
+      "min_ks_p_value": 5.986480578579667e-64,
+      "prediction_drift_score": 0.13550295857988165,
+      "prediction_positive_rate": 0.185,
+      "f1_score": null,
+      "accuracy": null,
+      "roc_auc": null,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 11.6016
+    },
+    {
+      "model_name": "decision_tree",
+      "display_name": "Decision Tree",
+      "window_index": 4,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 5.179106700441551,
+      "min_ks_p_value": 1.6521381490764647e-63,
+      "prediction_drift_score": 0.1506508875739645,
+      "prediction_positive_rate": 0.21,
+      "f1_score": 0.5609756097560976,
+      "accuracy": 0.788235294117647,
+      "roc_auc": 0.8185,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 11.932
+    },
+    {
+      "model_name": "decision_tree",
+      "display_name": "Decision Tree",
+      "window_index": 5,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 4.216091008182068,
+      "min_ks_p_value": 4.19606887059721e-71,
+      "prediction_drift_score": 0.1566568047337278,
+      "prediction_positive_rate": 0.18,
+      "f1_score": 0.5411764705882353,
+      "accuracy": 0.7705882352941177,
+      "roc_auc": 0.8095,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 11.5597
+    },
+    {
+      "model_name": "decision_tree",
+      "display_name": "Decision Tree",
+      "window_index": 6,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 4.345712675758189,
+      "min_ks_p_value": 7.583638023318036e-79,
+      "prediction_drift_score": 0.13565088757396448,
+      "prediction_positive_rate": 0.22,
+      "f1_score": 0.5245901639344263,
+      "accuracy": 0.7725490196078432,
+      "roc_auc": 0.8097443355786895,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 11.2661
+    },
+    {
+      "model_name": "decision_tree",
+      "display_name": "Decision Tree",
+      "window_index": 7,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 4.257168405961787,
+      "min_ks_p_value": 3.214596613626371e-76,
+      "prediction_drift_score": 0.17165680473372782,
+      "prediction_positive_rate": 0.21,
+      "f1_score": 0.5460122699386503,
+      "accuracy": 0.7823529411764706,
+      "roc_auc": 0.8171117931304689,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 11.4243
+    },
+    {
+      "model_name": "random_forest",
+      "display_name": "Random Forest",
+      "window_index": 1,
+      "phase": "pre_drift",
+      "is_drift_injected": false,
+      "max_psi": 0.1121402609392547,
+      "min_ks_p_value": 0.04047672549573335,
+      "prediction_drift_score": 0.05189349112426028,
+      "prediction_positive_rate": 0.19,
+      "f1_score": null,
+      "accuracy": null,
+      "roc_auc": null,
+      "alert_status": "INSUFFICIENT_EVIDENCE",
+      "inference_latency_ms_per_record": 12.4609
+    },
+    {
+      "model_name": "random_forest",
+      "display_name": "Random Forest",
+      "window_index": 2,
+      "phase": "pre_drift",
+      "is_drift_injected": false,
+      "max_psi": 0.07895216895590222,
+      "min_ks_p_value": 0.02807130365340526,
+      "prediction_drift_score": 0.0607396449704142,
+      "prediction_positive_rate": 0.2,
+      "f1_score": 0.5897435897435898,
+      "accuracy": 0.8117647058823529,
+      "roc_auc": 0.8686222222222222,
+      "alert_status": "NORMAL",
+      "inference_latency_ms_per_record": 12.3815
+    },
+    {
+      "model_name": "random_forest",
+      "display_name": "Random Forest",
+      "window_index": 3,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 3.909579404394984,
+      "min_ks_p_value": 5.986480578579667e-64,
+      "prediction_drift_score": 0.1210059171597633,
+      "prediction_positive_rate": 0.19,
+      "f1_score": null,
+      "accuracy": null,
+      "roc_auc": null,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 12.0509
+    },
+    {
+      "model_name": "random_forest",
+      "display_name": "Random Forest",
+      "window_index": 4,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 5.179106700441551,
+      "min_ks_p_value": 1.6521381490764647e-63,
+      "prediction_drift_score": 0.08085798816568046,
+      "prediction_positive_rate": 0.215,
+      "f1_score": 0.5060240963855421,
+      "accuracy": 0.7588235294117647,
+      "roc_auc": 0.817,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 12.6584
+    },
+    {
+      "model_name": "random_forest",
+      "display_name": "Random Forest",
+      "window_index": 5,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 4.216091008182068,
+      "min_ks_p_value": 4.19606887059721e-71,
+      "prediction_drift_score": 0.10088757396449699,
+      "prediction_positive_rate": 0.245,
+      "f1_score": 0.5176470588235295,
+      "accuracy": 0.7588235294117647,
+      "roc_auc": 0.8152499999999999,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 12.2634
+    },
+    {
+      "model_name": "random_forest",
+      "display_name": "Random Forest",
+      "window_index": 6,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 4.345712675758189,
+      "min_ks_p_value": 7.583638023318036e-79,
+      "prediction_drift_score": 0.08387573964497043,
+      "prediction_positive_rate": 0.22,
+      "f1_score": 0.5546875,
+      "accuracy": 0.7764705882352941,
+      "roc_auc": 0.8193413196570729,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 12.4082
+    },
+    {
+      "model_name": "random_forest",
+      "display_name": "Random Forest",
+      "window_index": 7,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 4.257168405961787,
+      "min_ks_p_value": 3.214596613626371e-76,
+      "prediction_drift_score": 0.11795857988165681,
+      "prediction_positive_rate": 0.215,
+      "f1_score": 0.5578635014836796,
+      "accuracy": 0.7808823529411765,
+      "roc_auc": 0.8297527317051935,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 12.5906
+    },
+    {
+      "model_name": "xgboost",
+      "display_name": "XGBoost",
+      "window_index": 1,
+      "phase": "pre_drift",
+      "is_drift_injected": false,
+      "max_psi": 0.1121402609392547,
+      "min_ks_p_value": 0.04047672549573335,
+      "prediction_drift_score": 0.034201183431952664,
+      "prediction_positive_rate": 0.2,
+      "f1_score": null,
+      "accuracy": null,
+      "roc_auc": null,
+      "alert_status": "INSUFFICIENT_EVIDENCE",
+      "inference_latency_ms_per_record": 11.6305
+    },
+    {
+      "model_name": "xgboost",
+      "display_name": "XGBoost",
+      "window_index": 2,
+      "phase": "pre_drift",
+      "is_drift_injected": false,
+      "max_psi": 0.07895216895590222,
+      "min_ks_p_value": 0.02807130365340526,
+      "prediction_drift_score": 0.05751479289940825,
+      "prediction_positive_rate": 0.19,
+      "f1_score": 0.5641025641025641,
+      "accuracy": 0.8,
+      "roc_auc": 0.8718222222222223,
+      "alert_status": "NORMAL",
+      "inference_latency_ms_per_record": 11.4457
+    },
+    {
+      "model_name": "xgboost",
+      "display_name": "XGBoost",
+      "window_index": 3,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 3.909579404394984,
+      "min_ks_p_value": 5.986480578579667e-64,
+      "prediction_drift_score": 0.1388757396449704,
+      "prediction_positive_rate": 0.26,
+      "f1_score": null,
+      "accuracy": null,
+      "roc_auc": null,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 12.0245
+    },
+    {
+      "model_name": "xgboost",
+      "display_name": "XGBoost",
+      "window_index": 4,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 5.179106700441551,
+      "min_ks_p_value": 1.6521381490764647e-63,
+      "prediction_drift_score": 0.09689349112426035,
+      "prediction_positive_rate": 0.26,
+      "f1_score": 0.5684210526315789,
+      "accuracy": 0.7588235294117647,
+      "roc_auc": 0.8195000000000001,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 11.3349
+    },
+    {
+      "model_name": "xgboost",
+      "display_name": "XGBoost",
+      "window_index": 5,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 4.216091008182068,
+      "min_ks_p_value": 4.19606887059721e-71,
+      "prediction_drift_score": 0.125887573964497,
+      "prediction_positive_rate": 0.285,
+      "f1_score": 0.5863874345549738,
+      "accuracy": 0.7676470588235295,
+      "roc_auc": 0.8227916666666667,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 11.9005
+    },
+    {
+      "model_name": "xgboost",
+      "display_name": "XGBoost",
+      "window_index": 6,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 4.345712675758189,
+      "min_ks_p_value": 7.583638023318036e-79,
+      "prediction_drift_score": 0.11514792899408285,
+      "prediction_positive_rate": 0.285,
+      "f1_score": 0.607773851590106,
+      "accuracy": 0.7823529411764706,
+      "roc_auc": 0.8264505511328841,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 11.4845
+    },
+    {
+      "model_name": "xgboost",
+      "display_name": "XGBoost",
+      "window_index": 7,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 4.257168405961787,
+      "min_ks_p_value": 3.214596613626371e-76,
+      "prediction_drift_score": 0.1272189349112426,
+      "prediction_positive_rate": 0.26,
+      "f1_score": 0.6117021276595744,
+      "accuracy": 0.7852941176470588,
+      "roc_auc": 0.8350474511340384,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 11.6958
+    },
+    {
+      "model_name": "lightgbm",
+      "display_name": "LightGBM",
+      "window_index": 1,
+      "phase": "pre_drift",
+      "is_drift_injected": false,
+      "max_psi": 0.1121402609392547,
+      "min_ks_p_value": 0.04047672549573335,
+      "prediction_drift_score": 0.05295857988165675,
+      "prediction_positive_rate": 0.2,
+      "f1_score": null,
+      "accuracy": null,
+      "roc_auc": null,
+      "alert_status": "INSUFFICIENT_EVIDENCE",
+      "inference_latency_ms_per_record": 12.2162
+    },
+    {
+      "model_name": "lightgbm",
+      "display_name": "LightGBM",
+      "window_index": 2,
+      "phase": "pre_drift",
+      "is_drift_injected": false,
+      "max_psi": 0.07895216895590222,
+      "min_ks_p_value": 0.02807130365340526,
+      "prediction_drift_score": 0.0652662721893491,
+      "prediction_positive_rate": 0.185,
+      "f1_score": 0.5569620253164557,
+      "accuracy": 0.7941176470588235,
+      "roc_auc": 0.868,
+      "alert_status": "NORMAL",
+      "inference_latency_ms_per_record": 11.3947
+    },
+    {
+      "model_name": "lightgbm",
+      "display_name": "LightGBM",
+      "window_index": 3,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 3.909579404394984,
+      "min_ks_p_value": 5.986480578579667e-64,
+      "prediction_drift_score": 0.17920118343195265,
+      "prediction_positive_rate": 0.23,
+      "f1_score": null,
+      "accuracy": null,
+      "roc_auc": null,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 11.4
+    },
+    {
+      "model_name": "lightgbm",
+      "display_name": "LightGBM",
+      "window_index": 4,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 5.179106700441551,
+      "min_ks_p_value": 1.6521381490764647e-63,
+      "prediction_drift_score": 0.1576923076923077,
+      "prediction_positive_rate": 0.265,
+      "f1_score": 0.5555555555555556,
+      "accuracy": 0.7647058823529411,
+      "roc_auc": 0.8081666666666666,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 11.5516
+    },
+    {
+      "model_name": "lightgbm",
+      "display_name": "LightGBM",
+      "window_index": 5,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 4.216091008182068,
+      "min_ks_p_value": 4.19606887059721e-71,
+      "prediction_drift_score": 0.17032544378698225,
+      "prediction_positive_rate": 0.3,
+      "f1_score": 0.5513513513513514,
+      "accuracy": 0.7558823529411764,
+      "roc_auc": 0.8118958333333333,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 11.6008
+    },
+    {
+      "model_name": "lightgbm",
+      "display_name": "LightGBM",
+      "window_index": 6,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 4.345712675758189,
+      "min_ks_p_value": 7.583638023318036e-79,
+      "prediction_drift_score": 0.15328402366863905,
+      "prediction_positive_rate": 0.275,
+      "f1_score": 0.5673758865248227,
+      "accuracy": 0.7607843137254902,
+      "roc_auc": 0.8162411971830985,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 11.3924
+    },
+    {
+      "model_name": "lightgbm",
+      "display_name": "LightGBM",
+      "window_index": 7,
+      "phase": "post_drift",
+      "is_drift_injected": true,
+      "max_psi": 4.257168405961787,
+      "min_ks_p_value": 3.214596613626371e-76,
+      "prediction_drift_score": 0.19082840236686388,
+      "prediction_positive_rate": 0.28,
+      "f1_score": 0.5752688172043011,
+      "accuracy": 0.7676470588235295,
+      "roc_auc": 0.8254592747377127,
+      "alert_status": "WARNING",
+      "inference_latency_ms_per_record": 11.2624
+    }
+  ]
+}

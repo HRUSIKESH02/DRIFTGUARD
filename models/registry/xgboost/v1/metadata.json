@@ -1,0 +1,69 @@
+{
+  "model_name": "xgboost",
+  "display_name": "XGBoost",
+  "version": "v1",
+  "adapter_type": "xgboost",
+  "estimator_class": "XGBClassifier",
+  "preprocessing_strategy": "median unscaled (numeric), most_frequent+OneHotEncoder (nominal)",
+  "tuning_method": "RandomizedSearchCV(n_iter=12, 5-fold StratifiedKFold on train split)",
+  "best_cv_score": 0.8473283890632768,
+  "best_hyperparameters": {
+    "subsample": 0.9,
+    "n_estimators": 180,
+    "min_child_weight": 3,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "colsample_bytree": 0.8
+  },
+  "validation_metrics": {
+    "accuracy": 0.8019872249822569,
+    "precision": 0.6714801444043321,
+    "recall": 0.49732620320855614,
+    "f1_score": 0.5714285714285714,
+    "roc_auc": 0.8388398046965821,
+    "confusion_matrix": [
+      [
+        944,
+        91
+      ],
+      [
+        188,
+        186
+      ]
+    ],
+    "sample_count": 1409,
+    "positive_rate": 0.2654364797728886
+  },
+  "test_metrics": {
+    "accuracy": 0.801277501774308,
+    "precision": 0.6654929577464789,
+    "recall": 0.5053475935828877,
+    "f1_score": 0.574468085106383,
+    "roc_auc": 0.846038389005141,
+    "confusion_matrix": [
+      [
+        940,
+        95
+      ],
+      [
+        185,
+        189
+      ]
+    ],
+    "sample_count": 1409,
+    "positive_rate": 0.2654364797728886
+  },
+  "efficiency": {
+    "tuning_time_seconds": 114.3384,
+    "training_time_seconds": 2.0053,
+    "inference_latency_ms_total": 151.5605,
+    "inference_latency_ms_per_record": 0.107566,
+    "model_size_bytes": 220934,
+    "model_size_mb": 0.2107,
+    "peak_training_memory_mb": 4.1457,
+    "peak_inference_memory_mb": 1.6549
+  },
+  "artifact_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\xgboost\\v1\\xgboost_v1.joblib",
+  "metadata_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\xgboost\\v1\\metadata.json",
+  "is_best_validation_model": true
+}

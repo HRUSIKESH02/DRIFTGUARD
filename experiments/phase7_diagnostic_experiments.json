@@ -1,0 +1,2174 @@
+{
+  "phase": "phase7_root_cause_validation_and_diagnostic_intelligence",
+  "seed": 101,
+  "total_cases": 6,
+  "all_expected_statuses_matched": true,
+  "cases": [
+    {
+      "case_id": "case_01_real_phase3_normal",
+      "description": "Preserved real Phase 3 Telco stream with full delayed labels",
+      "expected_status": "NORMAL",
+      "actual_status": "NORMAL",
+      "status_match": true,
+      "severity": "none",
+      "evidence_quality": "weak_or_borderline_evidence",
+      "primary_contributing_signal": null,
+      "secondary_contributing_signals": [],
+      "top_affected_features": [],
+      "affected_quality_columns": [],
+      "requires_retraining_review": false,
+      "recommendation_count": 1,
+      "diagnostic_report": {
+        "alert_id": "5d00cb33-fd18-41a3-b24c-7890b8777cfa",
+        "batch_id": "case_01_real_phase3_normal",
+        "pipeline_id": "default",
+        "model_id": "default",
+        "status": "NORMAL",
+        "severity": "none",
+        "primary_diagnosis": "No operational drift, quality failure, or statistically reliable performance degradation observed (labeled n=200).",
+        "evidence_quality": "weak_or_borderline_evidence",
+        "evidence_quality_reason": "Nominal NORMAL state backed by sufficient label coverage, with minor borderline fluctuations filtered by BH-FDR or bootstrap CI.",
+        "primary_contributing_signal": null,
+        "secondary_contributing_signals": [],
+        "contributing_signals": [
+          {
+            "signal_name": "model_performance",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 200,
+            "summary": "No statistically reliable performance degradation across 200 labeled records (1 noisy/within-CI metric fluctuation(s) filtered)."
+          },
+          {
+            "signal_name": "data_quality",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 200,
+            "summary": "Data quality passed across 200 rows (missing_rate=0.00%, invalid_rate=0.00%)."
+          },
+          {
+            "signal_name": "prediction_drift",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 200,
+            "summary": "No practical prediction drift detected across 2 active check(s) (incoming=200)."
+          },
+          {
+            "signal_name": "data_drift",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 200,
+            "summary": "No feature survived BH-FDR correction across 19 evaluated features (1 minor/unadjusted check(s) filtered)."
+          },
+          {
+            "signal_name": "label_availability",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 200,
+            "summary": "Label coverage 100.0% (200/200) meets threshold 20.0%; pending=0, mean_delay=60.00s, median_delay=60.00s."
+          }
+        ],
+        "affected_features": [],
+        "affected_quality_columns": {},
+        "performance_summary": {
+          "available": true,
+          "reliability": "reliable",
+          "degraded_detected": false,
+          "sample_size": 200,
+          "positive_label_count": 58,
+          "negative_label_count": 142,
+          "class_counts": [
+            142,
+            58
+          ],
+          "degraded_metrics": [],
+          "filtered_metrics": [
+            {
+              "metric": "recall",
+              "baseline_value": 0.5026737967914439,
+              "current_value": 0.4482758620689655,
+              "drop": 0.054397934722478336,
+              "bootstrap_ci": [
+                0.34375,
+                0.5652378999179655
+              ],
+              "outside_ci": false,
+              "raw_detected": true,
+              "suppression_reason": "within_bootstrap_ci_uncertainty"
+            }
+          ],
+          "bootstrap_cis": {
+            "accuracy": [
+              0.72,
+              0.8301249999999999
+            ],
+            "precision": [
+              0.53125,
+              0.8334459459459459
+            ],
+            "recall": [
+              0.34375,
+              0.5652378999179655
+            ],
+            "f1_score": [
+              0.4336870208105148,
+              0.6611581920903954
+            ]
+          }
+        },
+        "supporting_evidence": {
+          "data_drift": {
+            "reliability": "reliable",
+            "raw_detected": true,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 200,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": [
+              {
+                "feature": "TotalCharges",
+                "method": "kolmogorov_smirnov_2samp",
+                "test_statistic": 0.1001019440493125,
+                "p_value": 0.04047672549573335,
+                "fdr_q_value": 0.6810290932821733,
+                "effect_size": 0.1001019440493125,
+                "sample_size": 200,
+                "reference_sample_size": 4218,
+                "raw_detected": true,
+                "metadata": {
+                  "reference_mean": 2287.8352773826455,
+                  "reference_std": 2280.3243518067566,
+                  "reference_median": 1385.3,
+                  "incoming_mean": 2122.308,
+                  "incoming_std": 2263.9821510309957,
+                  "incoming_median": 1392.375,
+                  "mean_shift": -165.52727738264548,
+                  "incoming_missing_or_non_numeric": 0
+                },
+                "suppression_reason": "failed_bh_fdr"
+              }
+            ]
+          },
+          "prediction_drift": {
+            "reliability": "reliable",
+            "raw_detected": false,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 200,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": []
+          },
+          "data_quality": {
+            "reliability": "reliable",
+            "raw_detected": false,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 200,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": []
+          },
+          "model_performance": {
+            "reliability": "reliable",
+            "raw_detected": true,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 200,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": [
+              {
+                "metric": "recall",
+                "baseline_value": 0.5026737967914439,
+                "current_value": 0.4482758620689655,
+                "drop": 0.054397934722478336,
+                "bootstrap_ci": [
+                  0.34375,
+                  0.5652378999179655
+                ],
+                "outside_ci": false,
+                "raw_detected": true,
+                "suppression_reason": "within_bootstrap_ci_uncertainty"
+              }
+            ]
+          },
+          "label_availability": {
+            "label_coverage_ratio": 1.0,
+            "labeled_sample_count": 200,
+            "pending_label_count": 0,
+            "positive_label_count": 58,
+            "negative_label_count": 142,
+            "label_evidence_sufficient": true
+          }
+        },
+        "label_availability": {
+          "label_coverage_ratio": 1.0,
+          "labeled_sample_count": 200,
+          "pending_label_count": 0,
+          "positive_label_count": 58,
+          "negative_label_count": 142,
+          "class_counts": [
+            142,
+            58
+          ],
+          "label_evidence_sufficient": true
+        },
+        "diagnostic_limitations": [
+          "Minor unadjusted or low-effect feature variation on ['TotalCharges'] was filtered by BH-FDR/practical thresholds.",
+          "Metric fluctuation(s) ['recall'] stayed within bootstrap/corroboration bounds and were not escalated."
+        ],
+        "root_cause": {
+          "observed_evidence": [
+            "Data quality checks passed across n=200 record(s).",
+            "Feature distributions remained within BH-FDR and practical effect bounds (n=200, filtered_minor=1).",
+            "Model prediction distribution remained stable (n=200).",
+            "Label availability: 200 matched label(s), 0 pending (coverage=100.0%).",
+            "Labeled performance remained reliable within bootstrap CI bounds (n=200, pos=58, neg=142, filtered_fluctuations=1)."
+          ],
+          "possible_explanations": [],
+          "confirmed_facts": [
+            "Confirmed no statistically reliable performance degradation on currently labeled records."
+          ]
+        },
+        "recommendations": [
+          {
+            "recommendation": "No corrective action required; continue standard streaming monitoring.",
+            "reason": "All available checks passed within thresholds across n=200 labeled records.",
+            "supporting_signal": "monitoring_system",
+            "priority": "low",
+            "next_investigation_step": "Inspect filtered borderline fluctuations in diagnostic limitations if minor variations repeat.",
+            "supporting_evidence": {
+              "label_coverage_ratio": 1.0,
+              "labeled_sample_count": 200
+            }
+          }
+        ],
+        "requires_retraining_review": false,
+        "timestamp": "2026-11-25T20:29:32.481772+00:00"
+      }
+    },
+    {
+      "case_id": "case_02_data_drift_no_labels",
+      "description": "Scenario A: Multi-feature covariate drift without arrived labels",
+      "expected_status": "WARNING",
+      "actual_status": "WARNING",
+      "status_match": true,
+      "severity": "high",
+      "evidence_quality": "strong_statistical_evidence",
+      "primary_contributing_signal": "prediction_drift",
+      "secondary_contributing_signals": [
+        "data_drift"
+      ],
+      "top_affected_features": [
+        "MonthlyCharges",
+        "tenure",
+        "Contract"
+      ],
+      "affected_quality_columns": [],
+      "requires_retraining_review": false,
+      "recommendation_count": 4,
+      "diagnostic_report": {
+        "alert_id": "acc01a00-6afc-4b5d-bf7a-c1f394c7c5b2",
+        "batch_id": "case_02_data_drift_no_labels",
+        "pipeline_id": "default",
+        "model_id": "default",
+        "status": "WARNING",
+        "severity": "high",
+        "primary_diagnosis": "Alert (WARNING) driven primarily by shifts in model predictions/probabilities; associated with secondary signal(s): data_drift; model performance impact cannot yet be confirmed due to insufficient label evidence.",
+        "evidence_quality": "strong_statistical_evidence",
+        "evidence_quality_reason": "Strong multi-signal unlabeled evidence detected, though labeled performance impact remains unconfirmed.",
+        "primary_contributing_signal": "prediction_drift",
+        "secondary_contributing_signals": [
+          "data_drift"
+        ],
+        "contributing_signals": [
+          {
+            "signal_name": "model_performance",
+            "role": "none",
+            "detected": false,
+            "reliability": "low_coverage",
+            "severity": "info",
+            "effect_score": 0.0,
+            "confidence_weight": 0.0,
+            "sample_size": 0,
+            "summary": "Label coverage is 0.0% (0/180), below required minimum 20.0%. 180 pending record(s) excluded; performance cannot be reliably confirmed."
+          },
+          {
+            "signal_name": "data_quality",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 180,
+            "summary": "Data quality passed across 180 rows (missing_rate=0.00%, invalid_rate=0.00%)."
+          },
+          {
+            "signal_name": "prediction_drift",
+            "role": "primary",
+            "detected": true,
+            "reliability": "reliable",
+            "severity": "medium",
+            "effect_score": 0.28764628533859304,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "summary": "Prediction drift detected on prediction_probability_distribution (summary effect size=0.2876)."
+          },
+          {
+            "signal_name": "data_drift",
+            "role": "secondary",
+            "detected": true,
+            "reliability": "reliable",
+            "severity": "high",
+            "effect_score": 0.15789473684210525,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "summary": "3/19 feature(s) confirmed after BH-FDR (alpha=0.05): ['tenure', 'MonthlyCharges', 'Contract']."
+          },
+          {
+            "signal_name": "label_availability",
+            "role": "none",
+            "detected": true,
+            "reliability": "low_coverage",
+            "severity": "info",
+            "effect_score": 1.0,
+            "confidence_weight": 0.0,
+            "sample_size": 0,
+            "summary": "Partial label coverage 0.0% (0/180) is below threshold 20.0%; 180 record(s) still pending."
+          }
+        ],
+        "affected_features": [
+          {
+            "feature_name": "MonthlyCharges",
+            "feature_type": "numerical",
+            "statistical_method": "kolmogorov_smirnov_2samp",
+            "test_statistic": 0.41522024983563444,
+            "p_value": 2.0226464417352736e-27,
+            "fdr_q_value": 3.84302823929702e-26,
+            "effect_size": 0.41522024983563444,
+            "rank_score": 0.619893,
+            "reference_sample_size": 4225,
+            "incoming_sample_size": 180,
+            "summary": "Numerical feature 'MonthlyCharges' shifted (KS D=0.415, p=2.02e-27, BH q=3.84e-26, n_ref=4225, n_inc=180, mean 64.78 -> 100.18).",
+            "details": {
+              "reference_mean": 64.77646153846155,
+              "reference_std": 29.989186149179698,
+              "reference_median": 70.4,
+              "incoming_mean": 100.18055555555556,
+              "incoming_std": 29.829546200123062,
+              "incoming_median": 97.35,
+              "mean_shift": 35.40409401709401,
+              "incoming_missing_or_non_numeric": 0
+            }
+          },
+          {
+            "feature_name": "tenure",
+            "feature_type": "numerical",
+            "statistical_method": "kolmogorov_smirnov_2samp",
+            "test_statistic": 0.2975279421433268,
+            "p_value": 4.8963793143987265e-14,
+            "fdr_q_value": 3.1010402324525267e-13,
+            "effect_size": 0.2975279421433268,
+            "rank_score": 0.543393,
+            "reference_sample_size": 4225,
+            "incoming_sample_size": 180,
+            "summary": "Numerical feature 'tenure' shifted (KS D=0.298, p=4.9e-14, BH q=3.1e-13, n_ref=4225, n_inc=180, mean 32.29 -> 19.42).",
+            "details": {
+              "reference_mean": 32.29443786982249,
+              "reference_std": 24.667944975242584,
+              "reference_median": 29.0,
+              "incoming_mean": 19.42222222222222,
+              "incoming_std": 19.892154921887546,
+              "incoming_median": 12.0,
+              "mean_shift": -12.872215647600267,
+              "incoming_missing_or_non_numeric": 0
+            }
+          },
+          {
+            "feature_name": "Contract",
+            "feature_type": "categorical",
+            "statistical_method": "chi_square_homogeneity",
+            "test_statistic": 97.1035483782378,
+            "p_value": 8.207906169320762e-22,
+            "fdr_q_value": 7.797510860854723e-21,
+            "effect_size": 0.1484720119680876,
+            "rank_score": 0.446507,
+            "reference_sample_size": 4225,
+            "incoming_sample_size": 180,
+            "summary": "Categorical feature 'Contract' shifted (chi2=97.10, method=chi_square_homogeneity, Cramer's V=0.148, p=8.21e-22, BH q=7.8e-21).",
+            "details": {
+              "degrees_of_freedom": 2,
+              "cramers_v": 0.1484720119680876,
+              "total_variation_distance": 0.371689677843524,
+              "unseen_categories": [],
+              "low_expected_cell_ratio": 0.0,
+              "sparse_expected_cells": false,
+              "pooled_categories": [],
+              "reference_distribution": {
+                "Month-to-month": 0.5505325443786983,
+                "One year": 0.20473372781065088,
+                "Two year": 0.2447337278106509
+              },
+              "incoming_distribution": {
+                "Month-to-month": 0.9222222222222223,
+                "One year": 0.03888888888888889,
+                "Two year": 0.03888888888888889
+              }
+            }
+          }
+        ],
+        "affected_quality_columns": {},
+        "performance_summary": {
+          "available": true,
+          "reliability": "low_coverage",
+          "degraded_detected": false,
+          "sample_size": 0,
+          "positive_label_count": null,
+          "negative_label_count": null,
+          "class_counts": null,
+          "degraded_metrics": [],
+          "filtered_metrics": [],
+          "bootstrap_cis": {}
+        },
+        "supporting_evidence": {
+          "data_drift": {
+            "reliability": "reliable",
+            "raw_detected": true,
+            "adjusted_detected": true,
+            "effect_score": 0.15789473684210525,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "consecutive_windows": 1,
+            "supporting_checks": [
+              {
+                "feature": "tenure",
+                "method": "kolmogorov_smirnov_2samp",
+                "test_statistic": 0.2975279421433268,
+                "p_value": 4.8963793143987265e-14,
+                "fdr_q_value": 3.1010402324525267e-13,
+                "effect_size": 0.2975279421433268,
+                "sample_size": 180,
+                "reference_sample_size": 4225,
+                "raw_detected": true,
+                "metadata": {
+                  "reference_mean": 32.29443786982249,
+                  "reference_std": 24.667944975242584,
+                  "reference_median": 29.0,
+                  "incoming_mean": 19.42222222222222,
+                  "incoming_std": 19.892154921887546,
+                  "incoming_median": 12.0,
+                  "mean_shift": -12.872215647600267,
+                  "incoming_missing_or_non_numeric": 0
+                }
+              },
+              {
+                "feature": "MonthlyCharges",
+                "method": "kolmogorov_smirnov_2samp",
+                "test_statistic": 0.41522024983563444,
+                "p_value": 2.0226464417352736e-27,
+                "fdr_q_value": 3.84302823929702e-26,
+                "effect_size": 0.41522024983563444,
+                "sample_size": 180,
+                "reference_sample_size": 4225,
+                "raw_detected": true,
+                "metadata": {
+                  "reference_mean": 64.77646153846155,
+                  "reference_std": 29.989186149179698,
+                  "reference_median": 70.4,
+                  "incoming_mean": 100.18055555555556,
+                  "incoming_std": 29.829546200123062,
+                  "incoming_median": 97.35,
+                  "mean_shift": 35.40409401709401,
+                  "incoming_missing_or_non_numeric": 0
+                }
+              },
+              {
+                "feature": "Contract",
+                "method": "chi_square_homogeneity",
+                "test_statistic": 97.1035483782378,
+                "p_value": 8.207906169320762e-22,
+                "fdr_q_value": 7.797510860854723e-21,
+                "effect_size": 0.1484720119680876,
+                "sample_size": 180,
+                "reference_sample_size": 4225,
+                "raw_detected": true,
+                "metadata": {
+                  "degrees_of_freedom": 2,
+                  "cramers_v": 0.1484720119680876,
+                  "total_variation_distance": 0.371689677843524,
+                  "unseen_categories": [],
+                  "low_expected_cell_ratio": 0.0,
+                  "sparse_expected_cells": false,
+                  "pooled_categories": [],
+                  "reference_distribution": {
+                    "Month-to-month": 0.5505325443786983,
+                    "One year": 0.20473372781065088,
+                    "Two year": 0.2447337278106509
+                  },
+                  "incoming_distribution": {
+                    "Month-to-month": 0.9222222222222223,
+                    "One year": 0.03888888888888889,
+                    "Two year": 0.03888888888888889
+                  }
+                }
+              }
+            ],
+            "suppressed_checks": []
+          },
+          "prediction_drift": {
+            "reliability": "reliable",
+            "raw_detected": true,
+            "adjusted_detected": true,
+            "effect_score": 0.28764628533859304,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "consecutive_windows": 1,
+            "supporting_checks": [
+              {
+                "signal": "prediction_probability_distribution",
+                "method": "kolmogorov_smirnov_2samp",
+                "test_statistic": 0.28764628533859304,
+                "p_value": 3.917688336136728e-13,
+                "effect_size": 0.28764628533859304,
+                "sample_size": 180,
+                "reference_sample_size": 4225,
+                "raw_detected": true,
+                "metadata": {
+                  "reference_mean": 0.2652083531163699,
+                  "reference_std": 0.2631087124655615,
+                  "reference_median": 0.16543644666671753,
+                  "incoming_mean": 0.41285413823400935,
+                  "incoming_std": 0.2713024835133019,
+                  "incoming_median": 0.36538374423980713,
+                  "mean_shift": 0.14764578511763943,
+                  "incoming_missing_or_non_numeric": 0
+                }
+              }
+            ],
+            "suppressed_checks": [
+              {
+                "signal": "predicted_class_distribution",
+                "method": "chi_square_homogeneity",
+                "test_statistic": 31.54818936961483,
+                "p_value": 1.9455169731942404e-08,
+                "effect_size": 0.08462803619779771,
+                "sample_size": 180,
+                "reference_sample_size": 4225,
+                "raw_detected": false,
+                "metadata": {
+                  "degrees_of_freedom": 1,
+                  "cramers_v": 0.08462803619779771,
+                  "total_variation_distance": 0.1781130834976989,
+                  "unseen_categories": [],
+                  "low_expected_cell_ratio": 0.0,
+                  "sparse_expected_cells": false,
+                  "pooled_categories": [],
+                  "reference_distribution": {
+                    "0": 0.7836686390532545,
+                    "1": 0.21633136094674557
+                  },
+                  "incoming_distribution": {
+                    "0": 0.6055555555555555,
+                    "1": 0.39444444444444443
+                  }
+                },
+                "suppression_reason": "below_practical_threshold"
+              }
+            ]
+          },
+          "data_quality": {
+            "reliability": "reliable",
+            "raw_detected": false,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 180,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": []
+          },
+          "model_performance": {
+            "reliability": "low_coverage",
+            "raw_detected": false,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 0.0,
+            "sample_size": 0,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": []
+          },
+          "label_availability": {
+            "label_coverage_ratio": 0.0,
+            "labeled_sample_count": 0,
+            "pending_label_count": 180,
+            "positive_label_count": null,
+            "negative_label_count": null,
+            "label_evidence_sufficient": false
+          }
+        },
+        "label_availability": {
+          "label_coverage_ratio": 0.0,
+          "labeled_sample_count": 0,
+          "pending_label_count": 180,
+          "positive_label_count": null,
+          "negative_label_count": null,
+          "class_counts": null,
+          "label_evidence_sufficient": false
+        },
+        "diagnostic_limitations": [
+          "Model performance remains unconfirmed (coverage=0.0%, labeled=0, pending=180); pending records are excluded and never treated as correct predictions."
+        ],
+        "root_cause": {
+          "observed_evidence": [
+            "Data quality checks passed across n=180 record(s).",
+            "Numerical feature 'MonthlyCharges' shifted (KS D=0.415, p=2.02e-27, BH q=3.84e-26, n_ref=4225, n_inc=180, mean 64.78 -> 100.18).",
+            "Numerical feature 'tenure' shifted (KS D=0.298, p=4.9e-14, BH q=3.1e-13, n_ref=4225, n_inc=180, mean 32.29 -> 19.42).",
+            "Categorical feature 'Contract' shifted (chi2=97.10, method=chi_square_homogeneity, Cramer's V=0.148, p=8.21e-22, BH q=7.8e-21).",
+            "Prediction signal 'prediction_probability_distribution' shifted (method=kolmogorov_smirnov_2samp, stat=0.288, effect=0.288, p=3.92e-13).",
+            "Label availability: 0 matched label(s), 180 pending (coverage=0.0%).",
+            "Model performance evaluation deferred (low_coverage): Label coverage is 0.0% (0/180), below required minimum 20.0%. 180 pending record(s) excluded; performance cannot be reliably confirmed."
+          ],
+          "possible_explanations": [
+            "Combined shifts across numerical and categorical features suggest a broader population or behavioral change; possible contributing factor to downstream score shifts.",
+            "Prediction drift is associated with co-occurring feature drift, suggesting shifted inputs may be influencing model scores.",
+            "Input feature drift is present, while true labeled performance impact cannot yet be confirmed due to insufficient label evidence."
+          ],
+          "confirmed_facts": [
+            "Confirmed covariate distribution shift after BH-FDR correction on ranked feature(s): MonthlyCharges, tenure, Contract.",
+            "Confirmed shift in model prediction outputs/probabilities."
+          ]
+        },
+        "recommendations": [
+          {
+            "recommendation": "Inspect numerical feature distribution(s) and upstream scaling/units for MonthlyCharges, tenure.",
+            "reason": "BH-FDR confirmed significant KS shift with practical effect size on numerical feature(s): MonthlyCharges, tenure.",
+            "supporting_signal": "data_drift",
+            "priority": "medium",
+            "next_investigation_step": "Compare reference vs. incoming quantiles and summary statistics for MonthlyCharges, tenure.",
+            "supporting_evidence": {
+              "numerical_features": [
+                "MonthlyCharges",
+                "tenure"
+              ]
+            }
+          },
+          {
+            "recommendation": "Inspect new, missing, or shifted category proportions for Contract.",
+            "reason": "BH-FDR confirmed significant categorical distribution change (Cramer's V) on Contract.",
+            "supporting_signal": "data_drift",
+            "priority": "medium",
+            "next_investigation_step": "Review category frequency tables and unseen category tokens for Contract.",
+            "supporting_evidence": {
+              "categorical_features": [
+                "Contract"
+              ]
+            }
+          },
+          {
+            "recommendation": "Inspect changes in predicted class/probability distributions and active input segments.",
+            "reason": "Prediction drift detected alongside covariate drift.",
+            "supporting_signal": "prediction_drift",
+            "priority": "high",
+            "next_investigation_step": "Cross-reference shifted prediction scores against top drifted input features.",
+            "supporting_evidence": {
+              "effect_score": 0.28764628533859304,
+              "with_data_drift": true
+            }
+          },
+          {
+            "recommendation": "Collect additional ground-truth labels before drawing conclusions about model performance.",
+            "reason": "Label evidence is insufficient (coverage=0.0%, labeled=0, pending=180).",
+            "supporting_signal": "label_availability",
+            "priority": "high",
+            "next_investigation_step": "Monitor delayed-label ingestion queue and wait until coverage, sample size, and class counts meet minimums.",
+            "supporting_evidence": {
+              "label_coverage_ratio": 0.0,
+              "labeled_sample_count": 0,
+              "pending_label_count": 180
+            }
+          }
+        ],
+        "requires_retraining_review": false,
+        "timestamp": "2026-11-25T20:29:32.555380+00:00"
+      }
+    },
+    {
+      "case_id": "case_03_prediction_drift_only",
+      "description": "Scenario E: Prediction probability shift without input feature drift",
+      "expected_status": "WARNING",
+      "actual_status": "WARNING",
+      "status_match": true,
+      "severity": "low",
+      "evidence_quality": "strong_statistical_evidence",
+      "primary_contributing_signal": "prediction_drift",
+      "secondary_contributing_signals": [],
+      "top_affected_features": [],
+      "affected_quality_columns": [],
+      "requires_retraining_review": false,
+      "recommendation_count": 1,
+      "diagnostic_report": {
+        "alert_id": "68835dd9-8e48-4551-933d-5edc2d241cf0",
+        "batch_id": "case_03_prediction_drift_only",
+        "pipeline_id": "default",
+        "model_id": "default",
+        "status": "WARNING",
+        "severity": "low",
+        "primary_diagnosis": "Alert (WARNING) driven primarily by shifts in model predictions/probabilities.",
+        "evidence_quality": "strong_statistical_evidence",
+        "evidence_quality_reason": "Strong BH-FDR adjusted effect sizes across sufficient sample and label evidence.",
+        "primary_contributing_signal": "prediction_drift",
+        "secondary_contributing_signals": [],
+        "contributing_signals": [
+          {
+            "signal_name": "model_performance",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "summary": "No statistically reliable performance degradation across 180 labeled records (1 noisy/within-CI metric fluctuation(s) filtered)."
+          },
+          {
+            "signal_name": "data_quality",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 180,
+            "summary": "Data quality passed across 180 rows (missing_rate=0.00%, invalid_rate=0.00%)."
+          },
+          {
+            "signal_name": "prediction_drift",
+            "role": "primary",
+            "detected": true,
+            "reliability": "reliable",
+            "severity": "high",
+            "effect_score": 0.6350295857988165,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "summary": "Prediction drift detected on prediction_probability_distribution (summary effect size=0.6350)."
+          },
+          {
+            "signal_name": "data_drift",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "summary": "No feature survived BH-FDR correction across 19 evaluated features (0 minor/unadjusted check(s) filtered)."
+          },
+          {
+            "signal_name": "label_availability",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 180,
+            "summary": "Label coverage 100.0% (180/180) meets threshold 20.0%; pending=0, mean_delay=30.00s, median_delay=30.00s."
+          }
+        ],
+        "affected_features": [],
+        "affected_quality_columns": {},
+        "performance_summary": {
+          "available": true,
+          "reliability": "reliable",
+          "degraded_detected": false,
+          "sample_size": 180,
+          "positive_label_count": 47,
+          "negative_label_count": 133,
+          "class_counts": [
+            133,
+            47
+          ],
+          "degraded_metrics": [],
+          "filtered_metrics": [
+            {
+              "metric": "recall",
+              "baseline_value": 0.5026737967914439,
+              "current_value": 0.44680851063829785,
+              "drop": 0.05586528615314601,
+              "bootstrap_ci": [
+                0.309478021978022,
+                0.5815343781597573
+              ],
+              "outside_ci": false,
+              "raw_detected": true,
+              "suppression_reason": "within_bootstrap_ci_uncertainty"
+            }
+          ],
+          "bootstrap_cis": {
+            "accuracy": [
+              0.7555555555555555,
+              0.8666666666666667
+            ],
+            "precision": [
+              0.5552083333333335,
+              0.8800588235294117
+            ],
+            "recall": [
+              0.309478021978022,
+              0.5815343781597573
+            ],
+            "f1_score": [
+              0.40565217391304353,
+              0.6808752417794971
+            ]
+          }
+        },
+        "supporting_evidence": {
+          "data_drift": {
+            "reliability": "reliable",
+            "raw_detected": false,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": []
+          },
+          "prediction_drift": {
+            "reliability": "reliable",
+            "raw_detected": true,
+            "adjusted_detected": true,
+            "effect_score": 0.6350295857988165,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "consecutive_windows": 1,
+            "supporting_checks": [
+              {
+                "signal": "prediction_probability_distribution",
+                "method": "kolmogorov_smirnov_2samp",
+                "test_statistic": 0.6350295857988165,
+                "p_value": 1.0064329677649303e-67,
+                "effect_size": 0.6350295857988165,
+                "sample_size": 180,
+                "reference_sample_size": 4225,
+                "raw_detected": true,
+                "metadata": {
+                  "reference_mean": 0.2652083531163699,
+                  "reference_std": 0.2631087124655615,
+                  "reference_median": 0.16543644666671753,
+                  "incoming_mean": 0.5363887863075877,
+                  "incoming_std": 0.22897740407451678,
+                  "incoming_median": 0.4487102583050728,
+                  "mean_shift": 0.27118043319121776,
+                  "incoming_missing_or_non_numeric": 0
+                }
+              }
+            ],
+            "suppressed_checks": [
+              {
+                "signal": "predicted_class_distribution",
+                "method": "chi_square_homogeneity",
+                "test_statistic": 35.555701453423886,
+                "p_value": 2.478605145627863e-09,
+                "effect_size": 0.08984246706544165,
+                "sample_size": 180,
+                "reference_sample_size": 4225,
+                "raw_detected": false,
+                "metadata": {
+                  "degrees_of_freedom": 1,
+                  "cramers_v": 0.08984246706544165,
+                  "total_variation_distance": 0.18922419460881001,
+                  "unseen_categories": [],
+                  "low_expected_cell_ratio": 0.0,
+                  "sparse_expected_cells": false,
+                  "pooled_categories": [],
+                  "reference_distribution": {
+                    "0": 0.7836686390532545,
+                    "1": 0.21633136094674557
+                  },
+                  "incoming_distribution": {
+                    "0": 0.5944444444444444,
+                    "1": 0.40555555555555556
+                  }
+                },
+                "suppression_reason": "below_practical_threshold"
+              }
+            ]
+          },
+          "data_quality": {
+            "reliability": "reliable",
+            "raw_detected": false,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 180,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": []
+          },
+          "model_performance": {
+            "reliability": "reliable",
+            "raw_detected": true,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": [
+              {
+                "metric": "recall",
+                "baseline_value": 0.5026737967914439,
+                "current_value": 0.44680851063829785,
+                "drop": 0.05586528615314601,
+                "bootstrap_ci": [
+                  0.309478021978022,
+                  0.5815343781597573
+                ],
+                "outside_ci": false,
+                "raw_detected": true,
+                "suppression_reason": "within_bootstrap_ci_uncertainty"
+              }
+            ]
+          },
+          "label_availability": {
+            "label_coverage_ratio": 1.0,
+            "labeled_sample_count": 180,
+            "pending_label_count": 0,
+            "positive_label_count": 47,
+            "negative_label_count": 133,
+            "label_evidence_sufficient": true
+          }
+        },
+        "label_availability": {
+          "label_coverage_ratio": 1.0,
+          "labeled_sample_count": 180,
+          "pending_label_count": 0,
+          "positive_label_count": 47,
+          "negative_label_count": 133,
+          "class_counts": [
+            133,
+            47
+          ],
+          "label_evidence_sufficient": true
+        },
+        "diagnostic_limitations": [
+          "Metric fluctuation(s) ['recall'] stayed within bootstrap/corroboration bounds and were not escalated."
+        ],
+        "root_cause": {
+          "observed_evidence": [
+            "Data quality checks passed across n=180 record(s).",
+            "Feature distributions remained within BH-FDR and practical effect bounds (n=180, filtered_minor=0).",
+            "Prediction signal 'prediction_probability_distribution' shifted (method=kolmogorov_smirnov_2samp, stat=0.635, effect=0.635, p=1.01e-67).",
+            "Label availability: 180 matched label(s), 0 pending (coverage=100.0%).",
+            "Labeled performance remained reliable within bootstrap CI bounds (n=180, pos=47, neg=133, filtered_fluctuations=1)."
+          ],
+          "possible_explanations": [
+            "Prediction distribution changed without broad BH-FDR input feature drift; avoid assuming marginal input distributions shifted \u2014 possible explanations include feature-interaction changes or scores clustering near the decision boundary."
+          ],
+          "confirmed_facts": [
+            "Confirmed shift in model prediction outputs/probabilities.",
+            "Confirmed no statistically reliable performance degradation on currently labeled records."
+          ]
+        },
+        "recommendations": [
+          {
+            "recommendation": "Inspect changes in predicted class/probability distributions and active input segments.",
+            "reason": "Prediction drift detected without broad BH-FDR marginal input drift.",
+            "supporting_signal": "prediction_drift",
+            "priority": "medium",
+            "next_investigation_step": "Check predicted probability calibration and high-volume segments without assuming input distributions shifted.",
+            "supporting_evidence": {
+              "effect_score": 0.6350295857988165,
+              "with_data_drift": false
+            }
+          }
+        ],
+        "requires_retraining_review": false,
+        "timestamp": "2026-11-25T20:29:32.652545+00:00"
+      }
+    },
+    {
+      "case_id": "case_04_data_quality_anomaly",
+      "description": "Scenario D: Missing TotalCharges, invalid Contract category, out-of-range tenure",
+      "expected_status": "WARNING",
+      "actual_status": "WARNING",
+      "status_match": true,
+      "severity": "high",
+      "evidence_quality": "strong_statistical_evidence",
+      "primary_contributing_signal": "data_quality",
+      "secondary_contributing_signals": [],
+      "top_affected_features": [],
+      "affected_quality_columns": [
+        "Contract",
+        "TotalCharges",
+        "tenure"
+      ],
+      "requires_retraining_review": false,
+      "recommendation_count": 1,
+      "diagnostic_report": {
+        "alert_id": "9cc568f5-6cf1-48c3-8aca-cfc76b1aaede",
+        "batch_id": "case_04_data_quality_anomaly",
+        "pipeline_id": "default",
+        "model_id": "default",
+        "status": "WARNING",
+        "severity": "high",
+        "primary_diagnosis": "Alert (WARNING) driven primarily by input data quality violations affecting column(s) Contract, TotalCharges, tenure.",
+        "evidence_quality": "strong_statistical_evidence",
+        "evidence_quality_reason": "Schema/domain validation checks directly observed concrete input quality violations.",
+        "primary_contributing_signal": "data_quality",
+        "secondary_contributing_signals": [],
+        "contributing_signals": [
+          {
+            "signal_name": "model_performance",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "summary": "No statistically reliable performance degradation across 180 labeled records (1 noisy/within-CI metric fluctuation(s) filtered)."
+          },
+          {
+            "signal_name": "data_quality",
+            "role": "primary",
+            "detected": true,
+            "reliability": "reliable",
+            "severity": "high",
+            "effect_score": 0.16666666666666666,
+            "confidence_weight": 1.0,
+            "sample_size": 180,
+            "summary": "Data quality issues detected on missing_values, unexpected_categories, numeric_range_violations, invalid_values (rows=180, max_missing_rate=16.67%, invalid_cell_rate=0.78%)."
+          },
+          {
+            "signal_name": "prediction_drift",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "summary": "No practical prediction drift detected across 2 active check(s) (incoming=180)."
+          },
+          {
+            "signal_name": "data_drift",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "summary": "No feature survived BH-FDR correction across 19 evaluated features (0 minor/unadjusted check(s) filtered)."
+          },
+          {
+            "signal_name": "label_availability",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 180,
+            "summary": "Label coverage 100.0% (180/180) meets threshold 20.0%; pending=0, mean_delay=30.00s, median_delay=30.00s."
+          }
+        ],
+        "affected_features": [],
+        "affected_quality_columns": {
+          "check_types": [
+            "missing_values",
+            "unexpected_categories",
+            "numeric_range_violations",
+            "invalid_values"
+          ],
+          "affected_columns": [
+            "Contract",
+            "TotalCharges",
+            "tenure"
+          ],
+          "details": {
+            "missing_counts": {
+              "TotalCharges": 30
+            },
+            "unexpected_categories": {
+              "Contract": [
+                "Legacy-Plan-Unknown"
+              ]
+            },
+            "range_violations": {
+              "tenure": {
+                "below_min_count": 10,
+                "above_max_count": 0,
+                "min_allowed": 0,
+                "max_allowed": null,
+                "observed_min": -5.0,
+                "observed_max": 72.0
+              }
+            }
+          }
+        },
+        "performance_summary": {
+          "available": true,
+          "reliability": "reliable",
+          "degraded_detected": false,
+          "sample_size": 180,
+          "positive_label_count": 47,
+          "negative_label_count": 133,
+          "class_counts": [
+            133,
+            47
+          ],
+          "degraded_metrics": [],
+          "filtered_metrics": [
+            {
+              "metric": "recall",
+              "baseline_value": 0.5026737967914439,
+              "current_value": 0.44680851063829785,
+              "drop": 0.05586528615314601,
+              "bootstrap_ci": [
+                0.309478021978022,
+                0.5815343781597573
+              ],
+              "outside_ci": false,
+              "raw_detected": true,
+              "suppression_reason": "within_bootstrap_ci_uncertainty"
+            }
+          ],
+          "bootstrap_cis": {
+            "accuracy": [
+              0.7555555555555555,
+              0.8666666666666667
+            ],
+            "precision": [
+              0.5552083333333335,
+              0.8800588235294117
+            ],
+            "recall": [
+              0.309478021978022,
+              0.5815343781597573
+            ],
+            "f1_score": [
+              0.40565217391304353,
+              0.6808752417794971
+            ]
+          }
+        },
+        "supporting_evidence": {
+          "data_drift": {
+            "reliability": "reliable",
+            "raw_detected": false,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": []
+          },
+          "prediction_drift": {
+            "reliability": "reliable",
+            "raw_detected": false,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": []
+          },
+          "data_quality": {
+            "reliability": "reliable",
+            "raw_detected": true,
+            "adjusted_detected": true,
+            "effect_score": 0.16666666666666666,
+            "confidence_weight": 1.0,
+            "sample_size": 180,
+            "consecutive_windows": 1,
+            "supporting_checks": [
+              {
+                "check": "missing_values",
+                "statistic": 0.16666666666666666,
+                "effect_size": 0.16666666666666666,
+                "explanation": "Missing rate on 'TotalCharges' reached 16.67%, exceeding threshold 5.00%.",
+                "metadata": {
+                  "overall_missing_rate": 0.008333333333333333,
+                  "max_missing_column": "TotalCharges",
+                  "nonzero_missing_counts": {
+                    "TotalCharges": 30
+                  }
+                }
+              },
+              {
+                "check": "unexpected_categories",
+                "statistic": 18.0,
+                "effect_size": 0.1,
+                "explanation": "Detected 18 unexpected category value(s) across columns ['Contract'].",
+                "metadata": {
+                  "unexpected_values_by_column": {
+                    "Contract": [
+                      "Legacy-Plan-Unknown"
+                    ]
+                  }
+                }
+              },
+              {
+                "check": "numeric_range_violations",
+                "statistic": 10.0,
+                "effect_size": 0.05555555555555555,
+                "explanation": "Detected 10 numeric value(s) outside configured bounds across ['tenure'].",
+                "metadata": {
+                  "range_violations_by_column": {
+                    "tenure": {
+                      "below_min_count": 10,
+                      "above_max_count": 0,
+                      "min_allowed": 0,
+                      "max_allowed": null,
+                      "observed_min": -5.0,
+                      "observed_max": 72.0
+                    }
+                  }
+                }
+              },
+              {
+                "check": "invalid_values",
+                "statistic": 28.0,
+                "effect_size": 0.0077777777777777776,
+                "explanation": "Detected 28 invalid value(s) across batch (cell error rate=0.78%, coercion_failures=0).",
+                "metadata": {
+                  "coercion_failure_count": 0
+                }
+              }
+            ],
+            "suppressed_checks": []
+          },
+          "model_performance": {
+            "reliability": "reliable",
+            "raw_detected": true,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": [
+              {
+                "metric": "recall",
+                "baseline_value": 0.5026737967914439,
+                "current_value": 0.44680851063829785,
+                "drop": 0.05586528615314601,
+                "bootstrap_ci": [
+                  0.309478021978022,
+                  0.5815343781597573
+                ],
+                "outside_ci": false,
+                "raw_detected": true,
+                "suppression_reason": "within_bootstrap_ci_uncertainty"
+              }
+            ]
+          },
+          "label_availability": {
+            "label_coverage_ratio": 1.0,
+            "labeled_sample_count": 180,
+            "pending_label_count": 0,
+            "positive_label_count": 47,
+            "negative_label_count": 133,
+            "label_evidence_sufficient": true
+          }
+        },
+        "label_availability": {
+          "label_coverage_ratio": 1.0,
+          "labeled_sample_count": 180,
+          "pending_label_count": 0,
+          "positive_label_count": 47,
+          "negative_label_count": 133,
+          "class_counts": [
+            133,
+            47
+          ],
+          "label_evidence_sufficient": true
+        },
+        "diagnostic_limitations": [
+          "Metric fluctuation(s) ['recall'] stayed within bootstrap/corroboration bounds and were not escalated."
+        ],
+        "root_cause": {
+          "observed_evidence": [
+            "Data quality (missing_values): Missing rate on 'TotalCharges' reached 16.67%, exceeding threshold 5.00%.",
+            "Data quality (unexpected_categories): Detected 18 unexpected category value(s) across columns ['Contract'].",
+            "Data quality (numeric_range_violations): Detected 10 numeric value(s) outside configured bounds across ['tenure'].",
+            "Data quality (invalid_values): Detected 28 invalid value(s) across batch (cell error rate=0.78%, coercion_failures=0).",
+            "Feature distributions remained within BH-FDR and practical effect bounds (n=180, filtered_minor=0).",
+            "Model prediction distribution remained stable (n=180).",
+            "Label availability: 180 matched label(s), 0 pending (coverage=100.0%).",
+            "Labeled performance remained reliable within bootstrap CI bounds (n=180, pos=47, neg=133, filtered_fluctuations=1)."
+          ],
+          "possible_explanations": [
+            "Evidence suggests an upstream ingestion, ETL, or schema change may be corrupting incoming records."
+          ],
+          "confirmed_facts": [
+            "Confirmed input data quality or schema violation(s) on column(s): Contract, TotalCharges, tenure; this indicates upstream data/ingestion issues distinct from model concept drift.",
+            "Confirmed no statistically reliable performance degradation on currently labeled records."
+          ]
+        },
+        "recommendations": [
+          {
+            "recommendation": "Validate schema, data types, missing values, and invalid inputs on Contract, TotalCharges, tenure.",
+            "reason": "Data quality monitor detected violation(s) (missing_values, unexpected_categories, numeric_range_violations, invalid_values) across n=180 record(s).",
+            "supporting_signal": "data_quality",
+            "priority": "medium",
+            "next_investigation_step": "Audit recent upstream ingestion/ETL batches for Contract, TotalCharges, tenure before interpreting downstream model metrics.",
+            "supporting_evidence": {
+              "affected_columns": [
+                "Contract",
+                "TotalCharges",
+                "tenure"
+              ],
+              "check_types": [
+                "missing_values",
+                "unexpected_categories",
+                "numeric_range_violations",
+                "invalid_values"
+              ]
+            }
+          }
+        ],
+        "requires_retraining_review": false,
+        "timestamp": "2026-11-25T20:29:32.694644+00:00"
+      }
+    },
+    {
+      "case_id": "case_05_critical_labeled_degradation",
+      "description": "Scenario B: Labeled performance degradation co-occurring with covariate shift",
+      "expected_status": "CRITICAL",
+      "actual_status": "CRITICAL",
+      "status_match": true,
+      "severity": "critical",
+      "evidence_quality": "strong_statistical_evidence",
+      "primary_contributing_signal": "model_performance",
+      "secondary_contributing_signals": [
+        "prediction_drift",
+        "data_drift"
+      ],
+      "top_affected_features": [
+        "MonthlyCharges",
+        "tenure",
+        "Contract"
+      ],
+      "affected_quality_columns": [],
+      "requires_retraining_review": true,
+      "recommendation_count": 5,
+      "diagnostic_report": {
+        "alert_id": "4e9be543-43af-43ca-8b3b-9f4928a5c0ce",
+        "batch_id": "case_05_critical_labeled_degradation",
+        "pipeline_id": "default",
+        "model_id": "default",
+        "status": "CRITICAL",
+        "severity": "critical",
+        "primary_diagnosis": "Alert (CRITICAL) driven primarily by confirmed model performance degradation on 180 labeled records; associated with secondary signal(s): prediction_drift, data_drift.",
+        "evidence_quality": "strong_statistical_evidence",
+        "evidence_quality_reason": "Confirmed performance degradation backed by sufficient label coverage, class support, and bootstrap CIs.",
+        "primary_contributing_signal": "model_performance",
+        "secondary_contributing_signals": [
+          "prediction_drift",
+          "data_drift"
+        ],
+        "contributing_signals": [
+          {
+            "signal_name": "model_performance",
+            "role": "primary",
+            "detected": true,
+            "reliability": "reliable",
+            "severity": "high",
+            "effect_score": 0.5443024998028547,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "summary": "Reliable performance degradation on 4 metric(s) outside 95% CI: ['accuracy', 'precision', 'recall', 'f1_score'] (max_drop=0.5443)."
+          },
+          {
+            "signal_name": "data_quality",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 180,
+            "summary": "Data quality passed across 180 rows (missing_rate=0.00%, invalid_rate=0.00%)."
+          },
+          {
+            "signal_name": "prediction_drift",
+            "role": "secondary",
+            "detected": true,
+            "reliability": "reliable",
+            "severity": "medium",
+            "effect_score": 0.28764628533859304,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "summary": "Prediction drift detected on prediction_probability_distribution (summary effect size=0.2876)."
+          },
+          {
+            "signal_name": "data_drift",
+            "role": "secondary",
+            "detected": true,
+            "reliability": "reliable",
+            "severity": "high",
+            "effect_score": 0.15789473684210525,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "summary": "3/19 feature(s) confirmed after BH-FDR (alpha=0.05): ['tenure', 'MonthlyCharges', 'Contract']."
+          },
+          {
+            "signal_name": "label_availability",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 180,
+            "summary": "Label coverage 100.0% (180/180) meets threshold 20.0%; pending=0, mean_delay=45.00s, median_delay=45.00s."
+          }
+        ],
+        "affected_features": [
+          {
+            "feature_name": "MonthlyCharges",
+            "feature_type": "numerical",
+            "statistical_method": "kolmogorov_smirnov_2samp",
+            "test_statistic": 0.41522024983563444,
+            "p_value": 2.0226464417352736e-27,
+            "fdr_q_value": 3.84302823929702e-26,
+            "effect_size": 0.41522024983563444,
+            "rank_score": 0.619893,
+            "reference_sample_size": 4225,
+            "incoming_sample_size": 180,
+            "summary": "Numerical feature 'MonthlyCharges' shifted (KS D=0.415, p=2.02e-27, BH q=3.84e-26, n_ref=4225, n_inc=180, mean 64.78 -> 100.18).",
+            "details": {
+              "reference_mean": 64.77646153846155,
+              "reference_std": 29.989186149179698,
+              "reference_median": 70.4,
+              "incoming_mean": 100.18055555555556,
+              "incoming_std": 29.829546200123062,
+              "incoming_median": 97.35,
+              "mean_shift": 35.40409401709401,
+              "incoming_missing_or_non_numeric": 0
+            }
+          },
+          {
+            "feature_name": "tenure",
+            "feature_type": "numerical",
+            "statistical_method": "kolmogorov_smirnov_2samp",
+            "test_statistic": 0.2975279421433268,
+            "p_value": 4.8963793143987265e-14,
+            "fdr_q_value": 3.1010402324525267e-13,
+            "effect_size": 0.2975279421433268,
+            "rank_score": 0.543393,
+            "reference_sample_size": 4225,
+            "incoming_sample_size": 180,
+            "summary": "Numerical feature 'tenure' shifted (KS D=0.298, p=4.9e-14, BH q=3.1e-13, n_ref=4225, n_inc=180, mean 32.29 -> 19.42).",
+            "details": {
+              "reference_mean": 32.29443786982249,
+              "reference_std": 24.667944975242584,
+              "reference_median": 29.0,
+              "incoming_mean": 19.42222222222222,
+              "incoming_std": 19.892154921887546,
+              "incoming_median": 12.0,
+              "mean_shift": -12.872215647600267,
+              "incoming_missing_or_non_numeric": 0
+            }
+          },
+          {
+            "feature_name": "Contract",
+            "feature_type": "categorical",
+            "statistical_method": "chi_square_homogeneity",
+            "test_statistic": 97.1035483782378,
+            "p_value": 8.207906169320762e-22,
+            "fdr_q_value": 7.797510860854723e-21,
+            "effect_size": 0.1484720119680876,
+            "rank_score": 0.446507,
+            "reference_sample_size": 4225,
+            "incoming_sample_size": 180,
+            "summary": "Categorical feature 'Contract' shifted (chi2=97.10, method=chi_square_homogeneity, Cramer's V=0.148, p=8.21e-22, BH q=7.8e-21).",
+            "details": {
+              "degrees_of_freedom": 2,
+              "cramers_v": 0.1484720119680876,
+              "total_variation_distance": 0.371689677843524,
+              "unseen_categories": [],
+              "low_expected_cell_ratio": 0.0,
+              "sparse_expected_cells": false,
+              "pooled_categories": [],
+              "reference_distribution": {
+                "Month-to-month": 0.5505325443786983,
+                "One year": 0.20473372781065088,
+                "Two year": 0.2447337278106509
+              },
+              "incoming_distribution": {
+                "Month-to-month": 0.9222222222222223,
+                "One year": 0.03888888888888889,
+                "Two year": 0.03888888888888889
+              }
+            }
+          }
+        ],
+        "affected_quality_columns": {},
+        "performance_summary": {
+          "available": true,
+          "reliability": "reliable",
+          "degraded_detected": true,
+          "sample_size": 180,
+          "positive_label_count": 133,
+          "negative_label_count": 47,
+          "class_counts": [
+            47,
+            133
+          ],
+          "degraded_metrics": [
+            {
+              "metric": "accuracy",
+              "baseline_value": 0.7998580553584103,
+              "current_value": 0.25555555555555554,
+              "drop": 0.5443024998028547,
+              "bootstrap_ci": [
+                0.18888888888888888,
+                0.31666666666666665
+              ],
+              "outside_ci": true,
+              "raw_detected": true
+            },
+            {
+              "metric": "precision",
+              "baseline_value": 0.6619718309859155,
+              "current_value": 0.49295774647887325,
+              "drop": 0.16901408450704225,
+              "bootstrap_ci": [
+                0.3650740025740026,
+                0.6030315814850529
+              ],
+              "outside_ci": true,
+              "raw_detected": true
+            },
+            {
+              "metric": "recall",
+              "baseline_value": 0.5026737967914439,
+              "current_value": 0.2631578947368421,
+              "drop": 0.23951590205460177,
+              "bootstrap_ci": [
+                0.18379143323996266,
+                0.33582053863579153
+              ],
+              "outside_ci": true,
+              "raw_detected": true
+            },
+            {
+              "metric": "f1_score",
+              "baseline_value": 0.5714285714285714,
+              "current_value": 0.3431372549019608,
+              "drop": 0.2282913165266106,
+              "bootstrap_ci": [
+                0.25259851198677324,
+                0.4200913242009132
+              ],
+              "outside_ci": true,
+              "raw_detected": true
+            }
+          ],
+          "filtered_metrics": [
+            {
+              "metric": "roc_auc",
+              "baseline_value": 0.839459815546772,
+              "current_value": 0.17261238201887696,
+              "drop": 0.666847433527895,
+              "bootstrap_ci": null,
+              "outside_ci": false,
+              "raw_detected": true,
+              "suppression_reason": "missing_confidence_interval_corroboration_only"
+            }
+          ],
+          "bootstrap_cis": {
+            "accuracy": [
+              0.18888888888888888,
+              0.31666666666666665
+            ],
+            "precision": [
+              0.3650740025740026,
+              0.6030315814850529
+            ],
+            "recall": [
+              0.18379143323996266,
+              0.33582053863579153
+            ],
+            "f1_score": [
+              0.25259851198677324,
+              0.4200913242009132
+            ]
+          }
+        },
+        "supporting_evidence": {
+          "data_drift": {
+            "reliability": "reliable",
+            "raw_detected": true,
+            "adjusted_detected": true,
+            "effect_score": 0.15789473684210525,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "consecutive_windows": 1,
+            "supporting_checks": [
+              {
+                "feature": "tenure",
+                "method": "kolmogorov_smirnov_2samp",
+                "test_statistic": 0.2975279421433268,
+                "p_value": 4.8963793143987265e-14,
+                "fdr_q_value": 3.1010402324525267e-13,
+                "effect_size": 0.2975279421433268,
+                "sample_size": 180,
+                "reference_sample_size": 4225,
+                "raw_detected": true,
+                "metadata": {
+                  "reference_mean": 32.29443786982249,
+                  "reference_std": 24.667944975242584,
+                  "reference_median": 29.0,
+                  "incoming_mean": 19.42222222222222,
+                  "incoming_std": 19.892154921887546,
+                  "incoming_median": 12.0,
+                  "mean_shift": -12.872215647600267,
+                  "incoming_missing_or_non_numeric": 0
+                }
+              },
+              {
+                "feature": "MonthlyCharges",
+                "method": "kolmogorov_smirnov_2samp",
+                "test_statistic": 0.41522024983563444,
+                "p_value": 2.0226464417352736e-27,
+                "fdr_q_value": 3.84302823929702e-26,
+                "effect_size": 0.41522024983563444,
+                "sample_size": 180,
+                "reference_sample_size": 4225,
+                "raw_detected": true,
+                "metadata": {
+                  "reference_mean": 64.77646153846155,
+                  "reference_std": 29.989186149179698,
+                  "reference_median": 70.4,
+                  "incoming_mean": 100.18055555555556,
+                  "incoming_std": 29.829546200123062,
+                  "incoming_median": 97.35,
+                  "mean_shift": 35.40409401709401,
+                  "incoming_missing_or_non_numeric": 0
+                }
+              },
+              {
+                "feature": "Contract",
+                "method": "chi_square_homogeneity",
+                "test_statistic": 97.1035483782378,
+                "p_value": 8.207906169320762e-22,
+                "fdr_q_value": 7.797510860854723e-21,
+                "effect_size": 0.1484720119680876,
+                "sample_size": 180,
+                "reference_sample_size": 4225,
+                "raw_detected": true,
+                "metadata": {
+                  "degrees_of_freedom": 2,
+                  "cramers_v": 0.1484720119680876,
+                  "total_variation_distance": 0.371689677843524,
+                  "unseen_categories": [],
+                  "low_expected_cell_ratio": 0.0,
+                  "sparse_expected_cells": false,
+                  "pooled_categories": [],
+                  "reference_distribution": {
+                    "Month-to-month": 0.5505325443786983,
+                    "One year": 0.20473372781065088,
+                    "Two year": 0.2447337278106509
+                  },
+                  "incoming_distribution": {
+                    "Month-to-month": 0.9222222222222223,
+                    "One year": 0.03888888888888889,
+                    "Two year": 0.03888888888888889
+                  }
+                }
+              }
+            ],
+            "suppressed_checks": []
+          },
+          "prediction_drift": {
+            "reliability": "reliable",
+            "raw_detected": true,
+            "adjusted_detected": true,
+            "effect_score": 0.28764628533859304,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "consecutive_windows": 1,
+            "supporting_checks": [
+              {
+                "signal": "prediction_probability_distribution",
+                "method": "kolmogorov_smirnov_2samp",
+                "test_statistic": 0.28764628533859304,
+                "p_value": 3.917688336136728e-13,
+                "effect_size": 0.28764628533859304,
+                "sample_size": 180,
+                "reference_sample_size": 4225,
+                "raw_detected": true,
+                "metadata": {
+                  "reference_mean": 0.2652083531163699,
+                  "reference_std": 0.2631087124655615,
+                  "reference_median": 0.16543644666671753,
+                  "incoming_mean": 0.41285413823400935,
+                  "incoming_std": 0.2713024835133019,
+                  "incoming_median": 0.36538374423980713,
+                  "mean_shift": 0.14764578511763943,
+                  "incoming_missing_or_non_numeric": 0
+                }
+              }
+            ],
+            "suppressed_checks": [
+              {
+                "signal": "predicted_class_distribution",
+                "method": "chi_square_homogeneity",
+                "test_statistic": 31.54818936961483,
+                "p_value": 1.9455169731942404e-08,
+                "effect_size": 0.08462803619779771,
+                "sample_size": 180,
+                "reference_sample_size": 4225,
+                "raw_detected": false,
+                "metadata": {
+                  "degrees_of_freedom": 1,
+                  "cramers_v": 0.08462803619779771,
+                  "total_variation_distance": 0.1781130834976989,
+                  "unseen_categories": [],
+                  "low_expected_cell_ratio": 0.0,
+                  "sparse_expected_cells": false,
+                  "pooled_categories": [],
+                  "reference_distribution": {
+                    "0": 0.7836686390532545,
+                    "1": 0.21633136094674557
+                  },
+                  "incoming_distribution": {
+                    "0": 0.6055555555555555,
+                    "1": 0.39444444444444443
+                  }
+                },
+                "suppression_reason": "below_practical_threshold"
+              }
+            ]
+          },
+          "data_quality": {
+            "reliability": "reliable",
+            "raw_detected": false,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 180,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": []
+          },
+          "model_performance": {
+            "reliability": "reliable",
+            "raw_detected": true,
+            "adjusted_detected": true,
+            "effect_score": 0.5443024998028547,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "consecutive_windows": 1,
+            "supporting_checks": [
+              {
+                "metric": "accuracy",
+                "baseline_value": 0.7998580553584103,
+                "current_value": 0.25555555555555554,
+                "drop": 0.5443024998028547,
+                "bootstrap_ci": [
+                  0.18888888888888888,
+                  0.31666666666666665
+                ],
+                "outside_ci": true,
+                "raw_detected": true
+              },
+              {
+                "metric": "precision",
+                "baseline_value": 0.6619718309859155,
+                "current_value": 0.49295774647887325,
+                "drop": 0.16901408450704225,
+                "bootstrap_ci": [
+                  0.3650740025740026,
+                  0.6030315814850529
+                ],
+                "outside_ci": true,
+                "raw_detected": true
+              },
+              {
+                "metric": "recall",
+                "baseline_value": 0.5026737967914439,
+                "current_value": 0.2631578947368421,
+                "drop": 0.23951590205460177,
+                "bootstrap_ci": [
+                  0.18379143323996266,
+                  0.33582053863579153
+                ],
+                "outside_ci": true,
+                "raw_detected": true
+              },
+              {
+                "metric": "f1_score",
+                "baseline_value": 0.5714285714285714,
+                "current_value": 0.3431372549019608,
+                "drop": 0.2282913165266106,
+                "bootstrap_ci": [
+                  0.25259851198677324,
+                  0.4200913242009132
+                ],
+                "outside_ci": true,
+                "raw_detected": true
+              }
+            ],
+            "suppressed_checks": [
+              {
+                "metric": "roc_auc",
+                "baseline_value": 0.839459815546772,
+                "current_value": 0.17261238201887696,
+                "drop": 0.666847433527895,
+                "bootstrap_ci": null,
+                "outside_ci": false,
+                "raw_detected": true,
+                "suppression_reason": "missing_confidence_interval_corroboration_only"
+              }
+            ]
+          },
+          "label_availability": {
+            "label_coverage_ratio": 1.0,
+            "labeled_sample_count": 180,
+            "pending_label_count": 0,
+            "positive_label_count": 133,
+            "negative_label_count": 47,
+            "label_evidence_sufficient": true
+          }
+        },
+        "label_availability": {
+          "label_coverage_ratio": 1.0,
+          "labeled_sample_count": 180,
+          "pending_label_count": 0,
+          "positive_label_count": 133,
+          "negative_label_count": 47,
+          "class_counts": [
+            47,
+            133
+          ],
+          "label_evidence_sufficient": true
+        },
+        "diagnostic_limitations": [
+          "Observational monitoring identifies statistical associations and co-occurring shifts rather than definitive causal proof."
+        ],
+        "root_cause": {
+          "observed_evidence": [
+            "Data quality checks passed across n=180 record(s).",
+            "Numerical feature 'MonthlyCharges' shifted (KS D=0.415, p=2.02e-27, BH q=3.84e-26, n_ref=4225, n_inc=180, mean 64.78 -> 100.18).",
+            "Numerical feature 'tenure' shifted (KS D=0.298, p=4.9e-14, BH q=3.1e-13, n_ref=4225, n_inc=180, mean 32.29 -> 19.42).",
+            "Categorical feature 'Contract' shifted (chi2=97.10, method=chi_square_homogeneity, Cramer's V=0.148, p=8.21e-22, BH q=7.8e-21).",
+            "Prediction signal 'prediction_probability_distribution' shifted (method=kolmogorov_smirnov_2samp, stat=0.288, effect=0.288, p=3.92e-13).",
+            "Label availability: 180 matched label(s), 0 pending (coverage=100.0%).",
+            "Model accuracy declined from 0.800 to 0.256 (drop=0.544, 95% CI=[0.189, 0.317]).",
+            "Model precision declined from 0.662 to 0.493 (drop=0.169, 95% CI=[0.365, 0.603]).",
+            "Model recall declined from 0.503 to 0.263 (drop=0.240, 95% CI=[0.184, 0.336]).",
+            "Model f1_score declined from 0.571 to 0.343 (drop=0.228, 95% CI=[0.253, 0.420])."
+          ],
+          "possible_explanations": [
+            "Combined shifts across numerical and categorical features suggest a broader population or behavioral change; possible contributing factor to downstream score shifts.",
+            "Prediction drift is associated with co-occurring feature drift, suggesting shifted inputs may be influencing model scores.",
+            "Observed covariate shift is associated with degraded labeled performance; evidence suggests either model extrapolation or potential concept drift (causation not proven)."
+          ],
+          "confirmed_facts": [
+            "Confirmed covariate distribution shift after BH-FDR correction on ranked feature(s): MonthlyCharges, tenure, Contract.",
+            "Confirmed shift in model prediction outputs/probabilities.",
+            "Confirmed statistically reliable performance degradation in accuracy, precision, recall, f1_score across n=180 matched labeled records (pos=133, neg=47)."
+          ]
+        },
+        "recommendations": [
+          {
+            "recommendation": "Inspect numerical feature distribution(s) and upstream scaling/units for MonthlyCharges, tenure.",
+            "reason": "BH-FDR confirmed significant KS shift with practical effect size on numerical feature(s): MonthlyCharges, tenure.",
+            "supporting_signal": "data_drift",
+            "priority": "medium",
+            "next_investigation_step": "Compare reference vs. incoming quantiles and summary statistics for MonthlyCharges, tenure.",
+            "supporting_evidence": {
+              "numerical_features": [
+                "MonthlyCharges",
+                "tenure"
+              ]
+            }
+          },
+          {
+            "recommendation": "Inspect new, missing, or shifted category proportions for Contract.",
+            "reason": "BH-FDR confirmed significant categorical distribution change (Cramer's V) on Contract.",
+            "supporting_signal": "data_drift",
+            "priority": "medium",
+            "next_investigation_step": "Review category frequency tables and unseen category tokens for Contract.",
+            "supporting_evidence": {
+              "categorical_features": [
+                "Contract"
+              ]
+            }
+          },
+          {
+            "recommendation": "Inspect changes in predicted class/probability distributions and active input segments.",
+            "reason": "Prediction drift detected alongside covariate drift.",
+            "supporting_signal": "prediction_drift",
+            "priority": "medium",
+            "next_investigation_step": "Cross-reference shifted prediction scores against top drifted input features.",
+            "supporting_evidence": {
+              "effect_score": 0.28764628533859304,
+              "with_data_drift": true
+            }
+          },
+          {
+            "recommendation": "Investigate degraded model accuracy, precision, recall, f1_score across high-error data segments.",
+            "reason": "Statistically reliable performance drop observed outside bootstrap CIs on n=180 matched labeled records.",
+            "supporting_signal": "model_performance",
+            "priority": "high",
+            "next_investigation_step": "Inspect confusion matrix slices and misclassified labeled records by key segments.",
+            "supporting_evidence": {
+              "degraded_metrics": [
+                "accuracy",
+                "precision",
+                "recall",
+                "f1_score"
+              ],
+              "sample_size": 180
+            }
+          },
+          {
+            "recommendation": "Schedule an offline model retraining feasibility review using recent labeled windows (manual review only; no automatic deployment).",
+            "reason": "Confirmed CRITICAL performance degradation supported by sufficient labeled evidence (streak=1).",
+            "supporting_signal": "model_performance",
+            "priority": "high",
+            "next_investigation_step": "Assemble a leak-free recent labeled validation dataset and compare candidate models offline.",
+            "supporting_evidence": {
+              "status": "CRITICAL",
+              "performance_streak": 1
+            }
+          }
+        ],
+        "requires_retraining_review": true,
+        "timestamp": "2026-11-25T20:29:32.769989+00:00"
+      }
+    },
+    {
+      "case_id": "case_06_insufficient_label_coverage",
+      "description": "Scenario C: Apparent low metrics with 10% label coverage (162 pending excluded)",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "actual_status": "INSUFFICIENT_EVIDENCE",
+      "status_match": true,
+      "severity": "info",
+      "evidence_quality": "insufficient_evidence",
+      "primary_contributing_signal": "label_availability",
+      "secondary_contributing_signals": [],
+      "top_affected_features": [],
+      "affected_quality_columns": [],
+      "requires_retraining_review": false,
+      "recommendation_count": 1,
+      "diagnostic_report": {
+        "alert_id": "8185f36a-e8aa-48d9-b7f8-4ade7ccdb2fa",
+        "batch_id": "case_06_insufficient_label_coverage",
+        "pipeline_id": "default",
+        "model_id": "default",
+        "status": "INSUFFICIENT_EVIDENCE",
+        "severity": "info",
+        "primary_diagnosis": "Insufficient evidence to determine model health reliably: label_coverage 10.0% (18/180) below required 20.0%.",
+        "evidence_quality": "insufficient_evidence",
+        "evidence_quality_reason": "Required sample size, label coverage, class support, or detector inputs are insufficient.",
+        "primary_contributing_signal": "label_availability",
+        "secondary_contributing_signals": [],
+        "contributing_signals": [
+          {
+            "signal_name": "model_performance",
+            "role": "none",
+            "detected": false,
+            "reliability": "low_coverage",
+            "severity": "info",
+            "effect_score": 0.0,
+            "confidence_weight": 0.0,
+            "sample_size": 18,
+            "summary": "Label coverage is 10.0% (18/180), below required minimum 20.0%. 162 pending record(s) excluded; performance cannot be reliably confirmed."
+          },
+          {
+            "signal_name": "data_quality",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 180,
+            "summary": "Data quality passed across 180 rows (missing_rate=0.00%, invalid_rate=0.00%)."
+          },
+          {
+            "signal_name": "prediction_drift",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "summary": "No practical prediction drift detected across 2 active check(s) (incoming=180)."
+          },
+          {
+            "signal_name": "data_drift",
+            "role": "none",
+            "detected": false,
+            "reliability": "reliable",
+            "severity": "none",
+            "effect_score": 0.0,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "summary": "No feature survived BH-FDR correction across 19 evaluated features (0 minor/unadjusted check(s) filtered)."
+          },
+          {
+            "signal_name": "label_availability",
+            "role": "primary",
+            "detected": true,
+            "reliability": "low_coverage",
+            "severity": "info",
+            "effect_score": 0.9,
+            "confidence_weight": 0.1,
+            "sample_size": 18,
+            "summary": "Partial label coverage 10.0% (18/180) is below threshold 20.0%; 162 record(s) still pending."
+          }
+        ],
+        "affected_features": [],
+        "affected_quality_columns": {},
+        "performance_summary": {
+          "available": true,
+          "reliability": "low_coverage",
+          "degraded_detected": false,
+          "sample_size": 18,
+          "positive_label_count": 13,
+          "negative_label_count": 5,
+          "class_counts": null,
+          "degraded_metrics": [],
+          "filtered_metrics": [],
+          "bootstrap_cis": {}
+        },
+        "supporting_evidence": {
+          "data_drift": {
+            "reliability": "reliable",
+            "raw_detected": false,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": []
+          },
+          "prediction_drift": {
+            "reliability": "reliable",
+            "raw_detected": false,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 0.9,
+            "sample_size": 180,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": []
+          },
+          "data_quality": {
+            "reliability": "reliable",
+            "raw_detected": false,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 1.0,
+            "sample_size": 180,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": []
+          },
+          "model_performance": {
+            "reliability": "low_coverage",
+            "raw_detected": false,
+            "adjusted_detected": false,
+            "effect_score": 0.0,
+            "confidence_weight": 0.0,
+            "sample_size": 18,
+            "consecutive_windows": 0,
+            "supporting_checks": [],
+            "suppressed_checks": []
+          },
+          "label_availability": {
+            "label_coverage_ratio": 0.1,
+            "labeled_sample_count": 18,
+            "pending_label_count": 162,
+            "positive_label_count": 13,
+            "negative_label_count": 5,
+            "label_evidence_sufficient": false
+          }
+        },
+        "label_availability": {
+          "label_coverage_ratio": 0.1,
+          "labeled_sample_count": 18,
+          "pending_label_count": 162,
+          "positive_label_count": 13,
+          "negative_label_count": 5,
+          "class_counts": null,
+          "label_evidence_sufficient": false
+        },
+        "diagnostic_limitations": [
+          "Model performance remains unconfirmed (coverage=10.0%, labeled=18, pending=162); pending records are excluded and never treated as correct predictions."
+        ],
+        "root_cause": {
+          "observed_evidence": [
+            "Data quality checks passed across n=180 record(s).",
+            "Feature distributions remained within BH-FDR and practical effect bounds (n=180, filtered_minor=0).",
+            "Model prediction distribution remained stable (n=180).",
+            "Label availability: 18 matched label(s), 162 pending (coverage=10.0%).",
+            "Model performance evaluation deferred (low_coverage): Label coverage is 10.0% (18/180), below required minimum 20.0%. 162 pending record(s) excluded; performance cannot be reliably confirmed."
+          ],
+          "possible_explanations": [],
+          "confirmed_facts": [
+            "Insufficient evidence to confirm either healthy model performance or an operational drift/degradation incident."
+          ]
+        },
+        "recommendations": [
+          {
+            "recommendation": "Collect additional ground-truth labels before drawing conclusions about model performance.",
+            "reason": "Label evidence is insufficient (coverage=10.0%, labeled=18, pending=162).",
+            "supporting_signal": "label_availability",
+            "priority": "medium",
+            "next_investigation_step": "Monitor delayed-label ingestion queue and wait until coverage, sample size, and class counts meet minimums.",
+            "supporting_evidence": {
+              "label_coverage_ratio": 0.1,
+              "labeled_sample_count": 18,
+              "pending_label_count": 162
+            }
+          }
+        ],
+        "requires_retraining_review": false,
+        "timestamp": "2026-11-25T20:29:32.827736+00:00"
+      }
+    }
+  ]
+}

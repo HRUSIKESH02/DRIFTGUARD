@@ -1,0 +1,182 @@
+{
+  "created_at": "2026-11-25T18:48:01.710923+00:00",
+  "random_state": 42,
+  "selection_metric": "roc_auc",
+  "numeric_features": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "categorical_features": [
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "split_metadata": {
+    "random_state": 42,
+    "requested_ratios": {
+      "train": 0.6,
+      "val": 0.2,
+      "test": 0.2
+    },
+    "counts": {
+      "total": 7043,
+      "train": 4225,
+      "val": 1409,
+      "test": 1409
+    },
+    "positive_rate": {
+      "overall": 0.2653698707936959,
+      "train": 0.26532544378698225,
+      "val": 0.2654364797728886,
+      "test": 0.2654364797728886
+    }
+  },
+  "candidates": [
+    {
+      "model_name": "logistic_regression",
+      "estimator_class": "LogisticRegression",
+      "hyperparameters": {
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "validation_metrics": {
+        "accuracy": 0.8034066713981547,
+        "precision": 0.6600660066006601,
+        "recall": 0.5347593582887701,
+        "f1_score": 0.5908419497784343,
+        "roc_auc": 0.8359877547857087,
+        "confusion_matrix": [
+          [
+            932,
+            103
+          ],
+          [
+            174,
+            200
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "artifact_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\logistic_regression_pipeline.joblib"
+    },
+    {
+      "model_name": "random_forest",
+      "estimator_class": "RandomForestClassifier",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 10,
+        "min_samples_leaf": 4,
+        "random_state": 42,
+        "n_jobs": 1
+      },
+      "validation_metrics": {
+        "accuracy": 0.7934705464868701,
+        "precision": 0.6590038314176245,
+        "recall": 0.45989304812834225,
+        "f1_score": 0.5417322834645669,
+        "roc_auc": 0.8357694592988709,
+        "confusion_matrix": [
+          [
+            946,
+            89
+          ],
+          [
+            202,
+            172
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "artifact_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\random_forest_pipeline.joblib"
+    },
+    {
+      "model_name": "xgboost",
+      "estimator_class": "XGBClassifier",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "eval_metric": "logloss",
+        "random_state": 42,
+        "n_jobs": 1
+      },
+      "validation_metrics": {
+        "accuracy": 0.7998580553584103,
+        "precision": 0.6619718309859155,
+        "recall": 0.5026737967914439,
+        "f1_score": 0.5714285714285714,
+        "roc_auc": 0.839459815546772,
+        "confusion_matrix": [
+          [
+            939,
+            96
+          ],
+          [
+            186,
+            188
+          ]
+        ],
+        "sample_count": 1409,
+        "positive_rate": 0.2654364797728886
+      },
+      "artifact_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\xgboost_pipeline.joblib"
+    }
+  ],
+  "selected_model_name": "xgboost",
+  "best_model_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\baseline_model.joblib",
+  "test_evaluation": {
+    "model_name": "xgboost",
+    "metrics": {
+      "accuracy": 0.8005677785663591,
+      "precision": 0.6608996539792388,
+      "recall": 0.5106951871657754,
+      "f1_score": 0.5761689291101055,
+      "roc_auc": 0.843002919217753,
+      "confusion_matrix": [
+        [
+          937,
+          98
+        ],
+        [
+          183,
+          191
+        ]
+      ],
+      "sample_count": 1409,
+      "positive_rate": 0.2654364797728886
+    }
+  },
+  "adapter_verification": {
+    "adapter_type": "sklearn",
+    "loaded": true,
+    "supports_probabilities": true,
+    "sample_count": 5,
+    "predictions_shape": [
+      5
+    ],
+    "probabilities_shape": [
+      5,
+      2
+    ]
+  },
+  "json_report_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\experiments\\baseline_evaluation.json",
+  "csv_report_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\experiments\\baseline_evaluation.csv"
+}

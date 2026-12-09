@@ -1,0 +1,70 @@
+{
+  "model_name": "lightgbm",
+  "display_name": "LightGBM",
+  "version": "v1",
+  "adapter_type": "lightgbm",
+  "estimator_class": "LGBMClassifier",
+  "preprocessing_strategy": "median unscaled (numeric), most_frequent+OneHotEncoder (nominal)",
+  "tuning_method": "RandomizedSearchCV(n_iter=12, 5-fold StratifiedKFold on train split)",
+  "best_cv_score": 0.8471166245538265,
+  "best_hyperparameters": {
+    "subsample": 0.8,
+    "num_leaves": 15,
+    "n_estimators": 100,
+    "min_child_samples": 20,
+    "max_depth": -1,
+    "learning_rate": 0.03,
+    "colsample_bytree": 1.0
+  },
+  "validation_metrics": {
+    "accuracy": 0.7963094393186657,
+    "precision": 0.669260700389105,
+    "recall": 0.45989304812834225,
+    "f1_score": 0.5451664025356577,
+    "roc_auc": 0.8372342349324446,
+    "confusion_matrix": [
+      [
+        950,
+        85
+      ],
+      [
+        202,
+        172
+      ]
+    ],
+    "sample_count": 1409,
+    "positive_rate": 0.2654364797728886
+  },
+  "test_metrics": {
+    "accuracy": 0.7906316536550745,
+    "precision": 0.6457564575645757,
+    "recall": 0.4679144385026738,
+    "f1_score": 0.5426356589147286,
+    "roc_auc": 0.8438192668371697,
+    "confusion_matrix": [
+      [
+        939,
+        96
+      ],
+      [
+        199,
+        175
+      ]
+    ],
+    "sample_count": 1409,
+    "positive_rate": 0.2654364797728886
+  },
+  "efficiency": {
+    "tuning_time_seconds": 24.2977,
+    "training_time_seconds": 0.4888,
+    "inference_latency_ms_total": 168.66,
+    "inference_latency_ms_per_record": 0.119702,
+    "model_size_bytes": 188127,
+    "model_size_mb": 0.1794,
+    "peak_training_memory_mb": 4.146,
+    "peak_inference_memory_mb": 1.6516
+  },
+  "artifact_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\lightgbm\\v1\\lightgbm_v1.joblib",
+  "metadata_path": "C:\\Users\\patro\\Desktop\\DriftGuard\\models\\registry\\lightgbm\\v1\\metadata.json",
+  "is_best_validation_model": false
+}
