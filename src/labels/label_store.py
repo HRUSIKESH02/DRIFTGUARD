@@ -402,11 +402,24 @@ class SQLiteLabelStore:
         end_time: Optional[str] = None,
         limit: Optional[int] = None,
         order_by: str = "prediction_timestamp",
+        newest_first: bool = False,
     ) -> list[MatchedLabeledRecord]:
-        """Retrieve matched prediction+label records optionally filtered by prediction time."""
+        """Retrieve matched prediction+label records optionally filtered by prediction time.
+
+        When ``newest_first=True`` and ``limit`` is provided, fetches the latest ``limit``
+        matched records first and returns them in ascending chronological order.
+        """
         valid_order_cols = {
-            "prediction_timestamp": "p.prediction_timestamp ASC",
-            "label_arrival_timestamp": "m.label_arrival_timestamp ASC",
+            "prediction_timestamp": (
+                "p.prediction_timestamp DESC, m.rowid DESC"
+                if newest_first
+                else "p.prediction_timestamp ASC"
+            ),
+            "label_arrival_timestamp": (
+                "m.label_arrival_timestamp DESC, m.rowid DESC"
+                if newest_first
+                else "m.label_arrival_timestamp ASC"
+            ),
         }
         order_sql = valid_order_cols.get(order_by)
         if order_sql is None:
@@ -471,6 +484,8 @@ class SQLiteLabelStore:
                     source=row["source"],
                 )
             )
+        if newest_first:
+            matched.reverse()
         return matched
 
     def get_pending_predictions(self) -> list[StoredPredictionRecord]:

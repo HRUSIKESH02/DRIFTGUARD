@@ -44,16 +44,17 @@ def _get_cloud_stream_lock() -> threading.Lock:
 
 
 def _execute_single_live_batch(config) -> str:
-    """Run one 200-record live monitoring batch safely into isolated data/live/ storage."""
+    """Run one 200-record randomized live monitoring batch safely into isolated data/live/ storage."""
     lock = _get_cloud_stream_lock()
     with lock:
         with LiveMonitoringRunner(
             config=config,
             mode="finite",
-            batch_size=200,
+            batch_size=50,
             window_size=200,
             interval_seconds=0.0,
             max_records=200,
+            dynamic_stream=True,
         ) as runner:
             summary = runner.run(flush_remaining_labels_on_end=True)
     return summary.window_ids[-1] if summary.window_ids else "batch"

@@ -323,6 +323,42 @@ class TestLivePipelineAndDashboardIntegration(unittest.TestCase):
             kept = [json.loads(ln)["i"] for ln in big_jsonl.read_text(encoding="utf-8").splitlines() if ln.strip()]
             self.assertEqual(kept, list(range(45, 60)))
 
+    def test_dynamic_stream_varies_metrics_and_tracks_window_deltas(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root, cfg_path = _make_isolated_project(Path(tmp))
+            config = ConfigManager(project_root=root).load(cfg_path)
+
+            for _ in range(6):
+                with LiveMonitoringRunner(
+                    config=config,
+                    mode="finite",
+                    batch_size=50,
+                    window_size=200,
+                    interval_seconds=0.0,
+                    max_records=200,
+                    dynamic_stream=True,
+                ) as runner:
+                    summary = runner.run(flush_remaining_labels_on_end=True)
+                    self.assertFalse(summary.is_replayed_test_data)
+                    self.assertEqual(summary.total_failed_events, 0)
+
+            loader = DriftGuardDashboardDataLoader(project_root=root, config_path=cfg_path)
+            overview = loader.load_overview()
+            self.assertEqual(overview["window_count"], 6)
+            trend = overview["performance_trend"]
+            self.assertEqual(len(trend), 6)
+            f1_vals = [float(t["f1_score"]) for t in trend]
+            acc_vals = [float(t["accuracy"]) for t in trend]
+            # Varied synthetic regimes must fluctuate (both non-constant and >= 0.05 spread)
+            self.assertGreater(max(f1_vals) - min(f1_vals), 0.05)
+            self.assertGreater(max(acc_vals) - min(acc_vals), 0.05)
+            cur_perf = overview["kpis"]["current_performance"]
+            self.assertIsNotNone(cur_perf["previous_f1_score"])
+            self.assertIsNotNone(cur_perf["f1_delta"])
+            self.assertIsNotNone(cur_perf["accuracy_delta"])
+
 
 if __name__ == "__main__":
     unittest.main()

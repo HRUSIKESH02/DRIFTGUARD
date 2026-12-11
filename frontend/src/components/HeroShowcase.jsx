@@ -66,7 +66,15 @@ export default function HeroShowcase({ data, liveSummary }) {
   );
 
   const activeModel = models.find((m) => m.model_name === activeModelKey) || models[0];
-  const { pts, linePath, areaPath } = buildSvgLinePoints(activeModel?.window_f1 || [0.58, 0.59, 0.6, 0.61, 0.61]);
+  const liveTrendF1 =
+    liveSummary?.is_live &&
+    Array.isArray(liveSummary?.performance_trend) &&
+    liveSummary.performance_trend.length >= 2 &&
+    activeModelKey === "xgboost"
+      ? liveSummary.performance_trend.map((t) => Number(t.f1_score ?? 0))
+      : null;
+  const chartValues = liveTrendF1 || activeModel?.window_f1 || [0.58, 0.59, 0.6, 0.61, 0.61];
+  const { pts, linePath, areaPath } = buildSvgLinePoints(chartValues);
 
   const handleAsk = (text) => {
     const trimmed = text.trim();
@@ -123,9 +131,38 @@ export default function HeroShowcase({ data, liveSummary }) {
             <p className="text-[10px] text-red-400">Most affected</p>
           </div>
           <div className="rounded-xl border border-slate-800 bg-slate-900/75 p-2.5">
-            <p className="text-[9px] font-semibold tracking-wider text-slate-400 uppercase">XGBoost ΔF1</p>
-            <p className="mt-1 text-lg font-bold text-emerald-400">+0.0403</p>
-            <p className="text-[10px] text-emerald-400">Most resilient</p>
+            <p className="text-[9px] font-semibold tracking-wider text-slate-400 uppercase">
+              {liveSummary?.is_live && liveSummary.latest_f1_score != null ? "Live F1 Score" : "XGBoost ΔF1"}
+            </p>
+            {liveSummary?.is_live && liveSummary.latest_f1_score != null ? (
+              <>
+                <p
+                  className={`mt-1 text-lg font-bold ${
+                    (liveSummary.f1_delta ?? 0) < -0.02
+                      ? "text-red-400"
+                      : "text-emerald-400"
+                  }`}
+                >
+                  {liveSummary.latest_f1_score.toFixed(3)}
+                </p>
+                <p
+                  className={`text-[10px] ${
+                    (liveSummary.f1_delta ?? 0) < -0.02
+                      ? "text-red-400"
+                      : "text-emerald-400"
+                  }`}
+                >
+                  {liveSummary.f1_delta != null
+                    ? `${liveSummary.f1_delta >= 0 ? "↑ +" : "↓ "}${liveSummary.f1_delta.toFixed(3)} vs prev`
+                    : `Acc ${liveSummary.latest_accuracy != null ? liveSummary.latest_accuracy.toFixed(3) : "—"}`}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="mt-1 text-lg font-bold text-emerald-400">+0.0403</p>
+                <p className="text-[10px] text-emerald-400">Most resilient</p>
+              </>
+            )}
           </div>
         </div>
 

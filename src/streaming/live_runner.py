@@ -9,6 +9,7 @@ append-only `data/live/` storage.
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone
 import json
@@ -46,6 +47,7 @@ from ..training.preprocessing import (
 )
 from ..training.splitter import stratified_train_val_test_split
 from .consumer import StreamingConsumer
+from .dynamic_generator import DynamicLiveBatchGenerator
 from .event_schema import BatchProcessingResult, GroundTruthRecord, ProcessedStreamEvent, utc_now_iso
 from .producer import StreamingProducer
 from .stream_config import StreamConfig
@@ -169,6 +171,7 @@ class LiveMonitoringRunner:
         source_dataset: Optional[pd.DataFrame] = None,
         replay_held_out_only: bool = True,
         random_state: Optional[int] = None,
+        dynamic_stream: Optional[bool] = None,
     ) -> None:
         self.config = config
         live_cfg = config.live
@@ -198,10 +201,21 @@ class LiveMonitoringRunner:
             if out_of_order_labels is not None
             else bool(live_cfg.out_of_order_labels)
         )
-        self.replay_held_out_only = bool(replay_held_out_only)
-        self._rng = random.Random(
-            int(random_state if random_state is not None else config.training.random_state)
+        self._seed = random_state
+        self.dynamic_stream: bool = (
+            False
+            if source_dataset is not None
+            else (bool(dynamic_stream) if dynamic_stream is not None else (self.mode == "continuous"))
         )
+        self.replay_held_out_only = False if self.dynamic_stream else bool(replay_held_out_only)
+        if self.dynamic_stream and random_state is None:
+            self._rng = random.Random()
+        else:
+            self._rng = random.Random(
+                int(random_state if random_state is not None else config.training.random_state)
+            )
+        self._dynamic_generator: Optional[DynamicLiveBatchGenerator] = None
+        self._current_regime_name: Optional[str] = None
 
         self._stop_event = threading.Event()
         self._producer: Optional[StreamingProducer] = None
@@ -373,6 +387,36 @@ class LiveMonitoringRunner:
             model_id=self.model_id,
         )
 
+        if self.dynamic_stream:
+            held_out_df = full_df.loc[split.X_test.index].copy()
+            X_hold_feat = _prepare_model_features(held_out_df)
+            hold_preds = self.adapter.predict(X_hold_feat)
+            _, y_hold_enc = prepare_telco_features_and_target(
+                df=held_out_df,
+                target_column=self.config.data.target_column,
+                id_column=self.config.data.id_column,
+            )
+            correct_mask = np.asarray(hold_preds, dtype=int) == np.asarray(y_hold_enc, dtype=int)
+            self._dynamic_generator = DynamicLiveBatchGenerator(
+                source_pool=held_out_df,
+                target_column=self.config.data.target_column,
+                id_column=self.config.data.id_column,
+                baseline_correct_mask=correct_mask,
+                seed=self._seed,
+            )
+
+    def _matched_records_for_eval(self) -> list[Any]:
+        """Fetch recent sliding-window matched labels for dynamic streams or full store for small finite tests."""
+        eval_limit = (
+            self.window_size
+            if self.dynamic_stream
+            else max(self.window_size, int(self.config.monitoring.window_size))
+        )
+        return self.label_store.get_matched_records(
+            limit=eval_limit,
+            newest_first=True,
+        )
+
     def _schedule_delayed_labels(
         self,
         labels: Sequence[GroundTruthRecord],
@@ -462,7 +506,7 @@ class LiveMonitoringRunner:
         avail = self.label_store.get_availability_report(
             coverage_threshold=self.config.alerting.min_label_coverage_for_performance
         )
-        matched = self.label_store.get_matched_records()
+        matched = self._matched_records_for_eval()
         eval_metrics = self.evaluator.evaluate_records(
             matched_records=matched, pending_count=avail.pending_labels
         )
@@ -519,7 +563,7 @@ class LiveMonitoringRunner:
         avail = self.label_store.get_availability_report(
             coverage_threshold=self.config.alerting.min_label_coverage_for_performance
         )
-        matched = self.label_store.get_matched_records()
+        matched = self._matched_records_for_eval()
         eval_metrics = self.evaluator.evaluate_records(
             matched_records=matched, pending_count=avail.pending_labels
         )
@@ -565,11 +609,16 @@ class LiveMonitoringRunner:
         alert: Alert,
         trigger_reason: str,
     ) -> dict[str, Any]:
-        replay_notice = (
-            "Live replay of held-out Telco test records (not genuinely new production customers)."
-            if self.replay_held_out_only
-            else "Live incoming customer records."
-        )
+        if self.dynamic_stream:
+            regime_txt = f" ({self._current_regime_name})" if self._current_regime_name else ""
+            replay_notice = (
+                f"Live randomized Telco customer stream with varying market & concept-drift regimes{regime_txt} "
+                f"(sliding-window N={self.window_size})."
+            )
+        elif self.replay_held_out_only:
+            replay_notice = "Live replay of held-out Telco test records (not genuinely new production customers)."
+        else:
+            replay_notice = "Live incoming customer records."
         record: dict[str, Any] = {
             "window_id": window_id,
             "timestamp": utc_now_iso(),
@@ -578,6 +627,7 @@ class LiveMonitoringRunner:
             "model_id": self.model_id,
             "mode": self.mode,
             "trigger_reason": trigger_reason,
+            "stream_regime": self._current_regime_name if self.dynamic_stream else None,
             "is_replayed_test_data": self.replay_held_out_only,
             "replay_notice": replay_notice,
             "window_events_count": window_events_count,
@@ -652,14 +702,68 @@ class LiveMonitoringRunner:
         self._window_counter = 0
         return True
 
+    def _iter_dynamic_batches(self) -> Iterator[list[Any]]:
+        """Generate varied randomized customer batches window-by-window for live continuous or dynamic runs."""
+        assert self._dynamic_generator is not None
+        emitted_total = 0
+        window_df: Optional[pd.DataFrame] = None
+        row_cursor = 0
+        while not self._stop_event.is_set():
+            if self.max_records is not None and emitted_total >= self.max_records:
+                break
+            if window_df is None or row_cursor >= len(window_df):
+                synth_size = self.window_size
+                if self.max_records is not None:
+                    synth_size = min(synth_size, self.max_records - emitted_total)
+                window_df, regime = self._dynamic_generator.generate_batch(
+                    batch_size=max(1, synth_size),
+                    window_index=self._window_counter,
+                )
+                self._current_regime_name = regime.name
+                row_cursor = 0
+
+            take = min(self.batch_size, len(window_df) - row_cursor)
+            if self.max_records is not None:
+                take = min(take, self.max_records - emitted_total)
+            if take <= 0:
+                break
+
+            chunk_df = window_df.iloc[row_cursor : row_cursor + take]
+            row_cursor += take
+            emitted_total += len(chunk_df)
+            helper = StreamingProducer(
+                dataset=chunk_df,
+                config=StreamConfig(
+                    delivery_mode="batch",
+                    batch_size=len(chunk_df),
+                    arrival_interval_seconds=0.0,
+                    max_records=len(chunk_df),
+                    loop=False,
+                    target_column=self.config.data.target_column,
+                    id_column=self.config.data.id_column,
+                ),
+                target_column=self.config.data.target_column,
+            )
+            for batch in helper.emit_events():
+                yield batch
+
+            if self._stop_event.is_set():
+                break
+            if (self.max_records is None or emitted_total < self.max_records) and self.interval_seconds > 0.0:
+                if self._stop_event.wait(timeout=self.interval_seconds):
+                    break
+
     def run(self, flush_remaining_labels_on_end: bool = False) -> LiveRunSummary:
         """Execute live streaming + SQLite label matching + window monitoring cleanly."""
         self._stop_event.clear()
-        self._producer = StreamingProducer(
-            dataset=self._source_dataset,
-            config=self.stream_config,
-            target_column=self.config.data.target_column,
-        )
+        if not self.dynamic_stream:
+            self._producer = StreamingProducer(
+                dataset=self._source_dataset,
+                config=self.stream_config,
+                target_column=self.config.data.target_column,
+            )
+        else:
+            self._producer = None
         self._consumer = StreamingConsumer(
             model_adapter=self.adapter,
             config=self.stream_config,
@@ -680,8 +784,9 @@ class LiveMonitoringRunner:
         step_idx = 0
 
         logger.info(
-            "Starting LiveMonitoringRunner (mode=%s, batch_size=%d, window_size=%d, interval=%.2fs, max_records=%s, delay_batches=%d, label_ratio=%.2f).",
+            "Starting LiveMonitoringRunner (mode=%s, dynamic=%s, batch_size=%d, window_size=%d, interval=%.2fs, max_records=%s, delay_batches=%d, label_ratio=%.2f).",
             self.mode,
+            self.dynamic_stream,
             self.batch_size,
             self.window_size,
             self.interval_seconds,
@@ -690,7 +795,12 @@ class LiveMonitoringRunner:
             self.label_arrival_ratio,
         )
 
-        for raw_batch in self._producer.emit_events():
+        batch_iter = (
+            self._iter_dynamic_batches()
+            if self.dynamic_stream
+            else self._producer.emit_events()  # type: ignore[union-attr]
+        )
+        for raw_batch in batch_iter:
             if self._stop_event.is_set():
                 self._producer.stop()
                 break
@@ -770,7 +880,7 @@ class LiveMonitoringRunner:
         avail = self.label_store.get_availability_report(
             coverage_threshold=self.config.alerting.min_label_coverage_for_performance
         )
-        matched = self.label_store.get_matched_records()
+        matched = self._matched_records_for_eval()
         eval_final = self.evaluator.evaluate_records(
             matched_records=matched, pending_count=avail.pending_labels
         )

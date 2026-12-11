@@ -1483,14 +1483,37 @@ class DriftGuardDashboardDataLoader:
             label_coverage_pct = (matched / len(pred_ids) * 100.0) if pred_ids else None
 
         ev_met = perf_bundle["evaluation_metrics"]
+        perf_trend = list(perf_bundle.get("trend") or [])
+        latest_trend = perf_trend[-1] if perf_trend else None
+        prev_trend = perf_trend[-2] if len(perf_trend) >= 2 else None
+        cur_acc = ev_met.get("accuracy") if perf_bundle["evidence_sufficient"] else None
+        cur_f1 = ev_met.get("f1_score") if perf_bundle["evidence_sufficient"] else None
+        prev_acc = prev_trend.get("accuracy") if prev_trend else None
+        prev_f1 = prev_trend.get("f1_score") if prev_trend else None
+        acc_delta = (
+            float(cur_acc) - float(prev_acc)
+            if cur_acc is not None and prev_acc is not None
+            else None
+        )
+        f1_delta = (
+            float(cur_f1) - float(prev_f1)
+            if cur_f1 is not None and prev_f1 is not None
+            else None
+        )
         current_perf_summary: dict[str, Any] = {
             "available": perf_bundle["evidence_sufficient"],
             "status": perf_bundle["status"],
-            "accuracy": ev_met.get("accuracy") if perf_bundle["evidence_sufficient"] else None,
+            "accuracy": cur_acc,
             "precision": ev_met.get("precision") if perf_bundle["evidence_sufficient"] else None,
             "recall": ev_met.get("recall") if perf_bundle["evidence_sufficient"] else None,
-            "f1_score": ev_met.get("f1_score") if perf_bundle["evidence_sufficient"] else None,
+            "f1_score": cur_f1,
             "roc_auc": ev_met.get("roc_auc") if perf_bundle["evidence_sufficient"] else None,
+            "previous_accuracy": prev_acc,
+            "previous_f1_score": prev_f1,
+            "accuracy_delta": acc_delta,
+            "f1_delta": f1_delta,
+            "latest_window_id": (latest_trend or {}).get("window_id") or perf_bundle.get("window_id"),
+            "previous_window_id": (prev_trend or {}).get("window_id"),
         }
 
         successful_preds, labels_total, failed_count = self._stream_counts_cache.get(
@@ -1505,18 +1528,34 @@ class DriftGuardDashboardDataLoader:
             "is_live": is_live,
             "is_replayed_test_data": perf_bundle.get("is_replayed_test_data", False),
             "replay_notice": perf_bundle.get("replay_notice"),
+            "window_count": (
+                sum(1 for w in (perf_bundle.get("available_windows") or []) if str(w).startswith("live:"))
+                if is_live
+                else len(perf_bundle.get("available_windows") or [])
+            ),
+            "latest_window_id": perf_bundle.get("window_id"),
             "kpis": {
                 "total_events_processed": total_events,
                 "successful_predictions": successful_preds,
                 "failed_events": failed_count,
+                "labels_received": avail.get("labels_received"),
                 "current_alert_status": latest_alert["status"] if latest_alert else ("NORMAL" if is_live else "UNAVAILABLE"),
                 "current_alert_severity": latest_alert["severity"] if latest_alert else "none",
+                "latest_alert_status": latest_alert["status"] if latest_alert else ("NORMAL" if is_live else "UNAVAILABLE"),
+                "latest_alert_severity": latest_alert["severity"] if latest_alert else "none",
+                "latest_accuracy": cur_acc,
+                "latest_f1_score": cur_f1,
+                "accuracy_delta": acc_delta,
+                "f1_delta": f1_delta,
+                "data_drift_detected": bool(drift_bundle["summary"].get("fdr_drifted_count", 0) > 0),
+                "data_quality_status": "ISSUE" if drift_bundle["summary"].get("data_quality_detected") else "CLEAN",
                 "total_drifted_features_fdr": drift_bundle["summary"]["fdr_drifted_count"],
                 "total_features_evaluated": drift_bundle["summary"]["total_features"],
                 "label_coverage_pct": label_coverage_pct,
                 "pending_labels": pending_labels,
                 "current_performance": current_perf_summary,
             },
+            "performance_trend": perf_trend,
             "event_timeline": timeline_rows,
             "prediction_comparison": {
                 "reference_class_counts": pred_bundle["reference_class_counts"],

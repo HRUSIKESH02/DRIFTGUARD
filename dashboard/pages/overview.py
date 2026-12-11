@@ -9,6 +9,7 @@ from ..components.charts import (
     build_alert_distribution_chart,
     build_alert_timeline_chart,
     build_event_timeline_chart,
+    build_performance_trend_chart,
     build_prediction_distribution_chart,
 )
 from ..components.widgets import (
@@ -58,14 +59,27 @@ def render(loader: DriftGuardDashboardDataLoader) -> None:
     perf = kpis["current_performance"]
     if perf.get("available") and perf.get("f1_score") is not None:
         perf_val = f"Acc {perf['accuracy']:.3f} | F1 {perf['f1_score']:.3f}"
+        f1_d = perf.get("f1_delta")
+        acc_d = perf.get("accuracy_delta")
+        if f1_d is not None and acc_d is not None:
+            f1_arrow = "↑" if f1_d > 0 else ("↓" if f1_d < 0 else "→")
+            acc_arrow = "↑" if acc_d > 0 else ("↓" if acc_d < 0 else "→")
+            delta_prefix = f"F1 {f1_arrow} {f1_d:+.3f} | Acc {acc_arrow} {acc_d:+.3f}"
+        else:
+            delta_prefix = ""
         prec_rec = (
             f"Prec {perf['precision']:.3f} | Rec {perf['recall']:.3f}"
             if perf.get("precision") is not None and perf.get("recall") is not None
             else ""
         )
         roc_txt = f"AUC {perf['roc_auc']:.3f}" if perf.get("roc_auc") is not None else "AUC N/A"
-        perf_delta = f"{prec_rec} | {roc_txt}".strip(" |")
-        perf_accent = ACCENT_GREEN
+        perf_delta = " | ".join(part for part in (delta_prefix, prec_rec, roc_txt) if part)
+        if f1_d is not None and f1_d <= -0.05:
+            perf_accent = ACCENT_RED
+        elif f1_d is not None and f1_d < 0:
+            perf_accent = ACCENT_AMBER
+        else:
+            perf_accent = ACCENT_GREEN
     else:
         perf_val = "INSUFFICIENT_EVIDENCE"
         perf_delta = "Coverage or label threshold not met"
@@ -126,6 +140,22 @@ def render(loader: DriftGuardDashboardDataLoader) -> None:
         columns_per_row=4,
     )
 
+    perf_trend = list(overview.get("performance_trend") or [])
+    if perf.get("available") and perf.get("previous_f1_score") is not None:
+        prev_win = str(perf.get("previous_window_id") or "prev").replace("live:", "")
+        cur_win = str(perf.get("latest_window_id") or "latest").replace("live:", "")
+        f1_d = float(perf.get("f1_delta") or 0.0)
+        acc_d = float(perf.get("accuracy_delta") or 0.0)
+        direction_txt = (
+            "improved" if f1_d > 0.005 else ("dropped" if f1_d < -0.005 else "held steady")
+        )
+        banner_fn = st.warning if f1_d <= -0.05 else st.info
+        banner_fn(
+            f"**Window-over-Window Trajectory ({prev_win} → {cur_win}):** "
+            f"F1 **{direction_txt}** from **{perf['previous_f1_score']:.3f}** → **{perf['f1_score']:.3f}** (`{f1_d:+.3f}`) | "
+            f"Accuracy **{perf['previous_accuracy']:.3f}** → **{perf['accuracy']:.3f}** (`{acc_d:+.3f}`)"
+        )
+
     nav_cols = st.columns(4)
     quick_targets = [
         ("⚖️ Cross-Model Drift Impact", "Cross-Model Drift Impact", "ov_btn_cmp"),
@@ -143,6 +173,9 @@ def render(loader: DriftGuardDashboardDataLoader) -> None:
         label_visibility="collapsed",
         key="ov_chart_mode",
     )
+
+    if chart_mode == "All Charts" and perf_trend:
+        st.plotly_chart(build_performance_trend_chart(perf_trend), use_container_width=True)
 
     if chart_mode in {"All Charts", "Events & Predictions"}:
         col1, col2 = st.columns(2)

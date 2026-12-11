@@ -58,9 +58,10 @@ def create_api_app(
                     runner = LiveMonitoringRunner(
                         config=cfg,
                         mode="continuous",
-                        batch_size=200,
+                        batch_size=50,
                         window_size=200,
                         interval_seconds=max(2.0, interval),
+                        dynamic_stream=True,
                     )
                     stream_state["runner"] = runner
                     runner.run()
@@ -133,6 +134,7 @@ def create_api_app(
     def get_live_summary(model_id: Optional[str] = Query(default=None)) -> dict[str, Any]:
         ov = _loader(model_id).load_overview()
         kpis = ov.get("kpis", {})
+        cur_perf = kpis.get("current_performance", {})
         thread = stream_state.get("thread")
         return {
             "is_live": bool(ov.get("is_live")),
@@ -148,6 +150,11 @@ def create_api_app(
             "latest_alert_severity": kpis.get("latest_alert_severity"),
             "latest_accuracy": kpis.get("latest_accuracy"),
             "latest_f1_score": kpis.get("latest_f1_score"),
+            "previous_accuracy": cur_perf.get("previous_accuracy"),
+            "previous_f1_score": cur_perf.get("previous_f1_score"),
+            "accuracy_delta": cur_perf.get("accuracy_delta"),
+            "f1_delta": cur_perf.get("f1_delta"),
+            "performance_trend": (ov.get("performance_trend") or [])[-12:],
             "data_drift_detected": kpis.get("data_drift_detected"),
             "data_quality_status": kpis.get("data_quality_status"),
         }
