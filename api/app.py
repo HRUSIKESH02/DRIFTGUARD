@@ -53,7 +53,7 @@ def create_api_app(
                         if config_path.is_absolute()
                         else (project_root / config_path)
                     )
-                    cfg = ConfigManager(resolved_cfg).load()
+                    cfg = ConfigManager(project_root=project_root).load(resolved_cfg)
                     interval = float(os.getenv("DRIFTGUARD_STREAM_INTERVAL", "10.0"))
                     runner = LiveMonitoringRunner(
                         config=cfg,
